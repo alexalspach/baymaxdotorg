@@ -91,6 +91,9 @@
 				border-radius: 1.25rem;
 			}
 
+			/* Dec 2026: every card radius below is half the concentric value the
+			   comments describe (Alex's call - the full radius read as too round),
+			   so the cards are no longer strictly concentric with the photos. */
 			/* Organizer cards: corners concentric with the photo's. The photo sits
 			   2em in from the card edge at every width (.feature .image padding -
 			   override.css above 980px, the rule below at 980px and under), so the
@@ -98,7 +101,7 @@
 			   The grey logo box under the cards takes the same radius. */
 			#four .feature,
 			#four .org_logos2_graybg {
-				border-radius: calc(1.25rem + 2em);
+				border-radius: calc((1.25rem + 2em) / 2);
 			}
 
 			/* At 980px and below override.css stacks the card and stretches the
@@ -144,8 +147,15 @@
 			#two .inner,
 			#five .inner,
 			#six .inner {
-				border-radius: calc(1.25rem + 2em);
+				border-radius: calc((1.25rem + 2em) / 2);
 				padding: 2em 1.5em 0.5em 1.5em;
+			}
+
+			/* The light-grey sections sit a shade darker than the template's, so
+			   the cards and the white schedule blocks stand out more. */
+			#two,
+			#five {
+				background-color: #e4e4e4;
 			}
 
 			#two .inner,
@@ -204,7 +214,7 @@
 				#two .inner,
 				#five .inner,
 				#six .inner {
-					border-radius: calc(1.25rem + 1em);
+					border-radius: calc((1.25rem + 1em) / 2);
 				}
 
 			}
@@ -232,6 +242,30 @@
 			.ws_line {
 				display: block;
 				text-wrap: balance;
+			}
+
+			/* Talk title: under the credentials on a speaker card, and under the
+			   name in the schedule. Italic and lighter so it reads as a title. */
+			.cred.talk_title {
+				margin-top: 0.5em;
+				font-weight: 400;
+				font-style: italic;
+			}
+
+			.cred.talk_title .talk_label {
+				font-style: normal;
+				font-weight: 700;
+				font-size: 0.8em;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				color: #E3E653;
+				margin-right: 0.3em;
+			}
+
+			.schedule .sched_title {
+				font-style: italic;
+				font-weight: 600;
+				color: #424242;
 			}
 
 			/* A linked name inside a credential line stays in one piece. */
@@ -271,6 +305,279 @@
 				}
 
 			}
+			/* ---- Schedule -------------------------------------------------------
+			   Same table as 2025, with three kinds of row told apart:
+			   talks (name large, bold, teal), conference-run items (coffee, lunch,
+			   buses, reception: grey and light), and the mixer (the mixer page's
+			   rainbow-on-midnight wash, the whole row a link to that page). */
+			.schedule tr.sched_talk .sched_name {
+				font-size: 1.2em;
+				font-weight: 700;
+				color: #1d6f8f;
+			}
+
+			/* The Schedule stamp sits on a light card, where the stamp's usual
+			   white text and yellow border wash out; use the page's dark teal. */
+			#two #fun-title .stamp {
+				border-color: #224e63;
+				color: #224e63;
+			}
+
+			/* Talk abstract on a speaker card: closed by default, opened by its
+			   "Abstract" link. (The schedule has its own version, further down.) */
+			.talk_abstract {
+				margin-top: 0.35em;
+				font-size: 1rem;
+				font-weight: 400;
+				font-style: normal;
+				line-height: 1.5;
+			}
+
+			.talk_abstract summary {
+				display: inline-block;
+				cursor: pointer;
+				text-decoration: underline;
+				font-size: 0.9em;
+				list-style: none;
+			}
+
+			.talk_abstract summary::-webkit-details-marker { display: none; }
+
+			.talk_abstract p {
+				margin: 0.5em 0 0.3em 0;
+				text-wrap: pretty;
+			}
+
+			#one .talk_abstract summary { color: #E3E653; }
+			#one .talk_abstract p { text-align: left; font-size: 11pt; }
+
+
+
+			/* Small round headshot beside each speaker in the schedule. */
+			.schedule .sched_who {
+				display: flex;
+				align-items: center;
+				gap: 0.9em;
+			}
+
+			.schedule .sched_face {
+				flex: none;
+				width: 4em;
+				height: 4em;
+				border-radius: 50%;
+				object-fit: cover;
+			}
+
+			/* Emoji in the headshot's slot, the same size as the photos: a waving
+			   hand for opening and closing, a cup for coffee, a bento box for lunch. */
+			.schedule .sched_emoji {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				border-radius: 0;
+				font-size: 3.3em;
+				line-height: 1;
+				width: 1.2121em;
+				height: 1.2121em;
+				font-style: normal;
+				font-weight: 400;
+			}
+
+			/* The waving-hand glyph sits right of centre in its box; nudge it back
+			   so it lines up over the round photos. */
+			.schedule .sched_emoji.sched_wave {
+				transform: translateX(-0.08em);
+			}
+
+			/* Everything in a row is centred vertically: the time, the headshot and
+			   the text beside it, so a one-line row has its time and its label on
+			   the same line. (An open abstract is a separate row below, so opening
+			   it moves nothing here.) */
+			#two .schedule tbody td {
+				vertical-align: middle;
+			}
+
+			/* Narrower than an iPad mini (744px wide in portrait), the photos and
+			   waving hands are dropped: the text column is too narrow to share. */
+			@media screen and (max-width: 743px) {
+				.schedule .sched_face {
+					display: none;
+				}
+			}
+
+			/* Abstract in the schedule: an "Abstract" link in the talk's row and the
+			   text in a hidden row directly below it. A table row can't grow a
+			   drawer without moving its own centred contents, so the text is its
+			   own row; the two rows are joined into one white card while open. The
+			   small script at the foot of the page toggles .abstract_open. */
+			#two .schedule .sched_abstract_toggle {
+				display: inline-block;
+				margin-top: 0.35em;
+				font-size: 0.9em;
+				color: inherit;
+			}
+
+			.schedule tr.sched_abstract_row {
+				display: none;
+			}
+
+			.schedule tr.abstract_open + tr.sched_abstract_row {
+				display: table-row;
+			}
+
+			.schedule tr.sched_abstract_row td {
+				padding-top: 0;
+			}
+
+			.schedule tr.sched_abstract_row p {
+				margin: 0 0 0.6em calc(4em + 0.9em);
+				line-height: 1.5;
+				text-wrap: pretty;
+			}
+
+			@media screen and (max-width: 743px) {
+				.schedule tr.sched_abstract_row p {
+					margin-left: 0;
+				}
+			}
+
+			.schedule tr.sched_muted td {
+				color: #8a8f93;
+				font-weight: 400;
+				font-style: italic;
+			}
+
+			/* The template stripes odd/even rows; here the row's kind decides instead:
+			   white for our own programme, the card's grey showing through for the
+			   conference-run items. (#two outranks the template's striping rule.) */
+			#two .schedule tbody tr {
+				background-color: transparent;
+			}
+
+			#two .schedule tbody tr:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td {
+				background-color: #fff;
+			}
+
+			/* Each white row is its own card with small rounded corners, so every
+			   slot reads as a separate item. The white is on the cells because a
+			   table row takes no border-radius or margin; the sliver of grey between
+			   cards is a transparent border that the background is clipped inside. */
+			#two .schedule tbody tr:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td {
+				border-top: 5px solid transparent;
+				border-bottom: 5px solid transparent;
+				background-clip: padding-box;
+			}
+
+			#two .schedule tbody tr:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:first-child {
+				border-radius: 0.7rem 0 0 0.7rem;
+			}
+
+			#two .schedule tbody tr:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:last-child {
+				border-radius: 0 0.7rem 0.7rem 0;
+			}
+
+			/* A talk row and its open abstract row read as one card. */
+			#two .schedule tbody tr.abstract_open:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td {
+				border-bottom: 0;
+			}
+			#two .schedule tbody tr.abstract_open:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:first-child { border-bottom-left-radius: 0; }
+			#two .schedule tbody tr.abstract_open:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:last-child  { border-bottom-right-radius: 0; }
+
+			#two .schedule tbody tr.sched_abstract_row:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td {
+				border-top: 0;
+			}
+			#two .schedule tbody tr.sched_abstract_row:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:first-child { border-top-left-radius: 0; }
+			#two .schedule tbody tr.sched_abstract_row:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:last-child  { border-top-right-radius: 0; }
+
+			#two .schedule tbody tr.sched_gap {
+				border: 0;
+				background-color: transparent;
+			}
+
+			.schedule tr.sched_gap td {
+				height: 30px;
+				padding: 0;
+				line-height: 0;
+			}
+
+			#two .schedule tbody tr.sched_mixer {
+				border: 0;
+				background:
+					radial-gradient(34% 120% at  8%  20%, rgba(255,  38, 120, 0.75), rgba(255,  38, 120, 0) 70%),
+					radial-gradient(30% 110% at 30%  95%, rgba(255, 150,   0, 0.65), rgba(255, 150,   0, 0) 72%),
+					radial-gradient(30% 120% at 48%   5%, rgba(255, 232,  70, 0.45), rgba(255, 232,  70, 0) 70%),
+					radial-gradient(30% 120% at 64%  90%, rgba( 40, 220, 150, 0.60), rgba( 40, 220, 150, 0) 72%),
+					radial-gradient(32% 120% at 82%  10%, rgba(  0, 176, 255, 0.65), rgba(  0, 176, 255, 0) 70%),
+					radial-gradient(30% 120% at 98%  85%, rgba(150,  70, 255, 0.75), rgba(150,  70, 255, 0) 72%),
+					#0c0626;
+			}
+
+			.schedule tr.sched_mixer td {
+				padding-top: 1.1em;
+				padding-bottom: 1.1em;
+				color: whitesmoke;
+				text-shadow: 0 1px 4px rgba(6, 2, 26, 0.7);
+			}
+
+			.schedule tr.sched_mixer td:first-child { border-radius: 1.25rem 0 0 1.25rem; }
+			.schedule tr.sched_mixer td:last-child  { border-radius: 0 1.25rem 1.25rem 0; }
+
+			.schedule tr.sched_mixer .sched_time_2019 {
+				font-size: 1.35em;
+				font-weight: 700;
+				color: #E3E653;
+				white-space: nowrap;
+				/* No vertical padding of its own: at this font size the em padding
+				   made this cell the tall one and pushed the mixer text off centre. */
+				padding-top: 0;
+				padding-bottom: 0;
+			}
+
+			.schedule tr.sched_mixer td {
+				vertical-align: middle;
+			}
+
+			.schedule tr.sched_mixer a {
+				display: block;
+				color: whitesmoke;
+				text-decoration: none;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_title {
+				font-size: 1.35em;
+				color: #E3E653;
+				letter-spacing: 0.03em;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_link {
+				text-decoration: underline;
+			}
+
+			/* Phones: the shared rule gives the time column 185px plus a 60px
+			   indent, which leaves the names almost no room. */
+			@media screen and (max-width: 480px) {
+
+				.schedule .sched_time_2019 {
+					min-width: 0;
+					padding-left: 0.5em;
+					padding-right: 0.3em;
+					font-size: 0.82em;
+					white-space: nowrap;
+				}
+
+				.schedule .sched_speaker_2019 {
+					padding-left: 0.5em;
+					padding-right: 0.4em;
+				}
+
+				/* The time column is as wide as its widest cell, which is the
+				   mixer's enlarged time. Keep that one closer to the others here so
+				   the column stays narrow and the names get the width instead. */
+				.schedule tr.sched_mixer .sched_time_2019 {
+					font-size: 1em;
+				}
+
+			}
 		</style>
 
 		<!-- Meta Tags Generated via https://www.opengraph.xyz -->
@@ -306,10 +613,9 @@
 				<ul class="links">
 					<li><a href="#top"><strong>Top</strong></a></li>
 					<!-- <li><a href="#call">Call for Contributions</a></li>-->
+					<li><a href="#schedule"><strong>Schedule</strong></a></li>
 					<li><a href="#speakers"><strong>Speakers</strong></a></li>
 					<li><a href="#objectives"><strong>Objectives</strong></a></li>
-					
-					<li><a href="#schedule"><strong>Schedule</strong></a></li>
 					
 					<!-- 
 					<li><a href="#postersesh"><strong>Poster Session</strong></a></li>
@@ -368,6 +674,230 @@
 		</section>
 
 
+		<div id="redbar"></div>		
+
+<!--
+  ______    ______   __    __  ________  _______   __    __  __        ________ 
+ /      \  /      \ |  \  |  \|        \|       \ |  \  |  \|  \      |        \
+|  $$$$$$\|  $$$$$$\| $$  | $$| $$$$$$$$| $$$$$$$\| $$  | $$| $$      | $$$$$$$$
+| $$___\$$| $$   \$$| $$__| $$| $$__    | $$  | $$| $$  | $$| $$      | $$__    
+ \$$    \ | $$      | $$    $$| $$  \   | $$  | $$| $$  | $$| $$      | $$  \   
+ _\$$$$$$\| $$   __ | $$$$$$$$| $$$$$   | $$  | $$| $$  | $$| $$      | $$$$$   
+|  \__| $$| $$__/  \| $$  | $$| $$_____ | $$__/ $$| $$__/ $$| $$_____ | $$_____ 
+ \$$    $$ \$$    $$| $$  | $$| $$     \| $$    $$ \$$    $$| $$     \| $$     \
+  \$$$$$$   \$$$$$$  \$$   \$$ \$$$$$$$$ \$$$$$$$   \$$$$$$  \$$$$$$$$ \$$$$$$$$                 
+-->
+
+
+
+		<!-- Two -->
+	
+	
+		<span class="anchor" id="schedule"></span>
+		<section id="two" class="wrapper style1">
+
+			<!-- The stamp sits on the section background, above the card. -->
+			<center>
+				<div id="fun-title">
+					<div class="stamp ">
+						<div class="bighero-font">
+							&nbsp;Schedule&nbsp;
+						</div>
+					</div>
+				</div>
+			</center>
+
+			<div class="inner">
+
+
+
+
+
+				<!-- Draft schedule (Dec 2026). Coffee, lunch, buses and the reception follow
+				     the conference's Monday program, which is itself still marked draft:
+				     https://2026.ieee-humanoids.org/program-overview/
+				     Unlisted on purpose: 5 min switchovers between talks, a 5-10 min
+				     return buffer after each break, and 20 min of slack in Will's and
+				     Eric's slots. -->
+				<table class="schedule" width="100%" border="0" cellspacing="0" cellpadding="0">
+					<tbody>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								8:00&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								Registration opens
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_start">
+							<td class="sched_time_2019">
+								9:00&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><span class="sched_face sched_emoji sched_wave" aria-hidden="true">&#x1F44B;</span>
+								<div><strong>Welcome and Introduction</strong></div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk">
+							<td class="sched_time_2019">
+								9:05&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Kim_Joohyung_Pooh.jpg" alt="">
+								<div>
+									<strong class="sched_name">Joohyung Kim</strong>
+									<br>Associate Professor, University of Illinois Urbana-Champaign, &amp; Director of KIMLAB
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_end">
+							<td class="sched_time_2019">
+								9:50&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Mahler_Moshe.jpg" alt="">
+								<div>
+									<strong class="sched_name">Moshe Mahler</strong>
+									<br>Faculty at the Entertainment Technology Center at Carnegie Mellon University, &amp; Principal and Owner, BIG eMotion Technologies
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								10:30&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><span class="sched_face sched_emoji" aria-hidden="true">&#x2615;</span>
+								<div>Coffee Break</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_start sched_run_end">
+							<td class="sched_time_2019">
+								11:10&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Knight_Will.jpg" alt="">
+								<div>
+									<strong class="sched_name">Will Knight</strong>
+									<br>Designer, Animator &amp; Illustrator, &amp; Owner, turnthepage.studio
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								12:30&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><span class="sched_face sched_emoji" aria-hidden="true">&#x1F371;</span>
+								<div>Lunch Break</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_start">
+							<td class="sched_time_2019">
+								1:35&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Oh_Jean.jpg" alt="">
+								<div>
+									<strong class="sched_name">Jean Oh</strong>
+									<br>Associate Research Professor, Robotics Institute, Carnegie Mellon University, &amp; Director, roBot Intelligence Group (BIG)
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_end">
+							<td class="sched_time_2019">
+								2:20&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Matthews_Iain.jpg" alt="">
+								<div>
+									<strong class="sched_name">Iain Matthews</strong>
+									<br><span class="sched_title">&ldquo;Face, Body, Interaction: From Avatars to Humanoids&rdquo;</span>
+									<br>Co-founder and CEO, liff.ai, &amp; Courtesy Faculty, Robotics Institute, Carnegie Mellon University
+									<br><a href="#" class="sched_abstract_toggle" aria-expanded="false">Abstract</a>
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_abstract_row">
+							<td></td>
+							<td class="sched_speaker_2019">
+								<p>Do we still need explicit representations for faces and bodies? As diffusion and vision-language models generate ever more convincing video of people, the temptation is to declare that character animation is solved. Pixels are the representation we have the most data for, but are they the right abstraction for real-time, interactive and controllable characters? In this talk I will suggest that interaction, not fidelity, is the key requirement for useful digital characters, and explore what that means for how we represent them, on screen and in physical bodies.</p>
+							</td>
+						</tr>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								3:00&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><span class="sched_face sched_emoji" aria-hidden="true">&#x2615;</span>
+								<div>Coffee Break</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_start">
+							<td class="sched_time_2019">
+								3:40&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Allard_Eric_face.jpg" alt="">
+								<div>
+									<strong class="sched_name">Eric Allard</strong>
+									<br><span class="sched_title">&ldquo;Robonality&trade; Humanizing the future of humanoid robotics.&rdquo;</span>
+									<br>Special Effects Supervisor, Founder, Allfx, Inc., &amp; Creator of Johnny 5 (<em>Short Circuit</em>)
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_end">
+							<td class="sched_time_2019">
+								4:40&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><span class="sched_face sched_emoji sched_wave" aria-hidden="true">&#x1F44B;</span>
+								<div><strong>Closing Remarks and Group Photo</strong></div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								5:00&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								Buses to the Welcome Reception
+							</td>
+						</tr>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								6:00&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								Humanoids 2026 Welcome Reception
+								<br>Computer History Museum
+							</td>
+						</tr>
+
+						<!-- Table rows take no margin, so this empty row is the 30px gap above the mixer. -->
+						<tr class="sched_gap" aria-hidden="true"><td colspan="2"></td></tr>
+
+						<tr class="sched_mixer">
+							<td class="sched_time_2019">
+								7:00&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<a href="mixer/" target="_blank" rel="noopener"><strong class="sched_mixer_title">BAYMAX MIXER!</strong>
+								<br>Clara&rsquo;s Junction &middot; drinks and small bites on the house
+								<br><span class="sched_mixer_link">Details and RSVP</span></a>
+							</td>
+						</tr>
+
+					</tbody>
+				</table>
+
+						
+
+
+			</div>
+
+		</section>	
+
+
 
 
 
@@ -384,13 +914,12 @@
 					<div id="fun-title">
 						<div class="stamp ">
 								<div class="bighero-font">
-									⚡ Speakers ⚡
+									&nbsp;Speakers&nbsp;
 							</div>
 						</div>
 					</div>
 
 					<!--<h2><strong>Confirmed Speakers</strong></h2>-->
-					<p>More speakers incoming! &mdash; check back soon.</p>
 
 					<div id="speaker_face_flex_grid">
 
@@ -407,6 +936,7 @@
 								<span class="cred">Special Effects Supervisor</span>
 								<span class="cred">Founder, <a target="_blank" href="https://www.allfx.com/">Allfx, Inc.</a></span>
 								<span class="cred">Creator of Johnny 5 (<em>Short Circuit</em>)</span>
+								<span class="cred talk_title"><span class="talk_label">Talk</span> &ldquo;Robonality&trade; Humanizing the future of humanoid robotics.&rdquo;</span>
 								<!-- Bio adapted from the "About Eric Allard" and company sections of https://www.allfx.com/ (Oct 2026). Eric supplied no bio text in the invite sheet; replace if he sends his own. -->
 								<div class="text-content short-text">
 								<br>
@@ -433,6 +963,35 @@
 
 						<div class="speaker_info_flex">
 							<a target="_blank"
+								href="https://publish.illinois.edu/kimlab2020/">
+								<img class="speaker_face object-fit_contain hvr-float"
+									src="images/speakers/Kim_Joohyung_Pooh.jpg"></a>
+							<h1>
+								<a target="_blank" style="font-size: x-large"
+									href="https://publish.illinois.edu/kimlab2020/">
+									Joohyung Kim</a>
+								<span class="cred">Associate Professor, University of Illinois Urbana-Champaign</span>
+								<span class="cred">Director, <a target="_blank" href="https://publish.illinois.edu/kimlab2020/">KIMLAB</a></span>
+								<!-- Bio copied from Joohyung's organizer entry below, for now; replace when he sends a speaker bio. -->
+								<div class="text-content short-text">
+								<br>
+									<p>Joohyung Kim is currently an Associate Professor of Electrical and Computer Engineering at the University of Illinois Urbana-Champaign. His research focuses on design and control for humanoid robots, systems for motion learning in robot hardware, and safe human-robot interaction. He received BSE and Ph.D. degrees in Electrical Engineering and Computer Science (EECS) from Seoul National University, Korea, in 2001 and 2012. He was a Research Scientist in Disney Research from 2013 to 2019. Prior to joining Disney, he was a postdoctoral fellow in the Robotics Institute at Carnegie Mellon University for the DARPA Robotics Challenge in 2013. From 2009 to 2012, he was a Research Staff Member in Samsung Advanced Institute of Technology, Korea, developing biped walking controllers for humanoid robots.</p>
+
+									<p><a target="_blank" href="https://publish.illinois.edu/kimlab2020/">KIMLAB (Kinetic Intelligent Machine LAB)</a></p>
+
+									<hr>
+
+								</div>
+
+								<div class="show-more show-more-speaker-section">
+									<a href="#">More Info</a>
+								</div>
+
+							</h1>
+						</div>
+
+						<div class="speaker_info_flex">
+							<a target="_blank"
 								href="https://www.willknight.com">
 								<img class="speaker_face object-fit_contain hvr-float"
 									src="images/speakers/Knight_Will.jpg"></a>
@@ -441,25 +1000,14 @@
 									href="https://www.willknight.com">
 									Will Knight</a>
 								<span class="cred">Designer, Animator &amp; Illustrator</span>
-								<span class="cred">Figment Ltd</span>
+								<span class="cred">Owner, <a target="_blank" href="https://www.turnthepage.studio/">turnthepage.studio</a></span>
 
 								<div class="text-content short-text">
 								<br>
-									<p>Will Knight is a designer, illustrator and visual storyteller with a particular interest in how form, imagery and motion shape human experience. His background spans industrial design, animation, film and children&rsquo;s picture books. He has supported R&amp;D and innovation projects for organisations including Procter &amp; Gamble, Ford, and Virgin Atlantic. His work encompasses new product concepts, internal communications and commercial mascot development, using visualisation and storytelling to help teams explore and develop ideas.</p>
-
-									<p>His product design work includes the characterful Aquafresh Little Teeth toothbrush range, and he is a named co-inventor on published patent applications for consumer technologies. His entertainment experience includes storytelling design for live and immersive productions such as Universal Studios&rsquo; <em>Fast &amp; Furious Live</em> and <em>UFC Noche</em> at Sphere in Las Vegas, alongside storyboarding for animated children&rsquo;s television series <em>Miffy&rsquo;s Adventures Big and Small</em> and <em>Digby Dragon</em>.</p>
-
-									<p>For Toyota Research Institute, Will produced and directed more than 35 short animated research films exploring future relationships between people and robots. Tested with older adults in Japan and North America, the films supported research that helped inform board-level investment decisions. The programme was awarded Silver in the Corporate Content Awards Europe 2022 for Best Use of Animation.</p>
-
-									<p>He also provided the character design of Punyo, TRI&rsquo;s soft, humanoid research robot, working with Alex Alspach to establish its distinctive visual identity.</p>
-
-									<p>He currently advises Walden Robotics on character and expression, contributing to physical form and industrial design decisions as well as eyes, lighting and body language.</p>
-
-									<p>Will holds an MA with Distinction in Children&rsquo;s Picture Book Illustration from Cambridge School of Art. His dissertation examined how visual perspective influences emotional experience, and his picture-book project <em>The HouseDragon</em> won the children&rsquo;s illustration category of the 2025 Batsford Prize.</p>
-
-									<p>His approach to robot character&mdash;&ldquo;remind, not replicate&rdquo;&mdash;draws on theories of human perception and combines product semantics with visual storytelling to explore how machines can communicate clearly and establish distinctive, appealing identities.</p>
+									<p>Will Knight is an industrial designer, animator and children&rsquo;s book illustrator. For Toyota Research Institute, he directed more than 35 animated research films and worked with Alex Alspach to design the character of <a target="_blank" href="https://medium.com/toyotaresearch/meet-punyo-tris-soft-robot-for-whole-body-manipulation-research-949c934ac3d8">Punyo</a>, a soft humanoid research robot. He advises Walden Robotics on character and expression through form, eyes, lighting and body language. His picture-book project <em>The HouseDragon</em> won the children&rsquo;s illustration category of the 2025 Batsford Prize.</p>
 
 									<p><a target="_blank" href="https://www.willknight.com">willknight.com</a>&nbsp;&middot;
+									<a target="_blank" href="https://www.turnthepage.studio/tri">turnthepage.studio/tri</a>&nbsp;&middot;
 									<a target="_blank" href="https://www.linkedin.com/in/willknight/">LinkedIn</a></p>
 
 									<hr>
@@ -521,6 +1069,11 @@
 								<span class="cred">Co-founder and CEO, <a target="_blank" href="https://liff.ai/">liff.ai</a></span>
 								<span class="cred">Courtesy Faculty, Robotics Institute,</span>
 								<span class="cred">Carnegie Mellon University</span>
+								<span class="cred talk_title"><span class="talk_label">Talk</span> &ldquo;Face, Body, Interaction: From Avatars to Humanoids&rdquo;</span>
+								<details class="talk_abstract">
+									<summary>Abstract</summary>
+									<p>Do we still need explicit representations for faces and bodies? As diffusion and vision-language models generate ever more convincing video of people, the temptation is to declare that character animation is solved. Pixels are the representation we have the most data for, but are they the right abstraction for real-time, interactive and controllable characters? In this talk I will suggest that interaction, not fidelity, is the key requirement for useful digital characters, and explore what that means for how we represent them, on screen and in physical bodies.</p>
+								</details>
 
 								<div class="text-content short-text">
 								<br>
@@ -718,47 +1271,6 @@
 			</div>
 		</section>
 
-		<div id="redbar"></div>		
-
-<!--
-  ______    ______   __    __  ________  _______   __    __  __        ________ 
- /      \  /      \ |  \  |  \|        \|       \ |  \  |  \|  \      |        \
-|  $$$$$$\|  $$$$$$\| $$  | $$| $$$$$$$$| $$$$$$$\| $$  | $$| $$      | $$$$$$$$
-| $$___\$$| $$   \$$| $$__| $$| $$__    | $$  | $$| $$  | $$| $$      | $$__    
- \$$    \ | $$      | $$    $$| $$  \   | $$  | $$| $$  | $$| $$      | $$  \   
- _\$$$$$$\| $$   __ | $$$$$$$$| $$$$$   | $$  | $$| $$  | $$| $$      | $$$$$   
-|  \__| $$| $$__/  \| $$  | $$| $$_____ | $$__/ $$| $$__/ $$| $$_____ | $$_____ 
- \$$    $$ \$$    $$| $$  | $$| $$     \| $$    $$ \$$    $$| $$     \| $$     \
-  \$$$$$$   \$$$$$$  \$$   \$$ \$$$$$$$$ \$$$$$$$   \$$$$$$  \$$$$$$$$ \$$$$$$$$                 
--->
-
-
-
-		<!-- Two -->
-	
-	
-		<span class="anchor" id="schedule"></span>
-		<section id="two" class="wrapper style1">
-
-			<div class="inner">
-
-				<h2><strong>Workshop Schedule</strong></h2>
-
-
-
-
-				<p><strong>The workshop schedule will be posted here once speakers are confirmed.</strong></p>
-
-				<!-- TBD: schedule table.
-				     The full 2025 table is kept in templates-from-2025.html - copy it back here
-				     and replace the times, speakers and talk titles. -->
-
-						
-
-
-			</div>
-
-		</section>	
 
 
 
@@ -783,7 +1295,7 @@
 					<div id="fun-title">
 						<div class="stamp ">
 							<div class="bighero-font">
-								⚡ Organizers ⚡
+								&nbsp;Organizers&nbsp;
 							</div>
 						</div>
 					</div>
@@ -1083,6 +1595,17 @@
 		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
 		<script src="assets/js/main.js"></script>
 		<script src="assets/js/showhideabstract.js"></script>
+
+		<!-- Schedule: the "Abstract" link shows or hides the abstract row below its talk. -->
+		<script>
+			document.querySelectorAll('.schedule .sched_abstract_toggle').forEach(function (link) {
+				link.addEventListener('click', function (e) {
+					e.preventDefault();
+					var open = link.closest('tr').classList.toggle('abstract_open');
+					link.setAttribute('aria-expanded', open ? 'true' : 'false');
+				});
+			});
+		</script>
 
 
 		<!--
