@@ -78,7 +78,46 @@
 
 		<!-- Page-specific styles (kept out of override.css, which the mixer page shares) -->
 		<style>
-			/* A little air between a speaker's credentials and the "More Info" toggle. */
+			/* Top bar: white at the very top of the page; once the page scrolls it
+			   fades to transparent and its contents (BAYMAX.ORG, TOP, the menu
+			   icon) turn black or white, whichever contrasts with the section
+			   behind them (50% lightness threshold). A script at the foot of
+			   the page sets .scrolled and each link's --bar-ink. */
+			#header.alt {
+				transition: background-color 0.35s ease;
+			}
+
+			#header.alt a,
+			#header.alt a[href="#nav"]:before {
+				transition: color 0.25s ease;
+			}
+
+			#header.alt.scrolled {
+				background-color: transparent;
+				box-shadow: none;
+			}
+
+			#header.alt.scrolled a,
+			#header.alt.scrolled a:hover,
+			#header.alt.scrolled a[href="#nav"]:before {
+				color: var(--bar-ink, #fff);
+			}
+
+			/* Tighter speaker cards above phone widths: less air around the
+			   photos and between rows. Photos keep their override.css size
+			   (65% of the card). */
+			@media screen and (min-width: 737px) {
+				#speaker_face_flex_grid .speaker_face {
+					margin: 0.3em 1em 0.45em;
+				}
+
+				#speaker_face_flex_grid .speaker_info_flex {
+					margin-top: 2px;
+					margin-bottom: 2.75rem;   /* air between the two rows */
+				}
+			}
+
+			/* A little air between a speaker's credentials and the "Bio" toggle. */
 			#speaker_face_flex_grid .show-more-speaker-section {
 				margin-top: 0.6em;
 			}
@@ -247,19 +286,38 @@
 			/* Talk title: under the credentials on a speaker card, and under the
 			   name in the schedule. Italic and lighter so it reads as a title. */
 			.cred.talk_title {
-				margin-top: 0.5em;
-				font-weight: 400;
+				text-wrap: pretty;
+				margin-top: 0.8em;
+				margin-bottom: 0.5em;
+				font-size: 1.3em;
+				line-height: 1.3;
+				font-weight: 600;
 				font-style: italic;
+				color: #fff;
+				width: fit-content;
+				max-width: 100%;
+				margin-left: auto;
+				margin-right: auto;
+				padding: 0.4em 0.85em 0.45em;
+				border: 1.5px solid #E3E653;
+				border-radius: 0.7rem;
 			}
+
+			/* "Abstract:" / "Bio:" at the start of each opened panel. */
+			#one .text-content .panel_label { font-weight: 700; color: #E3E653; }
 
 			.cred.talk_title .talk_label {
 				font-style: normal;
 				font-weight: 700;
-				font-size: 0.8em;
+				font-size: 0.62em;
 				text-transform: uppercase;
 				letter-spacing: 0.06em;
 				color: #E3E653;
 				margin-right: 0.3em;
+				/* Small caps sit on the baseline; lift them so their middle
+				   matches the middle of the title's capitals. */
+				position: relative;
+				top: -0.22em;
 			}
 
 			.schedule .sched_title {
@@ -323,33 +381,25 @@
 				color: #224e63;
 			}
 
-			/* Talk abstract on a speaker card: closed by default, opened by its
-			   "Abstract" link. (The schedule has its own version, further down.) */
-			.talk_abstract {
-				margin-top: 0.35em;
-				font-size: 1rem;
-				font-weight: 400;
-				font-style: normal;
-				line-height: 1.5;
-			}
+			/* Talk abstract on a speaker card: closed by default, opened by the
+			   "Abstract" link, which sits on one line with "Bio" under the card:
+			   Abstract &bull; Bio. (The schedule has its own version, further down.) */
+			/* The abstract panel is a .text-content block exactly like the bio
+			   below it (same classes, same open/closed states), so the two
+			   always share one set of text styles. Nothing is styled here. */
 
-			.talk_abstract summary {
-				display: inline-block;
+			/* A span, not a link: the shared bio script claims every link in
+			   .show-more. It inherits the size and weight of the "Bio" link. */
+			#one .show-more .abstract_toggle {
+				color: #F3E860;
 				cursor: pointer;
-				text-decoration: underline;
-				font-size: 0.9em;
-				list-style: none;
 			}
 
-			.talk_abstract summary::-webkit-details-marker { display: none; }
-
-			.talk_abstract p {
-				margin: 0.5em 0 0.3em 0;
-				text-wrap: pretty;
+			#one .show-more .toggle_sep {
+				margin: 0 0.55em;
+				color: #fff;
 			}
 
-			#one .talk_abstract summary { color: #E3E653; }
-			#one .talk_abstract p { text-align: left; font-size: 11pt; }
 
 
 
@@ -519,6 +569,117 @@
 				text-shadow: 0 1px 4px rgba(6, 2, 26, 0.7);
 			}
 
+			/* Mixer row: a flowing rainbow border with fairy sparkles.
+			   - ::before is a 3px ring (masked band) filled with a rainbow whose
+			     colours pulse at random; ::after is the same fill, blurred,
+			     as a breathing glow.
+			   - .mixer_sparkles holds short-lived bubbles spawned at
+			     random along the border by a script at the foot of the page.
+			   All three are positioned against the row. */
+			@property --mc1 { syntax: '<color>'; inherits: false; initial-value: #ff4fd8; }
+			@property --mc2 { syntax: '<color>'; inherits: false; initial-value: #3fd8ff; }
+			@property --mc3 { syntax: '<color>'; inherits: false; initial-value: #f6ff6a; }
+			@property --mc4 { syntax: '<color>'; inherits: false; initial-value: #5dffb0; }
+			@property --mc5 { syntax: '<color>'; inherits: false; initial-value: #b56bff; }
+			@property --mc6 { syntax: '<color>'; inherits: false; initial-value: #ff5f8f; }
+			@property --mc7 { syntax: '<color>'; inherits: false; initial-value: #6f8bff; }
+
+			#two .schedule tbody tr.sched_mixer { position: relative; }
+
+			.schedule tr.sched_mixer td:first-child::before,
+			.schedule tr.sched_mixer td:first-child::after {
+				content: '';
+				position: absolute;
+				pointer-events: none;
+				inset: -3px;
+				padding: 3px;
+				border-radius: calc(1.25rem + 3px);
+				/* Seven colour patches spaced round the ring. Each patch's colour
+				   is its own animated property with its own tempo, so the ring
+				   pulses unevenly instead of sweeping in one direction. */
+				background:
+					radial-gradient(22% 150% at   4%  50%, var(--mc1), transparent 72%),
+					radial-gradient(20% 150% at  22%   0%, var(--mc2), transparent 72%),
+					radial-gradient(20% 150% at  40% 100%, var(--mc3), transparent 72%),
+					radial-gradient(20% 150% at  58%   0%, var(--mc4), transparent 72%),
+					radial-gradient(20% 150% at  76% 100%, var(--mc5), transparent 72%),
+					radial-gradient(22% 150% at  96%  50%, var(--mc6), transparent 72%),
+					linear-gradient(90deg, var(--mc7), var(--mc3), var(--mc1), var(--mc5), var(--mc7));
+				-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+				-webkit-mask-composite: xor;
+				mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+				animation: mixer-c1 3.1s ease-in-out 0s infinite, mixer-c2 4.3s ease-in-out -1.2s infinite, mixer-c3 5.3s ease-in-out -2.9s infinite, mixer-c4 3.7s ease-in-out -0.7s infinite, mixer-c5 6.1s ease-in-out -3.8s infinite, mixer-c6 4.7s ease-in-out -2.1s infinite, mixer-c7 7.3s ease-in-out -4.4s infinite;
+			}
+
+			.schedule tr.sched_mixer td:first-child::after {
+				inset: -7px;
+				padding: 9px;
+				border-radius: calc(1.25rem + 7px);
+				filter: blur(7px);
+				animation: mixer-c1 3.1s ease-in-out 0s infinite, mixer-c2 4.3s ease-in-out -1.2s infinite, mixer-c3 5.3s ease-in-out -2.9s infinite, mixer-c4 3.7s ease-in-out -0.7s infinite, mixer-c5 6.1s ease-in-out -3.8s infinite, mixer-c6 4.7s ease-in-out -2.1s infinite, mixer-c7 7.3s ease-in-out -4.4s infinite, mixer-breathe 2.9s ease-in-out infinite alternate;
+			}
+
+			@keyframes mixer-c1 { 0% { --mc1: #ff4fd8; } 22% { --mc1: #6f8bff; } 47% { --mc1: #f6ff6a; } 68% { --mc1: #b56bff; } 86% { --mc1: #ff5f8f; } 100% { --mc1: #ff4fd8; } }
+			@keyframes mixer-c2 { 0% { --mc2: #3fd8ff; } 22% { --mc2: #ff4fd8; } 47% { --mc2: #5dffb0; } 68% { --mc2: #ffffff; } 86% { --mc2: #b56bff; } 100% { --mc2: #3fd8ff; } }
+			@keyframes mixer-c3 { 0% { --mc3: #f6ff6a; } 22% { --mc3: #ffb347; } 47% { --mc3: #ff4fd8; } 68% { --mc3: #3fd8ff; } 86% { --mc3: #c77dff; } 100% { --mc3: #f6ff6a; } }
+			@keyframes mixer-c4 { 0% { --mc4: #5dffb0; } 22% { --mc4: #b56bff; } 47% { --mc4: #3fd8ff; } 68% { --mc4: #ff5f8f; } 86% { --mc4: #f6ff6a; } 100% { --mc4: #5dffb0; } }
+			@keyframes mixer-c5 { 0% { --mc5: #b56bff; } 22% { --mc5: #ffffff; } 47% { --mc5: #ff4fd8; } 68% { --mc5: #6f8bff; } 86% { --mc5: #ffb347; } 100% { --mc5: #b56bff; } }
+			@keyframes mixer-c6 { 0% { --mc6: #ff5f8f; } 22% { --mc6: #3fd8ff; } 47% { --mc6: #b56bff; } 68% { --mc6: #f6ff6a; } 86% { --mc6: #5dffb0; } 100% { --mc6: #ff5f8f; } }
+			@keyframes mixer-c7 { 0% { --mc7: #6f8bff; } 22% { --mc7: #ff4fd8; } 47% { --mc7: #ffb347; } 68% { --mc7: #5dffb0; } 86% { --mc7: #c77dff; } 100% { --mc7: #6f8bff; } }
+
+			@keyframes mixer-breathe {
+				from { opacity: 0.45; }
+				to   { opacity: 0.95; }
+			}
+
+			/* Bubbles drift a little past the row; on a phone the row is close
+			   to the screen edge, so stop them widening the page. */
+			#two { overflow-x: clip; }
+
+			.schedule tr.sched_mixer .mixer_sparkles {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				text-shadow: none;
+			}
+
+			/* One bubble: the outer span carries position and motion; the inner
+			   ::before is the bubble itself, a clear centre with a tinted rim and
+			   a small highlight. .drop is a droplet thrown off when one pops. */
+			.mixer_sparkles i {
+				position: absolute;
+				left: 0;
+				top: 0;
+				width: var(--s);
+				height: var(--s);
+				margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+				will-change: transform, opacity;
+			}
+
+			.mixer_sparkles i::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				border-radius: 50%;
+				border: 1px solid var(--c);
+				background:
+					radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0 9%, rgba(255,255,255,0) 24%),
+					radial-gradient(circle at 68% 74%, rgba(255,255,255,0.45) 0 6%, rgba(255,255,255,0) 18%),
+					radial-gradient(circle, rgba(255,255,255,0.06) 45%, color-mix(in srgb, var(--c) 45%, transparent) 82%, color-mix(in srgb, var(--c) 80%, transparent) 100%);
+				box-shadow: 0 0 4px color-mix(in srgb, var(--c) 55%, transparent);
+			}
+
+			.mixer_sparkles i.drop::before {
+				border: 0;
+				box-shadow: none;
+				background: var(--c);
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.schedule tr.sched_mixer td:first-child::before,
+				.schedule tr.sched_mixer td:first-child::after { animation: none; }
+			}
+
 			.schedule tr.sched_mixer td:first-child { border-radius: 1.25rem 0 0 1.25rem; }
 			.schedule tr.sched_mixer td:last-child  { border-radius: 0 1.25rem 1.25rem 0; }
 
@@ -537,10 +698,54 @@
 				vertical-align: middle;
 			}
 
+			/* Three separate links: the title and "Details and RSVP" open the
+			   mixer page, "[map]" beside the venue name opens Google Maps. */
 			.schedule tr.sched_mixer a {
-				display: block;
 				color: whitesmoke;
 				text-decoration: none;
+			}
+
+			/* Mixer text on the left, sponsor on the right. The TRI artwork is
+			   red, black and grey on transparency, so it sits on a white chip
+			   (as on the mixer page) to stay legible on the dark card. On a
+			   narrower screens a second copy under the time is used instead (below). */
+			.schedule tr.sched_mixer .sched_mixer_body {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.6em 1.5em;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_text { flex: 1 1 auto; }
+
+			.schedule tr.sched_mixer .sched_mixer_sponsor {
+				flex: none;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 0.35em;
+				text-shadow: none;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_sponsor_label {
+				font-size: 0.68em;
+				font-weight: 700;
+				line-height: 1;
+				text-transform: uppercase;
+				letter-spacing: 0.12em;
+				color: #E3E653;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_sponsor img {
+				display: block;
+				height: 56px;
+				width: auto;
+				/* More white above and below than at the sides, so the chip
+				   comes out close to square (the artwork is 333x261). */
+				box-sizing: content-box;   /* height above is the artwork, not the chip */
+				padding: 11px 8px;
+				background: #fff;
+				border-radius: 0.5rem;
 			}
 
 			.schedule tr.sched_mixer .sched_mixer_title {
@@ -549,8 +754,71 @@
 				letter-spacing: 0.03em;
 			}
 
+			.schedule tr.sched_mixer .sched_mixer_venue {
+				font-size: 1.12em;
+				font-weight: 700;
+				color: #fff;
+			}
+
 			.schedule tr.sched_mixer .sched_mixer_link {
 				text-decoration: underline;
+			}
+
+			/* Mixer card below 981px (phones, tablets, narrow windows), where there
+			   is no room for the sponsor beside the text: the time moves up level with the title, and
+			   the sponsor sits under the time, beside the white text, instead
+			   of under the text. That copy of the sponsor lives in the time
+			   cell and is hidden on wider screens. */
+			.schedule tr.sched_mixer .sched_mixer_sponsor_m { display: none; }
+
+			@media screen and (max-width: 980px) {
+				/* Time-plus-logo and the text block are each centred in the row. */
+				#two .schedule tbody tr.sched_mixer td { vertical-align: middle; }
+
+				.schedule tr.sched_mixer .sched_time_2019 {
+					font-size: 1em;   /* so its 1.1em padding equals the text cell's */
+					padding-top: 1.1em;
+					padding-bottom: 1.1em;
+					text-align: center;
+				}
+
+				/* Same line box as the title beside it. */
+				.schedule tr.sched_mixer .sched_mixer_time {
+					display: block;
+					line-height: 1.65rem;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_title {
+					display: inline-block;
+					line-height: 1.65rem;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_body .sched_mixer_sponsor { display: none; }
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor_m {
+					display: flex;
+					margin-top: 0.55rem;
+					font-size: 1rem;
+					font-weight: 400;
+				}
+
+				/* No "Sponsor" label here: the logo alone, under the time. */
+				.schedule tr.sched_mixer .sched_mixer_sponsor_m .sched_mixer_sponsor_label { display: none; }
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor_m img {
+					height: 48px;
+					padding: 10px 7px;
+				}
+			}
+
+			/* Between phone and desktop the time keeps its larger size; its
+			   padding is scaled so it still starts level with the text cell. */
+			@media screen and (min-width: 481px) and (max-width: 980px) {
+				.schedule tr.sched_mixer .sched_time_2019 {
+					font-size: 1.35em;
+					padding-top: 0.815em;
+					padding-bottom: 0.815em;
+				}
 			}
 
 			/* Phones: the shared rule gives the time column 185px plus a 60px
@@ -746,8 +1014,17 @@
 								<div class="sched_who"><img class="sched_face" src="images/speakers/Kim_Joohyung_Pooh.jpg" alt="">
 								<div>
 									<strong class="sched_name">Joohyung Kim</strong>
+									<br><span class="sched_title">&ldquo;The Illusion of Life in Robotics&rdquo;</span>
 									<br>Associate Professor, University of Illinois Urbana-Champaign, &amp; Director of KIMLAB
+									<br><a href="#" class="sched_abstract_toggle" aria-expanded="false">Abstract</a>
 								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_abstract_row">
+							<td></td>
+							<td class="sched_speaker_2019">
+								<p>The illusion of life in animation is not simply about creating motion, but about using motion to convey a character&rsquo;s intention, emotion, personality, and sense of life. In this talk, I will discuss how the illusion of life in animation differs from that in robotics, and what that difference means. In particular, I will frame teleoperation as a new form of animation, where humans &ldquo;perform&rdquo; motion and intention through robotic bodies, and connect this idea to data collection for robot learning and embodied intelligence. I will also discuss how creating robotics videos is not merely a way to showcase results, but an important medium for communicating physical motion, interaction, and the broader vision of the research. Ultimately, this talk explores how we can move beyond creating an &ldquo;illusion of life&rdquo; in robots toward building intelligent machines that can sense, learn, adapt, and act in the real world.</p>
 							</td>
 						</tr>
 
@@ -758,6 +1035,7 @@
 								<div class="sched_who"><img class="sched_face" src="images/speakers/Mahler_Moshe.jpg" alt="">
 								<div>
 									<strong class="sched_name">Moshe Mahler</strong>
+									<br><span class="sched_title">&ldquo;Animated design thinking&rdquo;</span>
 									<br>Faculty at the Entertainment Technology Center at Carnegie Mellon University, &amp; Principal and Owner, BIG eMotion Technologies
 								</div></div>
 							</td>
@@ -801,6 +1079,7 @@
 								<div class="sched_who"><img class="sched_face" src="images/speakers/Oh_Jean.jpg" alt="">
 								<div>
 									<strong class="sched_name">Jean Oh</strong>
+									<br><span class="sched_title">&ldquo;The Robot Fashion Show from Multiple Perspectives&rdquo;</span>
 									<br>Associate Research Professor, Robotics Institute, Carnegie Mellon University, &amp; Director, roBot Intelligence Group (BIG)
 								</div></div>
 							</td>
@@ -843,7 +1122,7 @@
 								<div class="sched_who"><img class="sched_face" src="images/speakers/Allard_Eric_face.jpg" alt="">
 								<div>
 									<strong class="sched_name">Eric Allard</strong>
-									<br><span class="sched_title">&ldquo;Robonality&trade; Humanizing the future of humanoid robotics.&rdquo;</span>
+									<br><span class="sched_title">&ldquo;Robonality&trade; - Humanizing the future of humanoid robotics.&rdquo;</span>
 									<br>Special Effects Supervisor, Founder, Allfx, Inc., &amp; Creator of Johnny 5 (<em>Short Circuit</em>)
 								</div></div>
 							</td>
@@ -880,11 +1159,24 @@
 
 						<tr class="sched_mixer">
 							<td class="sched_time_2019">
-								7:00&nbsp;pm</td>
+								<span class="sched_mixer_time">7:00&nbsp;pm</span>
+								<!-- Phone copy of the sponsor; the desktop copy is in the next cell. -->
+								<a class="sched_mixer_sponsor sched_mixer_sponsor_m" href="https://www.tri.global/" target="_blank" rel="noopener">
+									<span class="sched_mixer_sponsor_label">Sponsor</span>
+									<img src="images/logos/tri.png" alt="Toyota Research Institute">
+								</a></td>
 							<td class="sched_speaker_2019">
-								<a href="mixer/" target="_blank" rel="noopener"><strong class="sched_mixer_title">BAYMAX MIXER!</strong>
-								<br>Clara&rsquo;s Junction &middot; drinks and small bites on the house
-								<br><span class="sched_mixer_link">Details and RSVP</span></a>
+								<div class="sched_mixer_body">
+								<div class="sched_mixer_text">
+								<a href="mixer/" target="_blank" rel="noopener"><strong class="sched_mixer_title">BAYMAX MIXER!</strong></a>
+								<br><strong class="sched_mixer_venue">Clara&rsquo;s Junction</strong> <a class="sched_mixer_link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Clara%27s+Junction%2C+2221+Tasman+Dr%2C+Santa+Clara%2C+CA+95054">[map]</a> &middot; drinks and small bites on the house &middot; first&nbsp;come, first&nbsp;served
+								<br><a class="sched_mixer_link" href="mixer/" target="_blank" rel="noopener">Details and RSVP</a>
+								</div>
+								<a class="sched_mixer_sponsor" href="https://www.tri.global/" target="_blank" rel="noopener">
+									<span class="sched_mixer_sponsor_label">Sponsor</span>
+									<img src="images/logos/tri.png" alt="Toyota Research Institute">
+								</a>
+								</div>
 							</td>
 						</tr>
 
@@ -937,11 +1229,11 @@
 								<span class="cred">Special Effects Supervisor</span>
 								<span class="cred">Founder, <a target="_blank" href="https://www.allfx.com/">Allfx, Inc.</a></span>
 								<span class="cred">Creator of Johnny 5 (<em>Short Circuit</em>)</span>
-								<span class="cred talk_title"><span class="talk_label">Talk</span> &ldquo;Robonality&trade; Humanizing the future of humanoid robotics.&rdquo;</span>
+								<span class="cred talk_title">&ldquo;Robonality&trade; - Humanizing the future of humanoid robotics.&rdquo;</span>
 								<!-- Bio adapted from the "About Eric Allard" and company sections of https://www.allfx.com/ (Oct 2026). Eric supplied no bio text in the invite sheet; replace if he sends his own. -->
 								<div class="text-content short-text">
 								<br>
-									<p>Eric Allard is an Academy Award&ndash;nominated special effects supervisor and the founder of Allfx, Inc. Since 1983 he has led live-action effects on high-visibility features, television and commercials, working with some of the industry's finest craftsmen.</p>
+									<p><strong class="panel_label">Bio:</strong> Eric Allard is an Academy Award&ndash;nominated special effects supervisor and the founder of Allfx, Inc. Since 1983 he has led live-action effects on high-visibility features, television and commercials, working with some of the industry's finest craftsmen.</p>
 
 									<p>He is best known as the creator of Johnny 5, the robot built for the film <em>Short Circuit</em>, and of the original Energizer Bunny, which Allfx designed, built and brought to life in over 100 commercials. His other credits include <em>Demolition Man</em>, <em>Alien Resurrection</em>, <em>Stuart Little</em> and <em>The Matrix Reloaded</em>, creatures such as the Zuni Doll in <em>Trilogy of Terror II</em> and characters for <em>Teenage Mutant Ninja Turtles III</em>, and TV series including <em>Max Headroom</em> and <em>Alien Nation</em>.</p>
 
@@ -956,7 +1248,7 @@
 								</div>
 
 								<div class="show-more show-more-speaker-section">
-									<a href="#">More Info</a>
+									<a href="#">Bio</a>
 								</div>
 
 							</h1>
@@ -973,10 +1265,14 @@
 									Joohyung Kim</a>
 								<span class="cred">Associate Professor, University of Illinois Urbana-Champaign</span>
 								<span class="cred">Director, <a target="_blank" href="https://publish.illinois.edu/kimlab2020/">KIMLAB</a></span>
+								<span class="cred talk_title">&ldquo;The Illusion of Life in Robotics&rdquo;</span>
+								<div class="text-content short-text talk_abstract">
+									<p><strong class="panel_label">Abstract:</strong> The illusion of life in animation is not simply about creating motion, but about using motion to convey a character&rsquo;s intention, emotion, personality, and sense of life. In this talk, I will discuss how the illusion of life in animation differs from that in robotics, and what that difference means. In particular, I will frame teleoperation as a new form of animation, where humans &ldquo;perform&rdquo; motion and intention through robotic bodies, and connect this idea to data collection for robot learning and embodied intelligence. I will also discuss how creating robotics videos is not merely a way to showcase results, but an important medium for communicating physical motion, interaction, and the broader vision of the research. Ultimately, this talk explores how we can move beyond creating an &ldquo;illusion of life&rdquo; in robots toward building intelligent machines that can sense, learn, adapt, and act in the real world.</p>
+								</div>
 								<!-- Bio copied from Joohyung's organizer entry below, for now; replace when he sends a speaker bio. -->
 								<div class="text-content short-text">
 								<br>
-									<p>Joohyung Kim is currently an Associate Professor of Electrical and Computer Engineering at the University of Illinois Urbana-Champaign. His research focuses on design and control for humanoid robots, systems for motion learning in robot hardware, and safe human-robot interaction. He received BSE and Ph.D. degrees in Electrical Engineering and Computer Science (EECS) from Seoul National University, Korea, in 2001 and 2012. He was a Research Scientist in Disney Research from 2013 to 2019. Prior to joining Disney, he was a postdoctoral fellow in the Robotics Institute at Carnegie Mellon University for the DARPA Robotics Challenge in 2013. From 2009 to 2012, he was a Research Staff Member in Samsung Advanced Institute of Technology, Korea, developing biped walking controllers for humanoid robots.</p>
+									<p><strong class="panel_label">Bio:</strong> Joohyung Kim is currently an Associate Professor of Electrical and Computer Engineering at the University of Illinois Urbana-Champaign. His research focuses on design and control for humanoid robots, systems for motion learning in robot hardware, and safe human-robot interaction. He received BSE and Ph.D. degrees in Electrical Engineering and Computer Science (EECS) from Seoul National University, Korea, in 2001 and 2012. He was a Research Scientist in Disney Research from 2013 to 2019. Prior to joining Disney, he was a postdoctoral fellow in the Robotics Institute at Carnegie Mellon University for the DARPA Robotics Challenge in 2013. From 2009 to 2012, he was a Research Staff Member in Samsung Advanced Institute of Technology, Korea, developing biped walking controllers for humanoid robots.</p>
 
 									<p><a target="_blank" href="https://publish.illinois.edu/kimlab2020/">KIMLAB (Kinetic Intelligent Machine LAB)</a></p>
 
@@ -985,7 +1281,7 @@
 								</div>
 
 								<div class="show-more show-more-speaker-section">
-									<a href="#">More Info</a>
+									<span class="abstract_toggle" role="button" tabindex="0" aria-expanded="false">Abstract</span><span class="toggle_sep" aria-hidden="true">&bull;</span><a href="#">Bio</a>
 								</div>
 
 							</h1>
@@ -1002,11 +1298,11 @@
 									Will Knight</a>
 								<span class="cred">Designer, Animator &amp; Illustrator</span>
 								<span class="cred">Owner, <a target="_blank" href="https://www.turnthepage.studio/">turnthepage.studio</a></span>
-								<span class="cred talk_title"><span class="talk_label">Talk</span> &ldquo;The Human in the Room. Designing robots people can relate to.&rdquo;</span>
+								<span class="cred talk_title">&ldquo;The Human in the Room.<br>Designing robots people can relate to.&rdquo;</span>
 
 								<div class="text-content short-text">
 								<br>
-									<p>Will Knight is an industrial designer, animator and children&rsquo;s book illustrator. For Toyota Research Institute, he directed more than 35 animated research films and worked with Alex Alspach to design the character of <a target="_blank" href="https://medium.com/toyotaresearch/meet-punyo-tris-soft-robot-for-whole-body-manipulation-research-949c934ac3d8">Punyo</a>, a soft humanoid research robot. He advises Walden Robotics on character and expression through form, eyes, lighting and body language. His picture-book project <em>The HouseDragon</em> won the children&rsquo;s illustration category of the 2025 Batsford Prize.</p>
+									<p><strong class="panel_label">Bio:</strong> Will Knight is an industrial designer, animator and children&rsquo;s book illustrator. For Toyota Research Institute, he directed more than 35 animated research films and worked with Alex Alspach to design the character of <a target="_blank" href="https://medium.com/toyotaresearch/meet-punyo-tris-soft-robot-for-whole-body-manipulation-research-949c934ac3d8">Punyo</a>, a soft humanoid research robot. He advises Walden Robotics on character and expression through form, eyes, lighting and body language. His picture-book project <em>The HouseDragon</em> won the children&rsquo;s illustration category of the 2025 Batsford Prize.</p>
 
 									<p><a target="_blank" href="https://www.willknight.com">willknight.com</a>&nbsp;&middot;
 									<a target="_blank" href="https://www.turnthepage.studio/tri">turnthepage.studio/tri</a>&nbsp;&middot;
@@ -1017,7 +1313,7 @@
 								</div>
 
 								<div class="show-more show-more-speaker-section">
-									<a href="#">More Info</a>
+									<a href="#">Bio</a>
 								</div>
 
 							</h1>
@@ -1035,10 +1331,11 @@
 								<span class="cred">Faculty at the Entertainment Technology Center</span>
 								<span class="cred">at Carnegie Mellon University</span>
 								<span class="cred">Principal and Owner, <a target="_blank" href="https://bigemotiontech.com/">BIG eMotion Technologies</a></span>
+								<span class="cred talk_title">&ldquo;Animated design thinking&rdquo;</span>
 
 								<div class="text-content short-text">
 								<br>
-									<p>Moshe Mahler is an award-winning professional innovator, animator, and storyteller whose work has been featured in attractions at Disney Parks and Resorts and shown worldwide at prestigious venues including SIGGRAPH, UIST, Comic Con, and Ars Electronica. Mahler's animated short film, &ldquo;The Art of Weightlessness&rdquo; won SIGGRAPH's Best in Show Award in 2024, and qualified for an Academy Award. For nearly a decade, Mahler led The Creative Technology Team at Disney Research of The Walt Disney Company, where he served as the Principal Artist. Under his supervision, the team worked hand in hand with elite Research Scientists to invent and utilize new technologies across the Walt Disney Company, collaborating with Pixar, Walt Disney Animation Studios, Disney Consumer Products, Disney Television Animation, Imagineering, and more. Mahler has authored more than a dozen technical paper publications at premiere conferences and is an inventor of four issued patents. Moshe currently holds a Faculty position at <a target="_blank" href="https://www.etc.cmu.edu/">The Entertainment Technology Center</a> of Carnegie Mellon University and is a Principal and Owner of <a target="_blank" href="https://bigemotiontech.com/">BIG eMotion Technologies</a>.</p>
+									<p><strong class="panel_label">Bio:</strong> Moshe Mahler is an award-winning professional innovator, animator, and storyteller whose work has been featured in attractions at Disney Parks and Resorts and shown worldwide at prestigious venues including SIGGRAPH, UIST, Comic Con, and Ars Electronica. Mahler's animated short film, &ldquo;The Art of Weightlessness&rdquo; won SIGGRAPH's Best in Show Award in 2024, and qualified for an Academy Award. For nearly a decade, Mahler led The Creative Technology Team at Disney Research of The Walt Disney Company, where he served as the Principal Artist. Under his supervision, the team worked hand in hand with elite Research Scientists to invent and utilize new technologies across the Walt Disney Company, collaborating with Pixar, Walt Disney Animation Studios, Disney Consumer Products, Disney Television Animation, Imagineering, and more. Mahler has authored more than a dozen technical paper publications at premiere conferences and is an inventor of four issued patents. Moshe currently holds a Faculty position at <a target="_blank" href="https://www.etc.cmu.edu/">The Entertainment Technology Center</a> of Carnegie Mellon University and is a Principal and Owner of <a target="_blank" href="https://bigemotiontech.com/">BIG eMotion Technologies</a>.</p>
 
 									<p>Moshe received his BFA from Carnegie Mellon University in 2003. While completing his artistic studies, Moshe joined Stage 3, an interdisciplinary research group at Carnegie Mellon, created and led by Prof. Randy Pausch. Upon graduation, Mahler joined The Carnegie Mellon Graphics Lab as a Senior Animation Designer under the direction of Prof. Jessica Hodgins. From 2011-2018 Moshe was a creative technology lead for Disney Research of The Walt Disney Company. Moshe was also a founding member of Tulco Labs, Thomas Tull's tech studio.</p>
 
@@ -1053,7 +1350,7 @@
 								</div>
 
 								<div class="show-more show-more-speaker-section">
-									<a href="#">More Info</a>
+									<a href="#">Bio</a>
 								</div>
 
 							</h1>
@@ -1071,15 +1368,14 @@
 								<span class="cred">Co-founder and CEO, <a target="_blank" href="https://liff.ai/">liff.ai</a></span>
 								<span class="cred">Courtesy Faculty, Robotics Institute,</span>
 								<span class="cred">Carnegie Mellon University</span>
-								<span class="cred talk_title"><span class="talk_label">Talk</span> &ldquo;Face, Body, Interaction: From Avatars to Humanoids&rdquo;</span>
-								<details class="talk_abstract">
-									<summary>Abstract</summary>
-									<p>Do we still need explicit representations for faces and bodies? As diffusion and vision-language models generate ever more convincing video of people, the temptation is to declare that character animation is solved. Pixels are the representation we have the most data for, but are they the right abstraction for real-time, interactive and controllable characters? In this talk I will suggest that interaction, not fidelity, is the key requirement for useful digital characters, and explore what that means for how we represent them, on screen and in physical bodies.</p>
-								</details>
+								<span class="cred talk_title">&ldquo;Face, Body, Interaction:<br>From Avatars to Humanoids&rdquo;</span>
+								<div class="text-content short-text talk_abstract">
+									<p><strong class="panel_label">Abstract:</strong> Do we still need explicit representations for faces and bodies? As diffusion and vision-language models generate ever more convincing video of people, the temptation is to declare that character animation is solved. Pixels are the representation we have the most data for, but are they the right abstraction for real-time, interactive and controllable characters? In this talk I will suggest that interaction, not fidelity, is the key requirement for useful digital characters, and explore what that means for how we represent them, on screen and in physical bodies.</p>
+								</div>
 
 								<div class="text-content short-text">
 								<br>
-									<p>Iain Matthews has spent more than two decades building systems at the intersection of computer vision, graphics and machine learning for digital humans. He is co-founder and CEO of <a target="_blank" href="https://liff.ai/">liff.ai</a>, building social intelligence for digital and physical AI.</p>
+									<p><strong class="panel_label">Bio:</strong> Iain Matthews has spent more than two decades building systems at the intersection of computer vision, graphics and machine learning for digital humans. He is co-founder and CEO of <a target="_blank" href="https://liff.ai/">liff.ai</a>, building social intelligence for digital and physical AI.</p>
 
 									<p>Previously, he led a research team at Epic Games, shipping real-time ML systems for facial animation, body deformation and character pipelines in Unreal Engine and MetaHuman. Earlier, he created the facial motion capture system used on <em>Avatar</em> and <em>Tintin</em> at Weta Digital, for which he received an Academy Scientific and Engineering Award in 2017.</p>
 
@@ -1094,7 +1390,7 @@
 								</div>
 
 								<div class="show-more show-more-speaker-section">
-									<a href="#">More Info</a>
+									<span class="abstract_toggle" role="button" tabindex="0" aria-expanded="false">Abstract</span><span class="toggle_sep" aria-hidden="true">&bull;</span><a href="#">Bio</a>
 								</div>
 
 							</h1>
@@ -1112,10 +1408,11 @@
 								<span class="cred">Associate Research Professor, Robotics Institute,</span>
 								<span class="cred">Carnegie Mellon University</span>
 								<span class="cred">Director, <a target="_blank" href="https://www.cs.cmu.edu/~jeanoh/big/">roBot Intelligence Group (BIG)</a></span>
+								<span class="cred talk_title">&ldquo;The Robot Fashion Show<br>from Multiple Perspectives&rdquo;</span>
 
 								<div class="text-content short-text">
 								<br>
-									<p>Jean H. Oh is an Associate Research Professor and Director of <a target="_blank" href="https://cmubig.github.io/">roBot Intelligence Group (BIG)</a> at the Robotics Institute at Carnegie Mellon University (CMU). Jean&rsquo;s research goal is to create robots that can co-exist and collaborate with humans in shared environments, continuously learning to improve themselves over time through training, exploration, and interaction. The philosophical goal of Jean&rsquo;s research is to develop technologies to remind us of &ldquo;what makes us human,&rdquo; promoting humanity such as safety, creativity, and compassion.</p>
+									<p><strong class="panel_label">Bio:</strong> Jean H. Oh is an Associate Research Professor and Director of <a target="_blank" href="https://cmubig.github.io/">roBot Intelligence Group (BIG)</a> at the Robotics Institute at Carnegie Mellon University (CMU). Jean&rsquo;s research goal is to create robots that can co-exist and collaborate with humans in shared environments, continuously learning to improve themselves over time through training, exploration, and interaction. The philosophical goal of Jean&rsquo;s research is to develop technologies to remind us of &ldquo;what makes us human,&rdquo; promoting humanity such as safety, creativity, and compassion.</p>
 
 									<p>Jean is best known for her contributions to socially compliant navigation and interdisciplinary physical AI research between robotics and arts. Jean&rsquo;s work has won and been nominated for best paper awards at various robotics conferences including IEEE International Conference on Robotics and Automation (ICRA), IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), IEEE-RAS International Conference on Humanoid Robots (Humanoids), and ACM/IEEE International Conference on Human-Robot Interaction (HRI), and featured in media worldwide including New York Times, CNET, Arirang TV, ABC, CBS, and KBS.</p>
 
@@ -1129,7 +1426,7 @@
 								</div>
 
 								<div class="show-more show-more-speaker-section">
-									<a href="#">More Info</a>
+									<a href="#">Bio</a>
 								</div>
 
 							</h1>
@@ -1597,6 +1894,327 @@
 		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
 		<script src="assets/js/main.js"></script>
 		<script src="assets/js/showhideabstract.js"></script>
+		<script>
+			// This page labels the bio toggle "Bio" / "Hide Bio"; the shared
+			// script's own labels are "More Info" / "Less Info".
+			function getShowLinkText(currentText) {
+				return currentText.trim().toUpperCase() === "BIO" ? "Hide Bio" : "Bio";
+			}
+		</script>
+
+		<!-- Mixer row: bubbles. They form at random points along the row's border,
+		     float up with a wobble and pop. Mostly a steady scatter, with an
+		     occasional flurry streaming off one spot. -->
+		<script>
+			(function () {
+				var row = document.querySelector('.schedule tr.sched_mixer');
+				if (!row || !row.animate) return;
+				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+				var layer = document.createElement('span');
+				layer.className = 'mixer_sparkles';
+				layer.setAttribute('aria-hidden', 'true');
+				row.cells[0].appendChild(layer);
+
+				// Saturated enough to show on the light page background outside the row.
+				var COLORS = ['#ff4fd8', '#b56bff', '#7d8bff', '#2fc8ff', '#ffc531', '#ff6fa8', '#c77dff', '#35e0a0'];
+				function rand(a, b) { return a + Math.random() * (b - a); }
+				function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+				// A random point on the row's edge, as {x, y, nx, ny}: position
+				// plus the outward direction at that point.
+				function edgePoint(w, h) {
+					var d = Math.random() * 2 * (w + h);
+					if (d < w) return { x: d, y: 0, nx: 0, ny: -1 };
+					d -= w;
+					if (d < h) return { x: w, y: d, nx: 1, ny: 0 };
+					d -= h;
+					if (d < w) return { x: d, y: h, nx: 0, ny: 1 };
+					return { x: 0, y: d - w, nx: -1, ny: 0 };
+				}
+
+				// Droplets thrown outward where a bubble pops.
+				function pop(x, y, size, color) {
+					var n = Math.floor(size > 24 ? rand(9, 14) : rand(4, 7));
+					for (var k = 0; k < n; k++) {
+						var d = document.createElement('i');
+						d.className = 'drop';
+						d.style.setProperty('--s', (size > 24 ? rand(2.5, 5) : rand(1.5, 3)).toFixed(1) + 'px');
+						d.style.setProperty('--c', color);
+						layer.appendChild(d);
+						var a = rand(0, Math.PI * 2), reach = size * rand(0.7, 1.4);
+						var a2 = d.animate([
+							{ transform: 'translate(' + (x + Math.cos(a) * size * 0.4).toFixed(1) + 'px,' + (y + Math.sin(a) * size * 0.4).toFixed(1) + 'px) scale(1)', opacity: 0.9 },
+							{ transform: 'translate(' + (x + Math.cos(a) * reach).toFixed(1) + 'px,' + (y + Math.sin(a) * reach + 3).toFixed(1) + 'px) scale(0.3)', opacity: 0 }
+						], { duration: rand(220, 420), easing: 'ease-out', fill: 'both' });
+						a2.onfinish = (function (el) { return function () { el.remove(); }; })(d);
+					}
+				}
+
+				// One bubble: swells from a point on the border, floats up with a
+				// sideways wobble, then pops.
+				function sparkle(pt, opts) {
+					opts = opts || {};
+					var el = document.createElement('i');
+					// Rarely (about 1 in 40) a giant, 25px to 90px.
+					var giant = !opts.size && Math.random() < 0.025;
+					// Otherwise a wide spread from 4px to 51px, weighted towards small.
+					var size = opts.size || (giant ? rand(25, 90) : 4 + Math.pow(Math.random(), 1.5) * 47);
+					var color = pick(COLORS);
+					el.style.setProperty('--s', size.toFixed(1) + 'px');
+					el.style.setProperty('--c', color);
+					layer.appendChild(el);
+
+					var x = pt.x + rand(-4, 4), y = pt.y + rand(-4, 4);
+					var rise = opts.rise || (giant ? rand(40, 90) : rand(16, 60));
+					var push = rand(2, 10);                        // a little way out from the border first
+					var sway = rand(4, 12) * (Math.random() < 0.5 ? -1 : 1);
+					var wind = rand(-14, 14);
+					var steps = 6, frames = [];
+					function at(t) {
+						return {
+							px: x + pt.nx * push * Math.min(1, t * 3) + wind * t + Math.sin(t * Math.PI * rand(2.6, 3.4)) * sway,
+							py: y + pt.ny * push * Math.min(1, t * 3) - rise * t
+						};
+					}
+					frames.push({ transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(0)', opacity: 0, offset: 0 });
+					for (var k = 1; k <= steps; k++) {
+						var t = k / steps * 0.92, pos = at(k / steps);
+						frames.push({
+							transform: 'translate(' + pos.px.toFixed(1) + 'px,' + pos.py.toFixed(1) + 'px) scale(' + (0.75 + 0.25 * k / steps + rand(-0.04, 0.04)).toFixed(2) + ')',
+							opacity: k === 1 ? 0.9 : rand(0.75, 1),
+							offset: t
+						});
+					}
+					var end = at(1);
+					frames.push({ transform: 'translate(' + end.px.toFixed(1) + 'px,' + end.py.toFixed(1) + 'px) scale(1.45)', opacity: 0, offset: 1 });
+					var anim = el.animate(frames, { duration: opts.duration || (giant ? rand(3200, 5200) : rand(1500, 3800)), delay: opts.delay || 0, easing: 'linear', fill: 'both' });
+					anim.onfinish = function () {
+						el.remove();
+						if (size > 7 && layer.childElementCount < 220) pop(end.px, end.py, size, color);
+					};
+				}
+
+				// A flurry: a stream of small bubbles rising off one spot.
+				function flurry(w, h) {
+					var pt = edgePoint(w, h);
+					var n = Math.floor(rand(7, 15));
+					for (var i = 0; i < n; i++) {
+						sparkle({ x: pt.x + rand(-22, 22) * Math.abs(pt.ny), y: pt.y + rand(-14, 14) * Math.abs(pt.nx), nx: pt.nx, ny: pt.ny },
+							{ size: rand(3, 13), rise: rand(30, 80), delay: rand(0, 700), duration: rand(1200, 2600) });
+					}
+				}
+
+				var visible = false, timer = null;
+				function tick() {
+					timer = null;
+					if (!visible || document.hidden) return;
+					var w = row.offsetWidth, h = row.offsetHeight;
+					if (layer.childElementCount < 160) {
+						var n = Math.random() < 0.15 ? 2 : 1;
+						while (n--) sparkle(edgePoint(w, h));
+						if (Math.random() < 0.05) flurry(w, h);
+					}
+					// Uneven gaps: mostly quick, now and then a short lull.
+					timer = setTimeout(tick, Math.random() < 0.15 ? rand(410, 865) : rand(100, 310));
+				}
+				function start() { if (!timer) tick(); }
+
+				if ('IntersectionObserver' in window) {
+					new IntersectionObserver(function (entries) {
+						visible = entries[0].isIntersecting;
+						if (visible) start();
+					}, { rootMargin: '80px' }).observe(row);
+				} else {
+					visible = true;
+					start();
+				}
+				document.addEventListener('visibilitychange', function () {
+					if (!document.hidden && visible) start();
+				});
+			})();
+		</script>
+
+		<!-- Top bar: transparent once the page scrolls, with each item black or
+		     white depending on the lightness of the background behind it. -->
+		<script>
+			(function () {
+				var header = document.getElementById('header');
+				if (!header) return;
+				var links = [].slice.call(header.querySelectorAll('a'));
+
+				// Lightness (0-1) of the first solid background colour found at a
+				// point, ignoring the header itself and images passing under it.
+				function lightnessAt(x, y) {
+					var stack = document.elementsFromPoint(x, y);
+					for (var i = 0; i < stack.length; i++) {
+						var el = stack[i];
+						if (header.contains(el) || el.tagName === 'IMG') continue;
+						var cs = getComputedStyle(el);
+						if (el.id === 'banner' || (cs.backgroundImage !== 'none' && el.closest('#banner'))) return 0;
+						var m = cs.backgroundColor.match(/[\d.]+/g);
+						if (!m || (m.length > 3 && parseFloat(m[3]) < 0.5)) continue;
+						return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255;
+					}
+					return 1;
+				}
+
+				function update() {
+					var scrolled = window.scrollY > 4;
+					header.classList.toggle('scrolled', scrolled);
+					if (!scrolled) return;
+					links.forEach(function (a) {
+						var r = a.getBoundingClientRect();
+						if (!r.width) return;
+						var light = lightnessAt(r.left + r.width / 2, r.top + r.height / 2);
+						a.style.setProperty('--bar-ink', light > 0.5 ? '#000' : '#fff');
+					});
+				}
+
+				var queued = false;
+				function onScroll() {
+					if (queued) return;
+					queued = true;
+					requestAnimationFrame(function () { queued = false; update(); });
+				}
+				window.addEventListener('scroll', onScroll, { passive: true });
+				window.addEventListener('resize', onScroll);
+				update();
+			})();
+		</script>
+
+		<!-- Speakers: the "Abstract" link shows or hides the abstract on its card. -->
+		<script>
+			document.querySelectorAll('#one .abstract_toggle').forEach(function (link) {
+				var panel = link.closest('.speaker_info_flex').querySelector('.talk_abstract');
+				function toggle() {
+					// Same states as the bio: .short-text always, .full-text when open.
+					var open = panel.classList.toggle('full-text');
+					link.setAttribute('aria-expanded', open ? 'true' : 'false');
+					link.textContent = open ? 'Hide Abstract' : 'Abstract';
+				}
+				link.addEventListener('click', toggle);
+				link.addEventListener('keydown', function (e) {
+					if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+				});
+			});
+		</script>
+
+		<!-- Speakers: line up the outlined talk titles within each row of cards.
+		     Cards carry two or three credential lines, so the titles would
+		     otherwise sit at different heights. Each title is pushed down until
+		     its vertical centre matches the lowest one in its row. -->
+		<script>
+			(function () {
+				var grid = document.getElementById('speaker_face_flex_grid');
+				if (!grid) return;
+				// Centre each card's credential lines on the tallest set in its
+				// row, so two lines sit level with the middle of three.
+				function centreCreds(cardList) {
+					var info = cardList.map(function (card) {
+						var c = [].slice.call(card.querySelectorAll('h1 > .cred:not(.talk_title)'));
+						if (!c.length) return null;
+						c[0].style.marginTop = '';
+						return { first: c[0], h: c[c.length - 1].getBoundingClientRect().bottom - c[0].getBoundingClientRect().top };
+					});
+					var max = Math.max.apply(null, info.map(function (x) { return x ? x.h : 0; }));
+					info.forEach(function (x) {
+						if (x && max - x.h > 0.5) {
+							x.first.style.marginTop = (parseFloat(getComputedStyle(x.first).marginTop) + (max - x.h) / 2) + 'px';
+						}
+					});
+				}
+				// A title that wraps stretches to the full card width, so its side
+				// padding no longer matches a one-line title's. Shrink each box
+				// to its widest rendered line.
+				function tightenTitles(list) {
+					list.forEach(function (t) {
+						t.style.width = '';
+						t.style.maxWidth = '';
+						t.style.fontSize = '';
+
+						// Never leave the last word alone on a line: tie it to the one
+						// before it with a non-breaking space. Once only - run again
+						// and every space in the line would become unbreakable.
+						if (!t.dataset.tied) {
+							t.dataset.tied = '1';
+							var nodes = [], w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), n;
+							while ((n = w.nextNode())) { if (n.textContent.trim()) nodes.push(n); }
+							if (nodes.length) {
+								var last = nodes[nodes.length - 1];
+								var m = last.textContent.replace(/[ \t\n]+$/, '');
+								var i = m.lastIndexOf(' ');
+								if (i > -1) last.textContent = m.slice(0, i) + '\u00a0' + m.slice(i + 1);
+							}
+						}
+
+						function lines() {
+							var r = document.createRange();
+							r.selectNodeContents(t);
+							return [].slice.call(r.getClientRects()).filter(function (q) { return q.width > 0; });
+						}
+
+						// A title written with its own line breaks keeps them: if the
+						// card is too narrow it is set smaller rather than wrapped
+						// onto an extra line. Titles with no <br> wrap freely.
+						var want = t.querySelectorAll('br').length + 1;
+						if (want > 1) {
+							var base = parseFloat(getComputedStyle(t).fontSize);
+							for (var f = 1; lines().length > want && f > 0.6; f -= 0.03) {
+								t.style.fontSize = (base * (f - 0.03)) + 'px';
+							}
+						}
+
+						// Hug the text, so the side padding is the same on every card
+						// however many lines the title runs to.
+						var before = lines().length;
+						var wide = Math.max.apply(null, lines().map(function (q) { return q.width; }));
+						var cs = getComputedStyle(t);
+						var extra = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
+							parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+						t.style.width = Math.ceil(wide + extra) + 'px';
+						if (lines().length !== before) t.style.width = '';
+					});
+				}
+
+				function align() {
+					var titles = [].slice.call(grid.querySelectorAll('.cred.talk_title'));
+					titles.forEach(function (t) { t.style.marginTop = ''; });
+					tightenTitles(titles);
+					[].forEach.call(grid.querySelectorAll('h1 > .cred:not(.talk_title)'), function (c) { c.style.marginTop = ''; });
+					var rows = {};
+					titles.forEach(function (t) {
+						var card = t.closest('.speaker_info_flex');
+						var top = Math.round(card.getBoundingClientRect().top);
+						(rows[top] = rows[top] || []).push(t);
+					});
+					Object.keys(rows).forEach(function (k) {
+						var row = rows[k];
+						if (row.length < 2) return;
+						centreCreds(row.map(function (t) { return t.closest('.speaker_info_flex'); }));
+						var mids = row.map(function (t) {
+							var b = t.getBoundingClientRect();
+							return b.top + b.height / 2;
+						});
+						var target = Math.max.apply(null, mids);
+						row.forEach(function (t, i) {
+							var d = target - mids[i];
+							if (d > 0.5) {
+								t.style.marginTop = (parseFloat(getComputedStyle(t).marginTop) + d) + 'px';
+							}
+						});
+					});
+				}
+				var timer;
+				window.addEventListener('resize', function () {
+					clearTimeout(timer);
+					timer = setTimeout(align, 100);
+				});
+				window.addEventListener('load', align);
+				if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+				align();
+			})();
+		</script>
 
 		<!-- Schedule: the "Abstract" link shows or hides the abstract row below its talk. -->
 		<script>
