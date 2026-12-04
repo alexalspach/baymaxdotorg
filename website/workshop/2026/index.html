@@ -1916,6 +1916,10 @@
 				layer.setAttribute('aria-hidden', 'true');
 				row.cells[0].appendChild(layer);
 
+				// Bubbles in flight, so a click can be tested against them. The
+				// layer itself stays click-through, so the links underneath work.
+				var live = [];
+
 				// Saturated enough to show on the light page background outside the row.
 				var COLORS = ['#ff4fd8', '#b56bff', '#7d8bff', '#2fc8ff', '#ffc531', '#ff6fa8', '#c77dff', '#35e0a0'];
 				function rand(a, b) { return a + Math.random() * (b - a); }
@@ -1989,7 +1993,11 @@
 					var end = at(1);
 					frames.push({ transform: 'translate(' + end.px.toFixed(1) + 'px,' + end.py.toFixed(1) + 'px) scale(1.45)', opacity: 0, offset: 1 });
 					var anim = el.animate(frames, { duration: opts.duration || (giant ? rand(3200, 5200) : rand(1500, 3800)), delay: opts.delay || 0, easing: 'linear', fill: 'both' });
+					var rec = { el: el, size: size, color: color, anim: anim };
+					live.push(rec);
 					anim.onfinish = function () {
+						var i = live.indexOf(rec);
+						if (i > -1) live.splice(i, 1);
 						el.remove();
 						if (size > 7 && layer.childElementCount < 220) pop(end.px, end.py, size, color);
 					};
@@ -2004,6 +2012,28 @@
 							{ size: rand(3, 13), rise: rand(30, 80), delay: rand(0, 700), duration: rand(1200, 2600) });
 					}
 				}
+
+				// Click (or tap) a bubble and it bursts. The bubbles do not take
+				// the click themselves, so this works out which one was hit from
+				// where each is on screen at that moment.
+				document.addEventListener('pointerdown', function (e) {
+					if (!live.length) return;
+					var box = layer.getBoundingClientRect();
+					for (var i = live.length - 1; i >= 0; i--) {
+						var rec = live[i];
+						if (!rec.el.isConnected) { live.splice(i, 1); continue; }
+						var b = rec.el.getBoundingClientRect();
+						if (!b.width) continue;
+						var cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+						var reach = Math.max(b.width, b.height) / 2 + 6;
+						var dx = e.clientX - cx, dy = e.clientY - cy;
+						if (dx * dx + dy * dy > reach * reach) continue;
+						live.splice(i, 1);
+						rec.anim.cancel();
+						rec.el.remove();
+						pop(cx - box.left, cy - box.top, rec.size, rec.color);
+					}
+				}, { passive: true });
 
 				var visible = false, timer = null;
 				function tick() {
