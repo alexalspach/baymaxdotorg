@@ -338,6 +338,14 @@
 				text-wrap: pretty;
 			}
 
+			/* "Baymax" and its question mark are one unbreakable unit: the mark is
+			   its own inline-block, so a line could otherwise break between them.
+			   The title is then sized to fit "Baymax?" whole: it measures about
+			   5.9x its own font-size, so on narrow screens the size comes off the
+			   banner's usable width rather than staying at 4em. */
+			#banner #WSTitle .title_nb { white-space: nowrap; }
+			#banner #WSTitle .bighero-font { font-size: min(4em, calc(var(--banner-content) / 6.1)); }
+
 			@media screen and (max-width: 480px) {
 
 				.phone_br { display: inline; }
@@ -736,6 +744,15 @@
 				color: #E3E653;
 			}
 
+			.schedule tr.sched_mixer .sched_mixer_logo { display: block; }
+
+			/* The IEEE RAS TC lockup is a wide strip, so it is set by height to
+			   land near the TRI chip's footprint. */
+			.schedule tr.sched_mixer .sched_mixer_logo_tc img {
+				height: 52px;
+				padding: 8px 10px;
+			}
+
 			.schedule tr.sched_mixer .sched_mixer_sponsor img {
 				display: block;
 				height: 56px;
@@ -754,6 +771,14 @@
 				letter-spacing: 0.03em;
 			}
 
+			/* The call to action carries more weight than the line above it. */
+			.schedule tr.sched_mixer .sched_mixer_rsvp {
+				display: inline-block;
+				margin-top: 0.15em;
+				font-size: 1.22em;
+				font-weight: 700;
+			}
+
 			.schedule tr.sched_mixer .sched_mixer_venue {
 				font-size: 1.12em;
 				font-weight: 700;
@@ -764,15 +789,23 @@
 				text-decoration: underline;
 			}
 
-			/* Mixer card below 981px (phones, tablets, narrow windows), where there
-			   is no room for the sponsor beside the text: the time moves up level with the title, and
-			   the sponsor sits under the time, beside the white text, instead
-			   of under the text. That copy of the sponsor lives in the time
-			   cell and is hidden on wider screens. */
-			.schedule tr.sched_mixer .sched_mixer_sponsor_m { display: none; }
+			/* Mixer card layout, in three tiers. The sponsor chips are white, so
+			   each tier sizes them to stay readable rather than to fit a gap.
 
+			   WIDE (981px up): time | text | the two chips side by side, grown
+			   to the card's height. Rules are in the 981px block below.
+
+			   MIDDLE (800-980px): time | text | the chips stacked in a column at
+			   the right, both the same width, so the right half of the card is
+			   used and the card grows taller instead of the logos shrinking.
+
+			   NARROW (430-799px): time | text, then a full-width sponsor strip
+			   along the foot of the card under a hairline: label, then the chips
+			   side by side at one shared height that scales with the screen.
+			   The row is the positioning context, so the strip spans both cells.
+
+			   PHONE (below 430px): the same strip, but the chips stack. */
 			@media screen and (max-width: 980px) {
-				/* Time-plus-logo and the text block are each centred in the row. */
 				#two .schedule tbody tr.sched_mixer td { vertical-align: middle; }
 
 				.schedule tr.sched_mixer .sched_time_2019 {
@@ -793,22 +826,143 @@
 					line-height: 1.65rem;
 				}
 
-				.schedule tr.sched_mixer .sched_mixer_body .sched_mixer_sponsor { display: none; }
+				.schedule tr.sched_mixer .sched_mixer_sponsor img {
+					box-sizing: border-box;   /* sizes below are the chip, artwork inside */
+				}
+			}
 
-				.schedule tr.sched_mixer .sched_mixer_sponsor_m {
-					display: flex;
-					margin-top: 0.55rem;
+			@media screen and (min-width: 800px) and (max-width: 980px) {
+				.schedule tr.sched_mixer .sched_mixer_sponsor { gap: 0.55em; }
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor img {
+					width: 200px;
+					height: auto;
+					padding: 10px 12px;
+				}
+
+				/* The TRI mark is nearly square; more side padding keeps its chip
+				   the same width as the lockup's without it towering over it. */
+				.schedule tr.sched_mixer .sched_mixer_logo:not(.sched_mixer_logo_tc) img {
+					padding: 12px 52px;
+				}
+			}
+
+			@media screen and (max-width: 799px) {
+				#two .schedule tbody tr.sched_mixer {
+					/* Shared chip height: as tall as lets both chips sit side by
+					   side inside the card, from a 320px phone up to a cap. */
+					--mx-chip: clamp(50px, 35.6vw - 60px, 100px);
+				}
+
+				/* Room at the foot of the card for the strip. */
+				#two .schedule tbody tr.sched_mixer td { padding-bottom: calc(var(--mx-chip) + 4.3rem); }
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor {
+					position: absolute;
+					left: 1.1rem;
+					right: 1.1rem;
+					bottom: 1.1rem;
+					flex-direction: row;
+					flex-wrap: wrap;
+					justify-content: center;
+					align-items: center;
+					gap: 0.5rem 0.8rem;
+					padding-top: 0.8rem;
+					border-top: 1px solid rgba(255, 255, 255, 0.3);
 					font-size: 1rem;
 					font-weight: 400;
 				}
 
-				/* No "Sponsor" label here: the logo alone, under the time. */
-				.schedule tr.sched_mixer .sched_mixer_sponsor_m .sched_mixer_sponsor_label { display: none; }
-
-				.schedule tr.sched_mixer .sched_mixer_sponsor_m img {
-					height: 48px;
-					padding: 10px 7px;
+				.schedule tr.sched_mixer .sched_mixer_sponsor_label {
+					flex: 0 0 100%;
+					text-align: center;
 				}
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor img {
+					height: var(--mx-chip);
+					width: auto;
+					padding: 9px 8px;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_logo_tc img { padding: 7px 9px; }
+			}
+
+			/* Phones: side by side, the lockup's caption would drop to a few
+			   pixels, so the two chips stack at one shared width instead and the
+			   card grows taller. */
+			@media screen and (max-width: 429px) {
+				#two .schedule tbody tr.sched_mixer td { padding-bottom: 272px; }
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor {
+					flex-direction: column;
+					flex-wrap: nowrap;
+					gap: 0.5rem;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor_label { flex: none; }
+
+				/* The link carries the width, so the pair centres in the strip. */
+				.schedule tr.sched_mixer .sched_mixer_logo { width: min(220px, 100%); }
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor img {
+					width: 100%;
+					height: auto;
+					padding: 8px 12px;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_logo:not(.sched_mixer_logo_tc) img {
+					padding: 9px 70px;
+				}
+			}
+
+			/* Wide viewports: the card has room to spare, so the time and the
+			   white text are set larger than the rest of the schedule. */
+			@media screen and (min-width: 981px) {
+				.schedule tr.sched_mixer .sched_time_2019 { font-size: 1.68em; }
+				.schedule tr.sched_mixer .sched_mixer_text {
+					font-size: 1.2em;
+					/* Ranged left with the rest of the schedule's text, with the
+					   leftover space falling between it and the sponsors. */
+					flex: 0 1 auto;
+					margin-right: auto;
+				}
+
+				/* Room for the two logos to sit side by side, label over both, and
+				   for the chips to grow into whatever height the card has: the
+				   logo row takes the space the label leaves. */
+				.schedule tr.sched_mixer .sched_mixer_body { align-items: stretch; }
+
+				.schedule tr.sched_mixer .sched_mixer_body .sched_mixer_sponsor {
+					display: grid;
+					grid-template-columns: auto auto;
+					grid-template-rows: auto minmax(0, 1fr);
+					justify-content: center;
+					align-items: center;
+					gap: 0.35em 0.9em;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_body .sched_mixer_sponsor_label {
+					grid-column: 1 / -1;
+					justify-self: center;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_body .sched_mixer_logo {
+					display: flex;
+					align-items: center;
+					height: 100%;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_body .sched_mixer_sponsor img {
+					box-sizing: border-box;   /* the chip is the height, artwork inside */
+					height: 100%;
+					width: auto;
+					max-height: 100px;   /* past this they start to squeeze the text */
+				}
+			}
+
+			/* The card only gets wider than 865px past about 1540px. */
+			@media screen and (min-width: 1540px) {
+				.schedule tr.sched_mixer .sched_mixer_body .sched_mixer_sponsor img { max-height: 130px; }
 			}
 
 			/* Between phone and desktop the time keeps its larger size; its
@@ -906,7 +1060,7 @@
 		<section id="banner">
 			<!--<i class="icon fa-diamond"></i>-->
 			<div id="WSTitle">
-				<div class="bighero-font">Can we build<br>Baymax<div class="question_mark">?</div></div>
+				<div class="bighero-font">Can we build<br><span class="title_nb">Baymax<span class="question_mark">?</span></span></div>
 				<div class="number-11">11</div>
 
 				<div class="workshop_theme">Humanoids for <br class="phone_br">Characters,<br>Performance &amp; <br class="phone_br">Creative Applications</div>
@@ -1160,22 +1314,21 @@
 						<tr class="sched_mixer">
 							<td class="sched_time_2019">
 								<span class="sched_mixer_time">7:00&nbsp;pm</span>
-								<!-- Phone copy of the sponsor; the desktop copy is in the next cell. -->
-								<a class="sched_mixer_sponsor sched_mixer_sponsor_m" href="https://www.tri.global/" target="_blank" rel="noopener">
-									<span class="sched_mixer_sponsor_label">Sponsor</span>
-									<img src="images/logos/tri.png" alt="Toyota Research Institute">
-								</a></td>
+</td>
 							<td class="sched_speaker_2019">
 								<div class="sched_mixer_body">
 								<div class="sched_mixer_text">
 								<a href="mixer/" target="_blank" rel="noopener"><strong class="sched_mixer_title">BAYMAX MIXER!</strong></a>
-								<br><strong class="sched_mixer_venue">Clara&rsquo;s Junction</strong> <a class="sched_mixer_link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Clara%27s+Junction%2C+2221+Tasman+Dr%2C+Santa+Clara%2C+CA+95054">[map]</a> &middot; drinks and small bites on the house &middot; first&nbsp;come, first&nbsp;served
-								<br><a class="sched_mixer_link" href="mixer/" target="_blank" rel="noopener">Details and RSVP</a>
+								<br><strong class="sched_mixer_venue">Clara&rsquo;s Junction</strong> <a class="sched_mixer_link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Clara%27s+Junction%2C+2221+Tasman+Dr%2C+Santa+Clara%2C+CA+95054">[map]</a> &middot;<br>drinks and small bites on the house<br>first&nbsp;come, first&nbsp;served
+								<br><a class="sched_mixer_link sched_mixer_rsvp" href="mixer/" target="_blank" rel="noopener">Details and RSVP</a>
 								</div>
-								<a class="sched_mixer_sponsor" href="https://www.tri.global/" target="_blank" rel="noopener">
-									<span class="sched_mixer_sponsor_label">Sponsor</span>
-									<img src="images/logos/tri.png" alt="Toyota Research Institute">
-								</a>
+								<div class="sched_mixer_sponsor">
+									<span class="sched_mixer_sponsor_label">Sponsors</span>
+									<a class="sched_mixer_logo" href="https://www.tri.global/" target="_blank" rel="noopener">
+										<img src="images/logos/tri.png" alt="Toyota Research Institute"></a>
+									<a class="sched_mixer_logo sched_mixer_logo_tc" href="https://www.ieee-ras.org/humanoid-robotics" target="_blank" rel="noopener">
+										<img src="images/logos/ieee-ras-tc-humanoids.png" alt="IEEE RAS Technical Committee on Humanoid Robotics"></a>
+								</div>
 								</div>
 							</td>
 						</tr>

@@ -227,6 +227,142 @@
 				height: auto;
 			}
 
+			/* The IEEE RAS TC lockup is a wide strip rather than a square mark,
+			   so it gets its own width and a tighter card to match TRI's. */
+			#banner .sponsor-logo-tc {
+				padding: 1.1rem 1.4rem;
+			}
+
+			/* Side by side on wide screens, stacked on narrow ones: the gap is
+			   set on the row so it works either way. */
+			#banner .sponsor {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				align-items: center;
+				gap: 1.4em 3.2em;
+			}
+
+			#banner .sponsor-label { flex: 0 0 100%; }
+
+			#banner .sponsor-logo-tc img { width: 330px; }
+
+@property --mc1 { syntax: '<color>'; inherits: false; initial-value: #ff4fd8; }
+			@property --mc2 { syntax: '<color>'; inherits: false; initial-value: #3fd8ff; }
+			@property --mc3 { syntax: '<color>'; inherits: false; initial-value: #f6ff6a; }
+			@property --mc4 { syntax: '<color>'; inherits: false; initial-value: #5dffb0; }
+			@property --mc5 { syntax: '<color>'; inherits: false; initial-value: #b56bff; }
+			@property --mc6 { syntax: '<color>'; inherits: false; initial-value: #ff5f8f; }
+			@property --mc7 { syntax: '<color>'; inherits: false; initial-value: #6f8bff; }
+
+						/* Sponsor cards: the mixer row's flowing rainbow border, in place of
+			   the yellow one. ::before is the 3px ring, ::after the same fill
+			   blurred into a glow. */
+			#banner .sponsor-logo {
+				position: relative;
+				border: 0;
+			}
+
+			#banner .sponsor-logo::before,
+			#banner .sponsor-logo::after {
+				content: '';
+				position: absolute;
+				pointer-events: none;
+				inset: -3px;
+				padding: 3px;
+				border-radius: calc(0.7rem + 3px);
+				background:
+					radial-gradient(22% 150% at   4%  50%, var(--mc1), transparent 72%),
+					radial-gradient(20% 150% at  22%   0%, var(--mc2), transparent 72%),
+					radial-gradient(20% 150% at  40% 100%, var(--mc3), transparent 72%),
+					radial-gradient(20% 150% at  58%   0%, var(--mc4), transparent 72%),
+					radial-gradient(20% 150% at  76% 100%, var(--mc5), transparent 72%),
+					radial-gradient(22% 150% at  96%  50%, var(--mc6), transparent 72%),
+					linear-gradient(90deg, var(--mc7), var(--mc3), var(--mc1), var(--mc5), var(--mc7));
+				-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+				-webkit-mask-composite: xor;
+				mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+				animation: mixer-c1 3.1s ease-in-out 0s infinite, mixer-c2 4.3s ease-in-out -1.2s infinite, mixer-c3 5.3s ease-in-out -2.9s infinite, mixer-c4 3.7s ease-in-out -0.7s infinite, mixer-c5 6.1s ease-in-out -3.8s infinite, mixer-c6 4.7s ease-in-out -2.1s infinite, mixer-c7 7.3s ease-in-out -4.4s infinite;
+			}
+
+			#banner .sponsor-logo::after {
+				inset: -7px;
+				padding: 9px;
+				border-radius: calc(0.7rem + 7px);
+				filter: blur(7px);
+				animation: mixer-c1 3.1s ease-in-out 0s infinite, mixer-c2 4.3s ease-in-out -1.2s infinite, mixer-c3 5.3s ease-in-out -2.9s infinite, mixer-c4 3.7s ease-in-out -0.7s infinite, mixer-c5 6.1s ease-in-out -3.8s infinite, mixer-c6 4.7s ease-in-out -2.1s infinite, mixer-c7 7.3s ease-in-out -4.4s infinite, mixer-breathe 2.9s ease-in-out infinite alternate;
+			}
+
+@keyframes mixer-c1 { 0% { --mc1: #ff4fd8; } 22% { --mc1: #6f8bff; } 47% { --mc1: #f6ff6a; } 68% { --mc1: #b56bff; } 86% { --mc1: #ff5f8f; } 100% { --mc1: #ff4fd8; } }
+			@keyframes mixer-c2 { 0% { --mc2: #3fd8ff; } 22% { --mc2: #ff4fd8; } 47% { --mc2: #5dffb0; } 68% { --mc2: #ffffff; } 86% { --mc2: #b56bff; } 100% { --mc2: #3fd8ff; } }
+			@keyframes mixer-c3 { 0% { --mc3: #f6ff6a; } 22% { --mc3: #ffb347; } 47% { --mc3: #ff4fd8; } 68% { --mc3: #3fd8ff; } 86% { --mc3: #c77dff; } 100% { --mc3: #f6ff6a; } }
+			@keyframes mixer-c4 { 0% { --mc4: #5dffb0; } 22% { --mc4: #b56bff; } 47% { --mc4: #3fd8ff; } 68% { --mc4: #ff5f8f; } 86% { --mc4: #f6ff6a; } 100% { --mc4: #5dffb0; } }
+			@keyframes mixer-c5 { 0% { --mc5: #b56bff; } 22% { --mc5: #ffffff; } 47% { --mc5: #ff4fd8; } 68% { --mc5: #6f8bff; } 86% { --mc5: #ffb347; } 100% { --mc5: #b56bff; } }
+			@keyframes mixer-c6 { 0% { --mc6: #ff5f8f; } 22% { --mc6: #3fd8ff; } 47% { --mc6: #b56bff; } 68% { --mc6: #f6ff6a; } 86% { --mc6: #5dffb0; } 100% { --mc6: #ff5f8f; } }
+			@keyframes mixer-c7 { 0% { --mc7: #6f8bff; } 22% { --mc7: #ff4fd8; } 47% { --mc7: #ffb347; } 68% { --mc7: #5dffb0; } 86% { --mc7: #c77dff; } 100% { --mc7: #6f8bff; } }
+
+			@keyframes mixer-breathe {
+				from { opacity: 0.45; }
+				to   { opacity: 0.95; }
+			}
+
+						/* Bubbles drift past the card, so keep them from widening the page. */
+			#banner { overflow-x: clip; }
+
+			/* Bubbles also rise off the MIXER! word and off Baymax himself. */
+			/* "Baymax" and its question mark are one unbreakable unit: the mark is
+			   its own inline-block, so without this the two can land on
+			   separate lines when the title wraps. */
+			#banner #WSTitle .title_nb { white-space: nowrap; }
+
+			/* The title must fit "Baymax?" as one unit: it measures about 5.9x
+			   its own font-size, so on narrow screens the size comes off the
+			   banner's usable width rather than staying at 4em. */
+			#banner #WSTitle .bighero-font { font-size: min(4em, calc(var(--banner-content) / 6.1)); }
+
+			#banner .bighero-font .mixer-word { position: relative; }
+
+			#banner .mixer_sparkles {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				text-shadow: none;
+			}
+
+.mixer_sparkles i {
+				position: absolute;
+				left: 0;
+				top: 0;
+				width: var(--s);
+				height: var(--s);
+				margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+				will-change: transform, opacity;
+			}
+
+			.mixer_sparkles i::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				border-radius: 50%;
+				border: 1px solid var(--c);
+				background:
+					radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0 9%, rgba(255,255,255,0) 24%),
+					radial-gradient(circle at 68% 74%, rgba(255,255,255,0.45) 0 6%, rgba(255,255,255,0) 18%),
+					radial-gradient(circle, rgba(255,255,255,0.06) 45%, color-mix(in srgb, var(--c) 45%, transparent) 82%, color-mix(in srgb, var(--c) 80%, transparent) 100%);
+				box-shadow: 0 0 4px color-mix(in srgb, var(--c) 55%, transparent);
+			}
+
+			.mixer_sparkles i.drop::before {
+				border: 0;
+				box-shadow: none;
+				background: var(--c);
+			}
+
+						@media (prefers-reduced-motion: reduce) {
+				#banner .sponsor-logo::before,
+				#banner .sponsor-logo::after { animation: none; }
+			}
+
 			#rsvp {
 				max-width: 34em;
 				margin: 0 auto;
@@ -337,7 +473,7 @@
 
 		<section id="banner">
 			<div id="WSTitle">
-				<div class="bighero-font">Can we build<br>Baymax<div class="question_mark">?</div>
+				<div class="bighero-font">Can we build<br><span class="title_nb">Baymax<span class="question_mark">?</span></span>
 					<div class="mixer-word">MIXER!</div>
 				</div>
 
@@ -381,6 +517,9 @@
 					<div class="workshop_theme_byob2 sponsor-label">Mixer sponsored by</div>
 					<a class="sponsor-logo hvr-grow" target="_blank" href="https://www.tri.global/">
 						<img src="../images/logos/tri.png" alt="Toyota Research Institute">
+					</a>
+					<a class="sponsor-logo sponsor-logo-tc hvr-grow" target="_blank" href="https://www.ieee-ras.org/humanoid-robotics">
+						<img src="../images/logos/ieee-ras-tc-humanoids.png" alt="IEEE RAS Technical Committee on Humanoid Robotics">
 					</a>
 				</div>
 
@@ -511,5 +650,203 @@
 		</script>
 
 
+		<!-- Sponsors: the same bubbles as the mixer row on the workshop page.
+		     They form at random points along a card's border, float up with a
+		     wobble and pop; a click pops one early. -->
+		<script>
+			(function () {
+				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+				/* Traced from the alpha channel of images/baymax/baymax.png: the
+				   silhouette as a closed loop of normalised points, so his bubbles
+				   form along Baymax himself rather than around his picture's box.
+				   (His left side is the edge of the artwork, which is cropped.) */
+				var BAYMAX_OUTLINE = [[0.3702,0.0],[0.4511,0.015],[0.4894,0.03],[0.5191,0.0451],[0.5404,0.0601],[0.5574,0.0751],[0.5702,0.0901],[0.583,0.1052],[0.6,0.1202],[0.6128,0.1352],[0.617,0.1502],[0.6128,0.1652],[0.783,0.1803],[0.834,0.1953],[0.8383,0.2103],[0.8851,0.2253],[0.8851,0.2403],[0.8936,0.2554],[0.9191,0.2704],[0.9277,0.2854],[0.9234,0.3004],[0.9191,0.3155],[0.9106,0.3305],[0.9064,0.3455],[0.9021,0.3605],[0.8979,0.3755],[0.8894,0.3906],[0.8809,0.4056],[0.8723,0.4206],[0.8638,0.4356],[0.8511,0.4506],[0.8383,0.4657],[0.8255,0.4807],[0.8128,0.4957],[0.7957,0.5107],[0.7787,0.5258],[0.7574,0.5408],[0.7362,0.5558],[0.7064,0.5708],[0.6638,0.5858],[0.4255,0.6009],[0.417,0.6159],[0.4043,0.6309],[0.3957,0.6459],[0.3787,0.6609],[0.3617,0.676],[0.3447,0.691],[0.3191,0.706],[0.2894,0.721],[0.2638,0.7361],[0.2468,0.7511],[0.2383,0.7661],[0.234,0.7811],[0.2298,0.7961],[0.2213,0.8112],[0.2085,0.8262],[0.1957,0.8412],[0.1787,0.8562],[0.1617,0.8712],[0.1404,0.8863],[0.1191,0.9013],[0.0936,0.9163],[0.0681,0.9313],[0.034,0.9464],[0.0,0.9592],[0.0,0.9442],[0.0,0.9292],[0.0,0.9142],[0.0,0.8991],[0.0,0.8841],[0.0,0.8691],[0.0,0.8541],[0.0,0.8391],[0.0,0.824],[0.0,0.809],[0.0,0.794],[0.0,0.779],[0.0,0.7639],[0.0,0.7489],[0.0,0.7339],[0.0,0.7189],[0.0,0.7039],[0.0,0.6888],[0.0,0.6738],[0.0,0.6588],[0.0,0.6438],[0.0,0.6288],[0.0,0.6137],[0.0,0.5987],[0.0,0.5837],[0.0,0.5687],[0.0,0.5536],[0.0,0.5386],[0.0,0.5236],[0.0,0.5086],[0.0,0.4936],[0.0,0.4785],[0.0,0.4635],[0.0,0.4485],[0.0,0.4335],[0.0,0.4185],[0.0,0.4034],[0.0,0.3884],[0.0,0.3734],[0.0,0.3584],[0.0,0.3433],[0.0,0.3283],[0.0,0.3133],[0.0,0.2983],[0.0,0.2833],[0.0,0.2682],[0.0,0.2532],[0.0,0.2382],[0.0,0.2232],[0.0,0.2082],[0.0,0.1931],[0.0,0.1781],[0.0,0.1631],[0.0,0.1481],[0.0,0.133],[0.0,0.118],[0.0,0.103],[0.0,0.088],[0.0,0.073],[0.2468,0.0579],[0.2511,0.0429],[0.2638,0.0279],[0.2936,0.0129]];
+
+				function bubbles(row, shape) {
+					var layer = document.createElement('span');
+					layer.className = 'mixer_sparkles';
+					layer.setAttribute('aria-hidden', 'true');
+					row.appendChild(layer);
+
+					// Bubbles in flight, so a click can be tested against them. The
+					// layer itself stays click-through, so the links underneath work.
+					var live = [];
+
+					// Saturated enough to show on the light page background outside the row.
+					var COLORS = ['#ff4fd8', '#b56bff', '#7d8bff', '#2fc8ff', '#ffc531', '#ff6fa8', '#c77dff', '#35e0a0'];
+					function rand(a, b) { return a + Math.random() * (b - a); }
+					function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+					// A random point on the shape's outline, as {x, y, nx, ny}:
+					// position plus the outward direction at that point.
+					function shapePoint(w, h) {
+						var segs = [], total = 0, i, j;
+						for (i = 0; i < shape.length; i++) {
+							var a = shape[i], b = shape[(i + 1) % shape.length];
+							var x1 = a[0] * w, y1 = a[1] * h, x2 = b[0] * w, y2 = b[1] * h;
+							var len = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+							segs.push([x1, y1, x2, y2, len]);
+							total += len;
+						}
+						var t = Math.random() * total, seg = segs[segs.length - 1];
+						for (j = 0; j < segs.length; j++) {
+							if (t <= segs[j][4]) { seg = segs[j]; break; }
+							t -= segs[j][4];
+						}
+						var len2 = seg[4] || 1, f = t / len2;
+						var dx = seg[2] - seg[0], dy = seg[3] - seg[1];
+						return { x: seg[0] + dx * f, y: seg[1] + dy * f, nx: dy / len2, ny: -dx / len2 };
+					}
+
+					// A random point on the row's edge, as {x, y, nx, ny}: position
+					// plus the outward direction at that point.
+					function edgePoint(w, h) {
+						var d = Math.random() * 2 * (w + h);
+						if (d < w) return { x: d, y: 0, nx: 0, ny: -1 };
+						d -= w;
+						if (d < h) return { x: w, y: d, nx: 1, ny: 0 };
+						d -= h;
+						if (d < w) return { x: d, y: h, nx: 0, ny: 1 };
+						return { x: 0, y: d - w, nx: -1, ny: 0 };
+					}
+
+					// Droplets thrown outward where a bubble pops.
+					function pop(x, y, size, color) {
+						var n = Math.floor(size > 24 ? rand(9, 14) : rand(4, 7));
+						for (var k = 0; k < n; k++) {
+							var d = document.createElement('i');
+							d.className = 'drop';
+							d.style.setProperty('--s', (size > 24 ? rand(2.5, 5) : rand(1.5, 3)).toFixed(1) + 'px');
+							d.style.setProperty('--c', color);
+							layer.appendChild(d);
+							var a = rand(0, Math.PI * 2), reach = size * rand(0.7, 1.4);
+							var a2 = d.animate([
+								{ transform: 'translate(' + (x + Math.cos(a) * size * 0.4).toFixed(1) + 'px,' + (y + Math.sin(a) * size * 0.4).toFixed(1) + 'px) scale(1)', opacity: 0.9 },
+								{ transform: 'translate(' + (x + Math.cos(a) * reach).toFixed(1) + 'px,' + (y + Math.sin(a) * reach + 3).toFixed(1) + 'px) scale(0.3)', opacity: 0 }
+							], { duration: rand(220, 420), easing: 'ease-out', fill: 'both' });
+							a2.onfinish = (function (el) { return function () { el.remove(); }; })(d);
+						}
+					}
+
+					// One bubble: swells from a point on the border, floats up with a
+					// sideways wobble, then pops.
+					function sparkle(pt, opts) {
+						opts = opts || {};
+						var el = document.createElement('i');
+						// Rarely (about 1 in 40) a giant, 25px to 90px.
+						var giant = !opts.size && Math.random() < 0.025;
+						// Otherwise a wide spread from 4px to 51px, weighted towards small.
+						var size = opts.size || (giant ? rand(25, 90) : 4 + Math.pow(Math.random(), 1.5) * 47);
+						var color = pick(COLORS);
+						el.style.setProperty('--s', size.toFixed(1) + 'px');
+						el.style.setProperty('--c', color);
+						layer.appendChild(el);
+
+						var x = pt.x + rand(-4, 4), y = pt.y + rand(-4, 4);
+						var rise = opts.rise || (giant ? rand(40, 90) : rand(16, 60));
+						var push = rand(2, 10);                        // a little way out from the border first
+						var sway = rand(4, 12) * (Math.random() < 0.5 ? -1 : 1);
+						var wind = rand(-14, 14);
+						var steps = 6, frames = [];
+						function at(t) {
+							return {
+								px: x + pt.nx * push * Math.min(1, t * 3) + wind * t + Math.sin(t * Math.PI * rand(2.6, 3.4)) * sway,
+								py: y + pt.ny * push * Math.min(1, t * 3) - rise * t
+							};
+						}
+						frames.push({ transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(0)', opacity: 0, offset: 0 });
+						for (var k = 1; k <= steps; k++) {
+							var t = k / steps * 0.92, pos = at(k / steps);
+							frames.push({
+								transform: 'translate(' + pos.px.toFixed(1) + 'px,' + pos.py.toFixed(1) + 'px) scale(' + (0.75 + 0.25 * k / steps + rand(-0.04, 0.04)).toFixed(2) + ')',
+								opacity: k === 1 ? 0.9 : rand(0.75, 1),
+								offset: t
+							});
+						}
+						var end = at(1);
+						frames.push({ transform: 'translate(' + end.px.toFixed(1) + 'px,' + end.py.toFixed(1) + 'px) scale(1.45)', opacity: 0, offset: 1 });
+						var anim = el.animate(frames, { duration: opts.duration || (giant ? rand(3200, 5200) : rand(1500, 3800)), delay: opts.delay || 0, easing: 'linear', fill: 'both' });
+						var rec = { el: el, size: size, color: color, anim: anim };
+						live.push(rec);
+						anim.onfinish = function () {
+							var i = live.indexOf(rec);
+							if (i > -1) live.splice(i, 1);
+							el.remove();
+							if (size > 7 && layer.childElementCount < 220) pop(end.px, end.py, size, color);
+						};
+					}
+
+					// A flurry: a stream of small bubbles rising off one spot.
+					function flurry(w, h) {
+						var pt = spawn(w, h);
+						var n = Math.floor(rand(7, 15));
+						for (var i = 0; i < n; i++) {
+							sparkle({ x: pt.x + rand(-22, 22) * Math.abs(pt.ny), y: pt.y + rand(-14, 14) * Math.abs(pt.nx), nx: pt.nx, ny: pt.ny },
+								{ size: rand(3, 13), rise: rand(30, 80), delay: rand(0, 700), duration: rand(1200, 2600) });
+						}
+					}
+
+					// Click (or tap) a bubble and it bursts. The bubbles do not take
+					// the click themselves, so this works out which one was hit from
+					// where each is on screen at that moment.
+					document.addEventListener('pointerdown', function (e) {
+						if (!live.length) return;
+						var box = layer.getBoundingClientRect();
+						for (var i = live.length - 1; i >= 0; i--) {
+							var rec = live[i];
+							if (!rec.el.isConnected) { live.splice(i, 1); continue; }
+							var b = rec.el.getBoundingClientRect();
+							if (!b.width) continue;
+							var cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+							var reach = Math.max(b.width, b.height) / 2 + 6;
+							var dx = e.clientX - cx, dy = e.clientY - cy;
+							if (dx * dx + dy * dy > reach * reach) continue;
+							live.splice(i, 1);
+							rec.anim.cancel();
+							rec.el.remove();
+							pop(cx - box.left, cy - box.top, rec.size, rec.color);
+						}
+					}, { passive: true });
+
+					var spawn = shape ? shapePoint : edgePoint;
+
+					var visible = false, timer = null;
+					function tick() {
+						timer = null;
+						if (!visible || document.hidden) return;
+						var w = row.offsetWidth, h = row.offsetHeight;
+						if (layer.childElementCount < 160) {
+							var n = Math.random() < 0.15 ? 2 : 1;
+							while (n--) sparkle(spawn(w, h));
+							if (Math.random() < 0.05) flurry(w, h);
+						}
+						// Uneven gaps: mostly quick, now and then a short lull.
+						timer = setTimeout(tick, Math.random() < 0.15 ? rand(410, 865) : rand(100, 310));
+					}
+					function start() { if (!timer) tick(); }
+
+					if ('IntersectionObserver' in window) {
+						new IntersectionObserver(function (entries) {
+							visible = entries[0].isIntersecting;
+							if (visible) start();
+						}, { rootMargin: '80px' }).observe(row);
+					} else {
+						visible = true;
+						start();
+					}
+					document.addEventListener('visibilitychange', function () {
+						if (!document.hidden && visible) start();
+					});
+				}
+
+				document.querySelectorAll('#banner .sponsor-logo, #banner .mixer-word').forEach(function (host) {
+					if (host.animate) bubbles(host);
+				});
+
+				var baymax = document.getElementById('baymax');
+				if (baymax && baymax.animate) bubbles(baymax, BAYMAX_OUTLINE);
+			})();
+		</script>
 	</body>
 </html>
