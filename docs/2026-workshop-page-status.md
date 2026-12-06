@@ -331,6 +331,196 @@ Verified structurally: field names, action URL, method, and the rendered page ac
 - The `<meta description>` / og / twitter *text* does **not** mention the TRI sponsorship (the share
   *image* is the new banner). Add it if the sponsorship should show up in link previews.
 
+## Phones and small tablets (2026-12-05)
+
+Alex reviewed the live site on a 393pt-wide iPhone (about 650pt of page visible) and asked for a mobile pass
+on the 2026 page and the homepage. All of it is in each page's own `<style>` block; nothing in either
+`override.css` changed. Desktop is untouched from 1280px up: every element's box was compared before and after
+and matched exactly on the 2026 page at 1280, 1440, 1920 and 2560px (on the homepage the only difference is
+the shorter tagline, below). Between 737 and 1279px the 2026 banner changed on purpose in a later pass the
+same day (see "Tablets beside Baymax"); the schedule and everything below it are box-identical there too,
+apart from moving up with the shorter banner.
+
+**Banner, 736px and below (both pages).** Baymax is hidden at these widths, so the banner is only type, and at
+the template's sizes it was taller than the phone. Sizes and spacing are reduced so the whole banner fits one
+screen. Measured heights, before -> after:
+
+| width | 2026 page | homepage |
+|---|---|---|
+| 320 | 872 -> 481 | 797 -> 459 |
+| 393 | 921 -> 556 | 769 -> 513 |
+| 430 | 959 -> 577 | 738 -> 539 |
+| 480 | 991 -> 592 | 760 -> 576 |
+| 600 | ~1134 -> 550 | 869 -> 618 |
+
+- The title is always two lines, "Can we build" / "Baymax?". "Can we build" measures 8.5x its font-size,
+  hence the `/ 8.7` divisor.
+- 36px of banner shows between the top bar and the title (40px from 481px). Alex asked for more room there
+  than the first prototype had.
+- 2026 theme is three lines on phones ("Humanoids for Characters," / "Performance &" / "Creative
+  Applications"); the first `phone_br` was removed from the markup.
+- Homepage only: "Baymax?" now uses the same `title_nb` nowrap span as the 2026 pages (the "?" used to drop to
+  its own line on phones), and the tagline reads "Our Fun & Growing / Annual Workshop / at Humanoids!" at
+  every width. Alex asked for "International Conference on Humanoid Robots" to become just "Humanoids"; "the"
+  went with it, and the break was moved so "at" does not dangle.
+- **No Mixer or Schedule button in the banner** (Alex, 2026-12-05). It stays Contact only.
+- From 737px up (tablets, where Baymax appears) see "Tablets beside Baymax" below.
+- Homepage: "Upcoming!" has its closing bolt back on phones, where bolt and word share a line
+  ("⚡Upcoming!⚡"). The second bolt is a `.bolt_end` span, hidden from 737px up, where the single bolt sits
+  above the word as before.
+
+**Schedule, 743px and below: stacked cards.** Each slot is its own `<tbody class="sched_slot sched_slot_talk|
+muted|gap|mixer">` (a talk's abstract row shares its talk's). At these widths the table, the tbodies and the
+cells become blocks and the rows are `display: contents`, so a slot's cells are children of its tbody. The
+talk's time is a pale strip across the top of its card with `position: sticky; top: 44px` (the top bar's
+height at every width up to 743), so it stays pinned while the slot, open abstract included, scrolls past.
+Measured pinned at 44px at 320, 393, 600 and 743px.
+
+- Headshots are back at these widths (they were dropped below 744px when the text column was narrow):
+  `clamp(3em, 14.5vw, 5em)`, so 48px at 320, 57px at 393, 80px from about 550px.
+- Conference-run items are single quiet lines; the mixer card has "7:00 pm" above its title.
+- When adding a slot: give it its own `<tbody>` with the right `sched_slot_*` class, or it will not stack.
+- The three `!important`s in that block undo the desktop card rules, which paint the white cards on the
+  cells through a long `:not()` chain. Deliberate, to leave the desktop rules alone.
+
+**Talk titles, 736px and below (one column of cards): one size.** Titles used to shrink to keep their written
+line breaks, which left Will's at 12-15px on phones. Now every title is 20.8px (17.9px at 320, 20.2px at 360)
+and wraps instead; the box may run wider than its card (to the screen less 1.75rem) and stays centred.
+Written lines are `.tt_seg` blocks instead of `<br>`s, so each is balanced on its own, and `tightenTitles`
+reads line boxes from text nodes. **Alex accepted Will's title on three lines here** (below about 480px); the
+"never three lines" rule held where cards sit side by side (737px up) by setting the title smaller, until
+2026-12-06 (see "Talk titles are never set smaller" below).
+
+**Top bar: frosted once scrolled, at every width** (`backdrop-filter: blur(14px) saturate(1.3)` over a 12%
+grey tint, on `#header.alt.scrolled`). White at the very top of the page; once scrolled it is nearly
+see-through and blurs what is behind it, so page text no longer shows sharply through BAYMAX.ORG and TOP.
+History: it started on phones only (743px and below), went to 980px when the iPad mini (744px) showed the
+schedule's times running under BAYMAX.ORG, then to touch screens of any width for 13-inch and landscape
+iPads, and on 2026-12-06 **Alex asked for it everywhere, desktop included**, so the rule now has no media
+query at all. Before that, desktop had a plain see-through bar. The ink still flips black or white by the
+section behind it. Below 350px the bar text is slightly smaller so BAYMAX.ORG and TOP do not touch. The same
+day Alex asked for it on **the mixer page and the homepage too**: each carries its own copy of the CSS (in
+its page `<style>` block) and of the script (at the foot of the page), so a change to the bar has to be made
+in three files. Checked in desktop Chrome at 1440px down each page and in Safari on iPhone 13 mini, 17 Pro
+Max and iPad mini. On the mixer page the whole page is the banner, so the ink stays white except over the
+white sponsor cards. Known limit, all three pages: the ink is chosen from the section's background colour
+and ignores photos, so over a dark photo on a light section (homepage organizer photos) the ink is black on
+a dark blur for a moment.
+
+**Tablets beside Baymax (737px up), 2026 page.** From 737px Baymax takes a gutter on each side, and the
+column left for the banner is narrower than a phone's on a small tablet: about 345px at 744px wide, 490px at
+1024px. The committed page broke "Can we / build / Baymax?" over three lines from 737 to about 1065px (the
+title divided `--banner-content` by 6.1, enough for "Baymax?" only), ran the theme to five lines, and left the
+date's "·" dangling. Now, in the page's own `<style>`:
+
+- Title divides by 8.7 at every width, so "Can we build" holds one line. Unchanged from 1066px up.
+- "11", the theme, the date and the location line are each `min(template size, --banner-content / ratio)`.
+  Measured ratios (width / font-size): "Humanoids for Characters," 12.3; "Performance & Creative
+  Applications" 17.2; date with room 18.7; date alone 13.0; location line 18.1.
+- 737-1279px: the theme takes the phone's three lines (the `phone_br` in it is shown). 737-1149px: the date
+  drops the room to its own line and hides the dot. These two are line-arrangement switches only; sizes
+  still come off `--banner-content`.
+- Banner height at 744px: 1277 -> about 955px. From 1280px up every element box is identical to before.
+
+**Mixer card in Safari (the schedule's party row), 744px up.** The ring, the bubble layer and (744-799px)
+the sponsor strip were positioned against the mixer's `<tr>` with `position: relative`. Chrome and Firefox
+honour that; **Safari does not treat a table row as a containing block**, so in Safari (iPad and Mac) the
+ring was drawn around the whole Schedule section and the strip sat outside the card. This was in the
+committed page and had only ever been checked in Chrome. Fix: each piece is anchored to its own table cell
+(a containing block in every browser), which gives it the row's top, bottom and one side, and takes the
+row's width from `100cqw`, the width of a new `.sched_wrap` div around the table
+(`container-type: inline-size`). Wrapped in `@supports (width: 1cqw)`. In Chrome the ring, layer and strip
+boxes are pixel-identical to before; in Safari on the iPad mini simulator the ring now wraps the card and
+the strip is inside it. Below 744px the slots are blocks and none of this applies.
+**Rule of thumb from this: never position against a `<tr>` or `<tbody>`; use a cell.**
+
+**Mixer page (`mixer/index.html`) on phones and tablets.**
+
+- **RSVP button regression, fixed.** Since commit `0843677` the title rule `#banner #WSTitle .bighero-font`
+  also matched the RSVP button (a `.bighero-font` inside `#WSTitle`), which made it about 528x191px and
+  wider than its form at every width, desktop included. The rule now uses a child combinator; the button is
+  211x76 on desktop and 230x83 on phones, inside the form.
+- Title divides by 8.7 here too ("Can we / build" from 737 to about 1040px before).
+- 736px and below: same banner padding and title size as the 2026 page.
+- Section headings (`.workshop_part_n`) stay on one line and body lines (`.workshop_theme_byob2`) are sized
+  off `--banner-content` at every width, with the template's sizes as caps. Emoji are tied to their heading
+  with `&nbsp;`; the address is two `.nb` spans so it breaks after "Dr," or not at all; the warning is three
+  `.ln` blocks and its first line (emoji included, about 19.6x its font-size) never wraps.
+- 350px and below: bar text slightly smaller so BAYMAX.ORG and WORKSHOP do not touch (they overlapped by
+  25px at 320px).
+- Desktop, 1024px up, compared box by box against the committed page: the only differences are the button
+  and everything below it moving up by its old extra height (about 121px), plus the title 2px smaller at
+  1024-1065px.
+
+**Checked:** no horizontal overflow, no banner text off-screen, no Baymax/text overlap and "?" on Baymax's
+line at 130 widths from 280 to 2560px on both pages (Chrome, phone emulation). **Safari:** checked by eye the
+same day in the iOS 26.5 Simulator (iPhone 17, 402pt wide): both banners, the stacked schedule, the time
+strip pinned through an open abstract (`display: contents` on table rows works there), the blurred bar, the
+mixer card and the talk titles all render as in Chrome. Not checked on a physical phone or an older iOS.
+(In the Simulator use `http://127.0.0.1:8000/`; `localhost` hangs there.)
+
+**Second pass, same day (tablets, mixer page, Safari).** Re-swept after the tablet and mixer changes: 121
+widths from 280 to 2560px on the 2026 page, the mixer page and the homepage, all clean from 296px up (no
+overflow, no text off-screen, no Baymax/text overlap, "Can we build" on one line, "?" on Baymax's line).
+
+**Safari, all fifteen simulators (iOS 26.5), 2026-12-06.** A measuring script loaded in the Simulator's
+Safari ran the 2026 page, the mixer page and the homepage on every device, with the same checks and the same
+numbers as Chrome. Portrait, every check passing on all three pages: iPhone SE 3 (375x549 visible), 13 mini
+(375x664), 17e (390x699), 16 (393x695), 17 and 17 Pro (402x714), Air (420x746), 16 Plus (430x775), 17 Pro
+Max (440x796); iPad mini A17 Pro (744x1001), iPad A16 and Air 11 (820x1094), Pro 11 (834x1124), Air 13
+(1024x1280), Pro 13 (1032x1290). Landscape: all six iPads on all three pages (1133x612 to 1376x900) and
+spot checks on phones (16 Plus 814x320, 17 Pro 750x292, Air 776x310) - no overflow, no overlap, mixer card
+ring and bubbles on the card at every tier. The one check that does not pass in landscape is "the banner
+fits one screen": on the 2026 page the Contact button is below the fold on landscape phones and on 11-inch
+and smaller iPads in landscape (banner 987-1016px tall against 612-702px of screen). It fits on 13-inch
+iPads in landscape (840px against 892-900px). Left as is: it is the desktop layout at those widths, and a
+laptop window of that height behaves the same. The iPad runs produced two changes: the stray "&middot;"
+after "[map]" on the mixer card (left at the end of a line when the card text was split into lines) is
+gone, and the frosted bar was extended past 980px (above). On the mixer page,
+"friend of Baymax" is kept on one line. Not checked on a physical device or an older iOS.
+
+**Second pass after the top bar went to every width, 2026-12-06.** All three pages, same checks plus a
+top-bar check (white at the top; `blur(14px)` and the 12% tint once scrolled; links inside the screen and
+not touching; each link pure black or white). Safari portrait: iPhone 13 mini, 17 Pro, 17 Pro Max, iPad
+mini, iPad A16 - all pass on all three pages. Safari landscape: iPad mini (1133x612) and iPad A16
+(1180x688) pass on the mixer page and homepage; on the 2026 page only "the banner fits one screen" fails,
+as before (17 Pro Max landscape, 832x330, the same). Chrome: 1440x900, 1920x1080, 2560x1440 and 3440x1440
+pass on all three pages; at 1280x720 the 2026 banner is taller than the window (Contact button at 781px),
+again the same known limit. Width sweep, 169 widths from 280 to 2560 plus 3440, per page: no overflow
+beyond the vendor `min-width` below 320px, no Baymax/text overlap, no text off-screen, no header links
+touching, mixer sponsor strip inside its card. Nothing needed changing. Two things seen and left: where
+cards sit two to a row (737 to about 980px) Will Knight's title shrinks to stay on two lines (15.2px on
+an iPad, 13.9px on an iPad mini, against about 19px for its neighbours) while Eric Allard's one-piece
+title wraps to three (the shrinking was removed later the same day, see the next paragraph); and the
+bar's ink ignores photos, so an icon can be black over a dark photo that
+sits on a light section.
+
+**Talk titles are never set smaller (2026-12-06, Alex: "dont shrink talk titles").** After seeing Will
+Knight's title at 13.9px beside 20.8px neighbours on an iPad mini, Alex asked for no shrinking. The
+font-size loop is gone from `tightenTitles`; every title is its tier's size (20.8px at 737-980, 19.1px at
+981-1680, 22.5px above). To keep a two-line title on two lines without it, where cards sit side by side:
+(1) a `.tt_seg` title that would need an extra line may run wider than its card, centred on it (negative
+side margins), by as much as there is room for: never into the next card's box, never within 12px of the
+next card's title box, never within 8px of the screen edge; the titles needing least go first; if widening
+saves no line it is undone. (2) Three cards to a row starts at 1311px on this page, not override.css's
+1281px (a scoped rule keeps 45% cards for 1281-1310), because at 1281-1305 a 30% card is too narrow even
+with the overhang. Measured in Chrome at 23 widths from 737 to 1920 and in Safari on iPad mini and iPad
+(A16): from 981px up every two-line title is on two lines (Will's overhangs by at most 19px a side, at
+1311, where it clears Joohyung's box by 12px). **737-980px (two cards to a row): three lines, accepted.** A card is 286 to
+384px wide and Will's second line needs 426px, so his title is on three lines there; at 737-768 "Face,
+Body, Interaction" and "The Robot Fashion Show" are on three lines too. Alex was shown this and the
+alternative (one card per row up to 980px, with a cap on photo size) and chose to keep three lines
+(2026-12-06). So "never three lines" for Will's title now holds from 981px up only.
+
+**Headless Chrome needs a window at least as large as the emulated viewport.** With a 1440x900 window
+and a 1920px or wider emulated viewport, `requestAnimationFrame` stalls: the top bar never gets
+`.scrolled` and measurements time out. That is the tool, not the page; pass `--window-size` to match.
+`--screenshot` with `--virtual-time-budget` also freezes transitions mid-way; drive Chrome over CDP in
+real time instead.
+
+**Boot three simulators at a time.** Fifteen at once exhausted this Mac's memory and process table (24 GB
+RAM, 26 GB swap used, forks failing) and needed a restart; the simulator tool now refuses a fourth.
+
 ## Working locally (rewritten 2026-11-11)
 
 The original version of this section described a sandboxed session reaching this folder over a bridge.
@@ -404,6 +594,7 @@ the clean filter correctly. Deletes work. None of the bridge-session workarounds
   comment. `images/organizers/Onol_Aykut.jpg` is a generated placeholder.
 - **Linking the mixer** from the workshop page — the button is written and commented out, but its href points
   at `/mixer` and needs to be `/workshop/2026/mixer`. Alex asked on 2026-11-06 for it to stay unlinked.
+  Confirmed again 2026-12-05: no mixer button in the banner (the schedule's mixer card links to it).
 - Should the **TRI sponsorship** also appear on the workshop page, or only on the mixer page? Only the mixer
   page carries it as of 2026-11-06, which is what Alex asked for.
 - Poster-session / demo links are commented out in the banner section.

@@ -66,13 +66,70 @@
 				text-wrap: pretty;
 			}
 
+			/* "Baymax" and its question mark are one unbreakable unit: the mark is
+			   its own inline-block, so a line could otherwise break before it. */
+			#banner #WSTitle .title_nb { white-space: nowrap; }
+
+			/* The closing bolt of "Upcoming!" only shows where bolt and word share
+			   a line (736px and below); wider, the one bolt sits above the word. */
+			#Upcoming .bolt_end { display: none; }
+
+			/* ---- Banner on phones (736px and below) ----------------------------
+			   At the template's sizes the banner ran 740-950px tall here, so a
+			   phone showed nothing below the title and tagline. Type and spacing
+			   are tightened so the upcoming workshop's image is on the first
+			   screen. The title is sized so "Can we build" (8.5x its font-size)
+			   stays on one line. */
+			@media screen and (max-width: 736px) {
+
+				#banner { padding: 5.25rem 2rem 1.75rem; }
+
+				#banner #WSTitle { margin: 0 0 0.6rem; }
+
+				#banner #WSTitle .bighero-font {
+					font-size: min(3.3rem, calc((100vw - 4rem) / 8.7));
+					margin: 0;
+				}
+
+				#banner .banner_tagline {
+					font-size: 1.6rem;
+					line-height: 1.25;
+					margin-top: 0.35em;
+				}
+
+				/* The spacer <br> between the tagline and "Upcoming!". */
+				#banner > br { display: none; }
+
+				#Upcoming { margin: 1.1rem 0 0.2rem; }
+
+				/* Bolt and word on one line. (!important: the size is inline.) */
+				#Upcoming .bighero-font {
+					font-size: 1.6em !important;
+					margin-bottom: 0.3em;
+				}
+
+				#Upcoming .bighero-font br { display: none; }
+
+				/* On one line the word sits between two bolts. */
+				#Upcoming .bolt_end { display: inline; }
+
+				#banner .workshop_banner_large {
+					width: 100%;
+					max-width: 30rem;
+					margin: 0.4em 0 0;
+				}
+
+			}
+
 			@media screen and (max-width: 480px) {
 
-				/* The tagline keeps its four written lines: the type shrinks
-				   until the longest, "International Conference", fits. */
-				#banner .banner_tagline {
-					font-size: min(2em, calc((100vw - 4em) / 12));
+				#banner { padding: 5rem 1.25rem 1.5rem; }
+
+				#banner #WSTitle .bighero-font {
+					font-size: min(3.3rem, calc((100vw - 2.5rem) / 8.7));
 				}
+
+				#banner .banner_tagline { font-size: 1.45rem; }
 
 				/* "Past" stays on one line between its bolts. */
 				#fun-title .stamp .bighero-font {
@@ -80,6 +137,34 @@
 					white-space: nowrap;
 				}
 
+			}
+
+			/* Top bar, same as the workshop page: white at the very top; once the
+			   page scrolls it turns to frosted glass (nearly see-through,
+			   blurring whatever is behind it) at every width, and its contents
+			   (BAYMAX.ORG, the menu icon) turn black or white, whichever contrasts with what is
+			   behind them. A script at the foot of the page sets .scrolled and
+			   each link's --bar-ink. */
+			#header.alt {
+				transition: background-color 0.35s ease;
+			}
+
+			#header.alt a,
+			#header.alt a[href="#nav"]:before {
+				transition: color 0.25s ease;
+			}
+
+			#header.alt.scrolled {
+				-webkit-backdrop-filter: blur(14px) saturate(1.3);
+				backdrop-filter: blur(14px) saturate(1.3);
+				background-color: rgba(127, 127, 127, 0.12);
+				box-shadow: none;
+			}
+
+			#header.alt.scrolled a,
+			#header.alt.scrolled a:hover,
+			#header.alt.scrolled a[href="#nav"]:before {
+				color: var(--bar-ink, #fff);
 			}
 		</style>
 		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
@@ -158,13 +243,12 @@
 		<section id="banner">
 			<!--<i class="icon fa-diamond"></i>-->
 			<div id="WSTitle">
-				<div class="bighero-font">Can we build<br>Baymax<div class="question_mark">?</div></div>
+				<div class="bighero-font">Can we build<br><span class="title_nb">Baymax<span class="question_mark">?</span></span></div>
 				<div class="banner_tagline">
 					Our Fun & Growing
-					<br>Annual Workshop at the
-					<br>
-					<a style="color: #E3E653;" target="_blank" href="https://www.ieee-ras.org/conferences-workshops/fully-sponsored/humanoids">
-					International Conference<br>on Humanoid Robots!</a>
+					<br>Annual Workshop
+					<br>at
+					<a style="color: #E3E653;" target="_blank" href="https://www.ieee-ras.org/conferences-workshops/fully-sponsored/humanoids">Humanoids!</a>
 				</div>
 				</div>
 			</div>	
@@ -172,7 +256,7 @@
 			<br>
 
 			<div id="Upcoming">
-				<div style="font-size: 2em;" class="bighero-font">⚡<br>Upcoming!</div>	
+				<div style="font-size: 2em;" class="bighero-font">⚡<br>Upcoming!<span class="bolt_end">⚡</span></div>	
 			</div>	
 			
 
@@ -434,6 +518,55 @@
 		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
 		<script src="assets/js/main.js"></script>
 		<script src="assets/js/showhideabstract.js"></script>
+
+		<!-- Top bar: frosted once the page scrolls, with each item black or
+		     white depending on the lightness of the background behind it.
+		     Same script as the workshop page. -->
+		<script>
+			(function () {
+				var header = document.getElementById('header');
+				if (!header) return;
+				var links = [].slice.call(header.querySelectorAll('a'));
+
+				// Lightness (0-1) of the first solid background colour found at a
+				// point, ignoring the header itself and images passing under it.
+				function lightnessAt(x, y) {
+					var stack = document.elementsFromPoint(x, y);
+					for (var i = 0; i < stack.length; i++) {
+						var el = stack[i];
+						if (header.contains(el) || el.tagName === 'IMG') continue;
+						var cs = getComputedStyle(el);
+						if (el.id === 'banner' || (cs.backgroundImage !== 'none' && el.closest('#banner'))) return 0;
+						var m = cs.backgroundColor.match(/[\d.]+/g);
+						if (!m || (m.length > 3 && parseFloat(m[3]) < 0.5)) continue;
+						return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255;
+					}
+					return 1;
+				}
+
+				function update() {
+					var scrolled = window.scrollY > 4;
+					header.classList.toggle('scrolled', scrolled);
+					if (!scrolled) return;
+					links.forEach(function (a) {
+						var r = a.getBoundingClientRect();
+						if (!r.width) return;
+						var light = lightnessAt(r.left + r.width / 2, r.top + r.height / 2);
+						a.style.setProperty('--bar-ink', light > 0.5 ? '#000' : '#fff');
+					});
+				}
+
+				var queued = false;
+				function onScroll() {
+					if (queued) return;
+					queued = true;
+					requestAnimationFrame(function () { queued = false; update(); });
+				}
+				window.addEventListener('scroll', onScroll, { passive: true });
+				window.addEventListener('resize', onScroll);
+				update();
+			})();
+		</script>
 
 	</body>
 </html>

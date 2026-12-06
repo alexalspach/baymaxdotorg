@@ -315,10 +315,16 @@
 			   separate lines when the title wraps. */
 			#banner #WSTitle .title_nb { white-space: nowrap; }
 
-			/* The title must fit "Baymax?" as one unit: it measures about 5.9x
-			   its own font-size, so on narrow screens the size comes off the
-			   banner's usable width rather than staying at 4em. */
-			#banner #WSTitle .bighero-font { font-size: min(4em, calc(var(--banner-content) / 6.1)); }
+			/* The title must fit "Can we build" on one line: it measures about
+			   8.5x its own font-size, so where the column is narrow the size
+			   comes off the banner's usable width rather than staying at 4em.
+			   (This divided by 6.1, enough for "Baymax?" only, and the first line
+			   broke into "Can we / build" beside Baymax from 737 to about 1040px:
+			   every iPad in portrait.)
+			   Child combinator on purpose: the RSVP button further down is also a
+			   .bighero-font inside #WSTitle, and without the ">" it took the title's
+			   size and grew to about 530x190px. */
+			#banner #WSTitle > .bighero-font { font-size: min(4em, calc(var(--banner-content) / 8.7)); }
 
 			#banner .bighero-font .mixer-word { position: relative; }
 
@@ -441,6 +447,108 @@
 				color: #ffb3b3;
 			}
 
+			/* ---- Phones (736px and below, where Baymax is hidden) -----------------
+			   The page is one long column of centred type, and at the template's
+			   sizes most of it wrapped badly on a phone: the title ran to three
+			   lines, headings dropped their closing emoji onto a line of its own,
+			   and the address broke inside "Santa Clara".
+			   Each kind of line is sized off --banner-content so its longest
+			   instance fits: the title is "Can we build" on one line (8.5x its
+			   font-size), headings fit "Drinks and small bites" with its two
+			   glasses (13.2x), body lines fit the street address (18.6x). Longer
+			   body lines wrap, balanced, and never inside a .nb. */
+			#banner .nb { white-space: nowrap; }
+
+			/* Lines that were separated by <br>: blocks, so each balances on its own. */
+			#banner .ln { display: block; text-wrap: balance; }
+
+			/* At every width, not only on phones: beside Baymax on a small tablet
+			   the column is narrower than a phone's (about 345px at 744px wide),
+			   so headings and body lines take the same fit-to-column sizes there.
+			   The caps are the template's own sizes, so wide screens are unchanged. */
+			#banner .workshop_part_n {
+				font-size: min(2em, calc(var(--banner-content) / 13.6));
+				white-space: nowrap;
+			}
+
+			#banner .workshop_theme_byob2 {
+				font-size: min(1.5em, calc(var(--banner-content) / 18.9));
+				text-wrap: balance;
+			}
+
+			#banner .workshop_theme_byob2.sponsor-label { font-size: 1.15em; }
+
+			/* The warning's first line, emoji and all, stays on one line (it
+			   measures about 19.6x its font-size). */
+			#banner .ln_warn {
+				white-space: nowrap;
+				font-size: min(1em, calc(var(--banner-content) / 20.4));
+			}
+
+			@media screen and (max-width: 736px) {
+
+				:root { --banner-content: calc(100vw - 4rem); }
+
+				#banner { padding: 5.25rem 2rem 3rem; }
+
+				#banner #WSTitle > .bighero-font {
+					font-size: min(3.3rem, calc(var(--banner-content) / 8.7));
+				}
+
+				#banner .workshop_part_n {
+					font-size: min(1.75rem, calc(var(--banner-content) / 13.6));
+				}
+
+				#banner .workshop_theme_byob2 {
+					font-size: min(1.25rem, calc(var(--banner-content) / 18.9));
+					line-height: 1.4;
+				}
+
+				#banner .workshop_theme_byob2.sponsor-label { font-size: 1.15em; }
+
+			}
+
+			@media screen and (max-width: 480px) {
+
+				:root { --banner-content: calc(100vw - 2.5rem); }
+
+				#banner { padding: 5rem 1.25rem 3rem; }
+
+			}
+
+			/* Top bar, same as the workshop page: white at the very top; once the
+			   page scrolls it turns to frosted glass (nearly see-through,
+			   blurring whatever is behind it) at every width, and its contents
+			   (BAYMAX.ORG, WORKSHOP) turn black or white, whichever contrasts with what is
+			   behind them. A script at the foot of the page sets .scrolled and
+			   each link's --bar-ink. */
+			#header.alt {
+				transition: background-color 0.35s ease;
+			}
+
+			#header.alt a,
+			#header.alt a[href="#nav"]:before {
+				transition: color 0.25s ease;
+			}
+
+			#header.alt.scrolled {
+				-webkit-backdrop-filter: blur(14px) saturate(1.3);
+				backdrop-filter: blur(14px) saturate(1.3);
+				background-color: rgba(127, 127, 127, 0.12);
+				box-shadow: none;
+			}
+
+			#header.alt.scrolled a,
+			#header.alt.scrolled a:hover,
+			#header.alt.scrolled a[href="#nav"]:before {
+				color: var(--bar-ink, #fff);
+			}
+
+			/* Narrowest phones: BAYMAX.ORG and WORKSHOP would otherwise overlap. */
+			@media screen and (max-width: 350px) {
+				#header.alt { font-size: 1.05em; }
+			}
+
 			#rsvp-thanks {
 				display: none;
 				max-width: 34em;
@@ -481,13 +589,13 @@
 
 				<div class="workshop_theme invite-line">You&rsquo;re Invited</div>
 				<div class="workshop_theme_byob2">
-					Mention you&rsquo;re a <strong style="color: #E3E653;">&ldquo;friend of Baymax&rdquo;</strong> at the door.
+					Mention you&rsquo;re a <strong class="nb" style="color: #E3E653;">&ldquo;friend of Baymax&rdquo;</strong> at the door.
 				</div>
 
 				<br><br>
 
 
-				<div class="workshop_part_n">&#128197; <u>TIME and LOCATION</u> &#128197;</div>
+				<div class="workshop_part_n">&#128197;&nbsp;<u>TIME and LOCATION</u>&nbsp;&#128197;</div>
 
 				<br>
 
@@ -501,7 +609,7 @@
 				<div style="color: #E3E653;" class="workshop_part_n">Clara&rsquo;s Junction</div>
 				<div class="workshop_theme_byob2">
 					<a style="color: whitesmoke; text-decoration: underline;" target="_blank"
-					   href="https://www.google.com/maps/search/?api=1&amp;query=Clara%27s+Junction%2C+2221+Tasman+Dr%2C+Santa+Clara%2C+CA+95054">2221 Tasman Dr, Santa Clara, CA 95054</a>
+					   href="https://www.google.com/maps/search/?api=1&amp;query=Clara%27s+Junction%2C+2221+Tasman+Dr%2C+Santa+Clara%2C+CA+95054"><span class="nb">2221 Tasman Dr,</span> <span class="nb">Santa Clara, CA 95054</span></a>
 				</div>
 				<div class="workshop_theme_byob2">0.8 mi &middot; approx. 17 min walk from the convention center</div>
 				<a style="color: white" target="_blank" href="https://www.google.com/maps/dir/Santa+Clara+Convention+Center,+5001+Great+America+Pkwy,+Santa+Clara,+CA+95054/Clara's+Junction,+2221+Tasman+Dr,+Santa+Clara,+CA+95054/data=!4m2!4m1!3e2">[google maps]</a>
@@ -510,7 +618,7 @@
 				<br><br>
 
 
-				<div style="color: #E3E653;" class="workshop_part_n">&#127867; Drinks and small bites &#127867;</div>
+				<div style="color: #E3E653;" class="workshop_part_n">&#127867;&nbsp;Drinks and small bites&nbsp;&#127867;</div>
 				<div class="workshop_theme_byob2">On the house.</div>
 
 				<div class="sponsor">
@@ -526,7 +634,7 @@
 
 				<br>
 
-				<div class="workshop_theme_byob2">&#9888;&#65039;&#10071; FIRST COME, FIRST SERVED &#10071;&#9888;&#65039;<br>Space is limited and entrance is not guaranteed.<br>Please arrive ON TIME to ensure admission!</div>
+				<div class="workshop_theme_byob2"><span class="ln ln_warn">&#9888;&#65039;&#10071;&nbsp;FIRST COME, FIRST SERVED&nbsp;&#10071;&#9888;&#65039;</span><span class="ln">Space is limited and entrance is not guaranteed.</span><span class="ln">Please arrive ON TIME to ensure admission!</span></div>
 
 				<br><br>
 
@@ -540,7 +648,7 @@
 				<hr>
 
 				<span class="anchor" id="rsvp-top"></span>
-				<div class="workshop_part_n">&#9997;&#65039; <u>RSVP</u> &#9997;&#65039;</div>
+				<div class="workshop_part_n">&#9997;&#65039;&nbsp;<u>RSVP</u>&nbsp;&#9997;&#65039;</div>
 				<div class="workshop_theme_byob2" style="margin-bottom: 1.25em;">
 					An RSVP helps us plan, but it is not a ticket.
 				</div>
@@ -846,6 +954,55 @@
 
 				var baymax = document.getElementById('baymax');
 				if (baymax && baymax.animate) bubbles(baymax, BAYMAX_OUTLINE);
+			})();
+		</script>
+
+		<!-- Top bar: frosted once the page scrolls, with each item black or
+		     white depending on the lightness of the background behind it.
+		     Same script as the workshop page. -->
+		<script>
+			(function () {
+				var header = document.getElementById('header');
+				if (!header) return;
+				var links = [].slice.call(header.querySelectorAll('a'));
+
+				// Lightness (0-1) of the first solid background colour found at a
+				// point, ignoring the header itself and images passing under it.
+				function lightnessAt(x, y) {
+					var stack = document.elementsFromPoint(x, y);
+					for (var i = 0; i < stack.length; i++) {
+						var el = stack[i];
+						if (header.contains(el) || el.tagName === 'IMG') continue;
+						var cs = getComputedStyle(el);
+						if (el.id === 'banner' || (cs.backgroundImage !== 'none' && el.closest('#banner'))) return 0;
+						var m = cs.backgroundColor.match(/[\d.]+/g);
+						if (!m || (m.length > 3 && parseFloat(m[3]) < 0.5)) continue;
+						return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255;
+					}
+					return 1;
+				}
+
+				function update() {
+					var scrolled = window.scrollY > 4;
+					header.classList.toggle('scrolled', scrolled);
+					if (!scrolled) return;
+					links.forEach(function (a) {
+						var r = a.getBoundingClientRect();
+						if (!r.width) return;
+						var light = lightnessAt(r.left + r.width / 2, r.top + r.height / 2);
+						a.style.setProperty('--bar-ink', light > 0.5 ? '#000' : '#fff');
+					});
+				}
+
+				var queued = false;
+				function onScroll() {
+					if (queued) return;
+					queued = true;
+					requestAnimationFrame(function () { queued = false; update(); });
+				}
+				window.addEventListener('scroll', onScroll, { passive: true });
+				window.addEventListener('resize', onScroll);
+				update();
 			})();
 		</script>
 	</body>

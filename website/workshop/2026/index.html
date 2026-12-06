@@ -79,10 +79,14 @@
 		<!-- Page-specific styles (kept out of override.css, which the mixer page shares) -->
 		<style>
 			/* Top bar: white at the very top of the page; once the page scrolls it
-			   fades to transparent and its contents (BAYMAX.ORG, TOP, the menu
-			   icon) turn black or white, whichever contrasts with the section
-			   behind them (50% lightness threshold). A script at the foot of
-			   the page sets .scrolled and each link's --bar-ink. */
+			   turns to frosted glass: nearly see-through, blurring whatever is
+			   behind it, at every width, phone to desktop. Page text passes
+			   under BAYMAX.ORG and TOP at every width, and the blur keeps it
+			   from showing sharply through them. The bar's contents
+			   (BAYMAX.ORG, TOP, the menu icon) turn black or white, whichever
+			   contrasts with the section behind them (50% lightness
+			   threshold). A script at the foot of the page sets .scrolled and
+			   each link's --bar-ink. */
 			#header.alt {
 				transition: background-color 0.35s ease;
 			}
@@ -93,7 +97,9 @@
 			}
 
 			#header.alt.scrolled {
-				background-color: transparent;
+				-webkit-backdrop-filter: blur(14px) saturate(1.3);
+				backdrop-filter: blur(14px) saturate(1.3);
+				background-color: rgba(127, 127, 127, 0.12);
 				box-shadow: none;
 			}
 
@@ -101,6 +107,11 @@
 			#header.alt.scrolled a:hover,
 			#header.alt.scrolled a[href="#nav"]:before {
 				color: var(--bar-ink, #fff);
+			}
+
+			/* Narrowest phones: BAYMAX.ORG and TOP would otherwise touch. */
+			@media screen and (max-width: 350px) {
+				#header.alt { font-size: 1.05em; }
 			}
 
 			/* Tighter speaker cards above phone widths: less air around the
@@ -114,6 +125,16 @@
 				#speaker_face_flex_grid .speaker_info_flex {
 					margin-top: 2px;
 					margin-bottom: 2.75rem;   /* air between the two rows */
+				}
+			}
+
+			/* Three cards to a row starts at 1311px on this page, not at
+			   override.css's 1281px: between the two a card is too narrow for
+			   the longest two-line talk title at full size, and titles are
+			   never set smaller to fit. */
+			@media screen and (min-width: 1281px) and (max-width: 1310px) {
+				#speaker_face_flex_grid .speaker_info_flex {
+					flex: 0 0 calc(45%);
 				}
 			}
 
@@ -303,6 +324,39 @@
 				border-radius: 0.7rem;
 			}
 
+			/* A title written on two lines has each line in its own block
+			   (.tt_seg), so that if a line has to wrap it is balanced on its own.
+			   Titles are all one size: none is set smaller to fit its card. Where
+			   cards sit side by side, the script at the foot of the page lets a
+			   title that just misses run slightly wider than its card instead. */
+			.cred.talk_title .tt_seg {
+				display: block;
+				text-wrap: balance;
+			}
+
+			/* One column of cards (736px and below): every title is the same
+			   size. A long one wraps instead of being set smaller, and its box
+			   may run wider than its card, up to the screen less a small margin,
+			   staying centred on the card. (The script at the foot of the page
+			   then shrinks each box to its widest line.) */
+			@media screen and (max-width: 736px) {
+				#one .cred.talk_title {
+					font-size: min(1.3em, 5.6vw);
+					text-wrap: balance;
+					width: max-content;
+					max-width: calc(100vw - 1.75rem);
+					position: relative;
+					left: 50%;
+					transform: translateX(-50%);
+					margin-left: 0;
+					margin-right: 0;
+				}
+
+				/* <center> centres block children itself, which would shift the
+				   title a second time; centre by text alignment instead. */
+				#one .speaker_info_flex h1 { text-align: center; }
+			}
+
 			/* "Abstract:" / "Bio:" at the start of each opened panel. */
 			#one .text-content .panel_label { font-weight: 700; color: #E3E653; }
 
@@ -340,28 +394,63 @@
 
 			/* "Baymax" and its question mark are one unbreakable unit: the mark is
 			   its own inline-block, so a line could otherwise break between them.
-			   The title is then sized to fit "Baymax?" whole: it measures about
-			   5.9x its own font-size, so on narrow screens the size comes off the
-			   banner's usable width rather than staying at 4em. */
+			   The title is sized so "Can we build" holds one line: it measures
+			   about 8.5x its own font-size, so where the column is narrow the size
+			   comes off the banner's usable width rather than staying at 4em.
+			   (This divided by 6.1, enough for "Baymax?" only, and the first line
+			   broke into "Can we / build" beside Baymax from 737 to about 1065px:
+			   every iPad in portrait.) */
 			#banner #WSTitle .title_nb { white-space: nowrap; }
-			#banner #WSTitle .bighero-font { font-size: min(4em, calc(var(--banner-content) / 6.1)); }
+			#banner #WSTitle .bighero-font { font-size: min(4em, calc(var(--banner-content) / 8.7)); }
+
+			/* ---- Banner beside Baymax (737px and up) --------------------------
+			   From 737px Baymax takes a gutter on each side, and what is left for
+			   the banner is a column narrower than a phone's on a small tablet
+			   (about 345px at 744px wide, 490px at 1024px). At the template's sizes
+			   the theme ran to five lines there and the date left its dot dangling,
+			   so each line is sized off --banner-content with the template's size
+			   as the cap: wide screens are unchanged.
+			   Ratios are measured width / font-size: "Humanoids for Characters,"
+			   12.3, "Performance & Creative Applications" 17.2, the date with the
+			   room 18.7, the date alone 13.0, the location line 18.1.
+			------------------------------------------------------------------- */
+			#banner .number-11 { font-size: min(10em, calc(var(--banner-content) / 3.48)); }
+
+			#banner .workshop_theme { font-size: min(2.45em, calc(var(--banner-content) / 17.3)); }
+
+			#banner .workshop_year { font-size: min(2em, calc(var(--banner-content) / 19.1)); }
+
+			#banner > p {
+				font-size: min(1.5em, calc(var(--banner-content) / 18.5));
+				white-space: nowrap;
+			}
+
+			/* Below 1280px the column cannot hold "Performance & Creative
+			   Applications" at full size, so the theme takes the phone's three
+			   lines; below 1150px the date drops the room to its own line. */
+			@media screen and (min-width: 737px) and (max-width: 1279px) {
+
+				#banner .workshop_theme .phone_br { display: inline; }
+
+				#banner .workshop_theme { font-size: min(2.45em, calc(var(--banner-content) / 12.8)); }
+
+			}
+
+			@media screen and (min-width: 737px) and (max-width: 1149px) {
+
+				#banner .workshop_year .phone_br { display: inline; }
+
+				#banner .workshop_year .phone_hide { display: none; }
+
+				#banner .workshop_year { font-size: min(2em, calc(var(--banner-content) / 13.4)); }
+
+			}
 
 			@media screen and (max-width: 480px) {
 
 				.phone_br { display: inline; }
 
 				.phone_hide { display: none; }
-
-				/* Theme and date break by phrase - "Humanoids for / Characters, /
-				   Performance & / Creative Applications", then the date over the
-				   room - each sized so its longest phrase fits the banner. */
-				#banner .workshop_theme {
-					font-size: min(2.45em, calc(var(--banner-content) / 10.2));
-				}
-
-				#banner .workshop_year {
-					font-size: min(2em, calc(var(--banner-content) / 13));
-				}
 
 				/* Section stamps stay on one line, bolts beside the word. */
 				#fun-title .stamp .bighero-font {
@@ -371,6 +460,85 @@
 				}
 
 			}
+			/* ---- Banner without Baymax (736px and below) -----------------------
+			   Baymax is hidden here, so the banner is just type, and at the
+			   template's sizes it ran to 900-1200px: taller than any phone, with
+			   nothing of the page showing under it. Everything is set smaller and
+			   closer so the whole banner, button included, fits one phone screen
+			   (measured: 320x454 up to 430x730).
+			   Each line's size comes off --banner-content so its longest phrase
+			   fits: the title is "Can we build" on one line (8.5x its font-size),
+			   the theme "Humanoids for Characters," / "Performance &" /
+			   "Creative Applications", then the date over the room. */
+			@media screen and (max-width: 736px) {
+
+				:root { --banner-content: calc(100vw - 4rem); }
+
+				#banner { padding: 5.25rem 2rem 1.75rem; }
+
+				#banner #WSTitle { margin: 0 0 0.5rem; }
+
+				#banner #WSTitle .bighero-font {
+					font-size: min(3.3rem, calc(var(--banner-content) / 8.7));
+					margin: 0;
+				}
+
+				#banner .number-11 {
+					font-size: min(7.2rem, calc(var(--banner-content) / 3.5));
+					line-height: 1;
+					margin: 0.02em 0 0.1em;
+					-webkit-text-stroke-width: 3px;
+					text-shadow: 0 6px 6px #222;
+				}
+
+				#banner .workshop_theme {
+					font-size: min(1.9rem, calc(var(--banner-content) / 17.8));
+					line-height: 1.2;
+					margin: 0;
+				}
+
+				#banner .workshop_year {
+					font-size: min(1.45rem, calc(var(--banner-content) / 19.5));
+					line-height: 1.3;
+					margin: 0.65em 0 0;
+				}
+
+				/* "at Humanoids 2026 in Santa Clara, CA" stays on one line. */
+				#banner > p {
+					margin: 0.3rem 0 1rem;
+					line-height: 1.4;
+					font-size: min(1rem, calc(var(--banner-content) / 18.5));
+					white-space: nowrap;
+				}
+
+				#banner > p br { display: none; }
+
+				#banner ul.actions { margin-bottom: 0; }
+
+				#banner .button.special {
+					font-size: 1.15em;
+					line-height: 2.5em;
+					height: auto;
+				}
+
+			}
+
+			@media screen and (max-width: 480px) {
+
+				:root { --banner-content: calc(100vw - 2.5rem); }
+
+				#banner { padding: 5rem 1.25rem 1.5rem; }
+
+				#banner .workshop_theme {
+					font-size: min(1.75rem, calc(var(--banner-content) / 12.8));
+				}
+
+				#banner .workshop_year {
+					font-size: min(1.35rem, calc(var(--banner-content) / 16.5));
+				}
+
+			}
+
 			/* ---- Schedule -------------------------------------------------------
 			   Same table as 2025, with three kinds of row told apart:
 			   talks (name large, bold, teal), conference-run items (coffee, lunch,
@@ -453,14 +621,6 @@
 			   it moves nothing here.) */
 			#two .schedule tbody td {
 				vertical-align: middle;
-			}
-
-			/* Narrower than an iPad mini (744px wide in portrait), the photos and
-			   waving hands are dropped: the text column is too narrow to share. */
-			@media screen and (max-width: 743px) {
-				.schedule .sched_face {
-					display: none;
-				}
 			}
 
 			/* Abstract in the schedule: an "Abstract" link in the talk's row and the
@@ -975,29 +1135,229 @@
 				}
 			}
 
-			/* Phones: the shared rule gives the time column 185px plus a 60px
-			   indent, which leaves the names almost no room. */
-			@media screen and (max-width: 480px) {
+			/* ---- Mixer card in Safari (744px and up, where the schedule is a table)
+			   The ring, the bubble layer and (744-799px) the sponsor strip are
+			   absolutely positioned against the mixer's <tr>. Chrome and Firefox
+			   treat a relatively positioned table row as their containing block;
+			   Safari does not, so there the ring was drawn round the whole
+			   Schedule section and the strip fell out of the card.
+			   A table cell is a containing block in every browser. So each piece
+			   is anchored to its own cell instead, which gives it the row's top,
+			   bottom and one side, and takes the row's width from 100cqw: the
+			   width of .sched_wrap, which the table fills. Same boxes as before in
+			   Chrome. Browsers without container units keep the rules above.
+			   (Below 744px the slots are blocks and none of this applies.) */
+			@supports (width: 1cqw) {
+				@media screen and (min-width: 744px) {
 
-				.schedule .sched_time_2019 {
+					.sched_wrap { container-type: inline-size; }
+
+					.schedule tr.sched_mixer td:first-child { position: relative; }
+
+					.schedule tr.sched_mixer td:first-child::before {
+						box-sizing: border-box;
+						inset: -3px auto -3px -3px;
+						width: calc(100cqw + 6px);
+					}
+
+					.schedule tr.sched_mixer td:first-child::after {
+						box-sizing: border-box;
+						inset: -7px auto -7px -7px;
+						width: calc(100cqw + 14px);
+					}
+
+					.schedule tr.sched_mixer .mixer_sparkles {
+						inset: 0 auto 0 0;
+						width: 100cqw;
+					}
+
+				}
+
+				@media screen and (min-width: 744px) and (max-width: 799px) {
+
+					.schedule tr.sched_mixer td:last-child { position: relative; }
+
+					.schedule tr.sched_mixer .sched_mixer_sponsor {
+						left: auto;
+						width: calc(100cqw - 2.2rem);
+					}
+
+				}
+			}
+
+			/* ---- Schedule, stacked (743px and below) ---------------------------
+			   Side by side, the time column took a third of the card and left
+			   the names a narrow strip. Here each slot is a card of its own with
+			   the time on top, so the text gets the full width and the headshots
+			   (dropped at these widths before) fit again.
+
+			   How: the table, each slot's <tbody> and the cells become blocks,
+			   and the rows dissolve (display: contents), so a slot's cells are
+			   direct children of its <tbody>. That lets a talk's time strip be
+			   position: sticky inside the <tbody>: it stays pinned under the 44px
+			   top bar for as long as any of that slot - open abstract included -
+			   is on screen.
+
+			   The three !importants undo the desktop card rules above, which
+			   paint each white card on its cells with a long :not() chain. */
+			@media screen and (max-width: 743px) {
+
+				#two .schedule,
+				#two .schedule tbody {
+					display: block;
+					width: 100%;
+				}
+
+				#two .schedule .sched_slot {
+					position: relative;
+					margin: 0 0 10px;
+				}
+
+				#two .schedule .sched_slot > tr { display: contents; }
+
+				#two .schedule .sched_slot > tr.sched_abstract_row { display: none; }
+
+				#two .schedule .sched_slot > tr.abstract_open + tr.sched_abstract_row { display: contents; }
+
+				#two .schedule .sched_slot > tr > td {
+					display: block;
 					min-width: 0;
-					padding-left: 0.5em;
-					padding-right: 0.3em;
-					font-size: 0.82em;
+					border: 0 !important;
+					border-radius: 0 !important;
+					background: none !important;
+				}
+
+				/* The abstract row's empty first cell only held the time column open. */
+				#two .schedule .sched_slot > tr.sched_abstract_row > td:first-child { display: none; }
+
+				/* Talks: a white card, the time a pale strip across its top. */
+				#two .schedule .sched_slot_talk {
+					background: #fff;
+					border-radius: 0.7rem;
+				}
+
+				#two .schedule .sched_slot_talk td.sched_time_2019 {
+					position: -webkit-sticky;
+					position: sticky;
+					top: 44px;
+					z-index: 3;
+					padding: 0.5rem 0.9rem;
+					border-radius: 0.7rem 0.7rem 0 0 !important;
+					background: #d9e9ef !important;
+					color: #17566f;
+					font-size: 0.8rem;
+					font-weight: 700;
+					line-height: 1;
+					letter-spacing: 0.05em;
+					text-transform: uppercase;
 					white-space: nowrap;
 				}
 
-				.schedule .sched_speaker_2019 {
-					padding-left: 0.5em;
-					padding-right: 0.4em;
+				#two .schedule .sched_slot_talk td.sched_speaker_2019 { padding: 0.7rem 0.9rem 0.8rem; }
+
+				#two .schedule .sched_slot_talk tr.sched_abstract_row td.sched_speaker_2019 { padding-top: 0; }
+
+				/* Headshot beside the text, level with the name. It grows with
+				   the screen: 48px on the smallest phones, 80px from about 550px. */
+				#two .schedule .sched_slot_talk .sched_who {
+					align-items: flex-start;
+					gap: 0.75em;
 				}
 
-				/* The time column is as wide as its widest cell, which is the
-				   mixer's enlarged time. Keep that one closer to the others here so
-				   the column stays narrow and the names get the width instead. */
-				.schedule tr.sched_mixer .sched_time_2019 {
-					font-size: 1em;
+				#two .schedule .sched_slot_talk img.sched_face {
+					width: clamp(3em, 14.5vw, 5em);
+					height: clamp(3em, 14.5vw, 5em);
+					margin-top: 0.1em;
 				}
+
+				/* Welcome and closing: the waving hand at text size, beside the title. */
+				#two .schedule .sched_slot_talk .sched_who:has(.sched_emoji) {
+					align-items: center;
+					gap: 0.5em;
+				}
+
+				#two .schedule .sched_slot_talk .sched_emoji {
+					font-size: 1.5em;
+					width: 1.2em;
+					height: 1.2em;
+				}
+
+				/* Conference-run items (registration, coffee, lunch, buses,
+				   reception): one quiet line each, time then label, no card. */
+				#two .schedule .sched_slot_muted {
+					display: flex;
+					align-items: baseline;
+					gap: 0.75em;
+					padding: 0.3rem 0.9rem;
+				}
+
+				#two .schedule .sched_slot_muted td.sched_time_2019 {
+					flex: none;
+					width: 5.1em;
+					padding: 0;
+					font-size: 0.8rem;
+					font-weight: 700;
+					font-style: normal;
+					letter-spacing: 0.05em;
+					text-transform: uppercase;
+					white-space: nowrap;
+				}
+
+				#two .schedule .sched_slot_muted td.sched_speaker_2019 {
+					flex: 1;
+					padding: 0;
+				}
+
+				#two .schedule .sched_slot_muted .sched_who {
+					align-items: baseline;
+					gap: 0.4em;
+				}
+
+				#two .schedule .sched_slot_muted .sched_emoji {
+					display: inline-flex;
+					font-size: 1.1em;
+					width: auto;
+					height: auto;
+				}
+
+				#two .schedule .sched_slot_gap { margin: 0; }
+
+				#two .schedule .sched_slot_gap td { height: 14px; }
+
+				/* Mixer: the row itself is the card (it carries the wash, the
+				   rainbow ring and the sponsor strip), with the time above the title. */
+				#two .schedule .sched_slot_mixer { margin-top: 6px; }
+
+				#two .schedule .sched_slot_mixer > tr.sched_mixer {
+					display: block;
+					position: relative;
+					border-radius: 1.25rem;
+				}
+
+				#two .schedule tr.sched_mixer td.sched_time_2019 {
+					padding: 1.1rem 1.1rem 0;
+					text-align: left;
+					font-size: 0.8rem;
+					letter-spacing: 0.05em;
+					text-transform: uppercase;
+				}
+
+				#two .schedule tr.sched_mixer .sched_mixer_time { line-height: 1.2; }
+
+				#two .schedule tr.sched_mixer td.sched_speaker_2019 {
+					padding-top: 0.15rem;
+					padding-left: 1.1rem;
+					padding-right: 1.1rem;
+				}
+
+			}
+
+			/* Phones: less air around the schedule card, so the slots are wider. */
+			@media screen and (max-width: 480px) {
+
+				#two { padding-top: 2.75rem; }
+
+				#two .inner { padding: 1rem 0.75rem 0.25rem; }
 
 			}
 		</style>
@@ -1063,7 +1423,7 @@
 				<div class="bighero-font">Can we build<br><span class="title_nb">Baymax<span class="question_mark">?</span></span></div>
 				<div class="number-11">11</div>
 
-				<div class="workshop_theme">Humanoids for <br class="phone_br">Characters,<br>Performance &amp; <br class="phone_br">Creative Applications</div>
+				<div class="workshop_theme">Humanoids for Characters,<br>Performance &amp; <br class="phone_br">Creative Applications</div>
 				<!-- TBD: room number, once the conference publishes the workshop program -->
 				<div class="workshop_year"><span class="nb">Monday, December&nbsp;7, 2026</span><span class="phone_hide">&nbsp;&middot; </span><br class="phone_br"><span class="nb">Room&nbsp;TBD</span></div>
 
@@ -1140,10 +1500,16 @@
 				     https://2026.ieee-humanoids.org/program-overview/
 				     Unlisted on purpose: 5 min switchovers between talks, a 5-10 min
 				     return buffer after each break, and 20 min of slack in Will's and
-				     Eric's slots. -->
+				     Eric's slots.
+				     Each slot is its own <tbody> (a talk's abstract row shares its
+				     talk's): at 743px and below the slot becomes a stacked card whose
+				     time strip stays pinned while the slot scrolls past. -->
+				<!-- .sched_wrap: the size container the mixer card takes its width from
+				     (see "Mixer card in Safari" in the style block). -->
+				<div class="sched_wrap">
 				<table class="schedule" width="100%" border="0" cellspacing="0" cellpadding="0">
-					<tbody>
 
+					<tbody class="sched_slot sched_slot_muted">
 						<tr class="sched_muted">
 							<td class="sched_time_2019">
 								8:00&nbsp;am</td>
@@ -1151,7 +1517,9 @@
 								Registration opens
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_talk">
 						<tr class="sched_talk sched_run_start">
 							<td class="sched_time_2019">
 								9:00&nbsp;am</td>
@@ -1160,7 +1528,9 @@
 								<div><strong>Welcome and Introduction</strong></div></div>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_talk">
 						<tr class="sched_talk">
 							<td class="sched_time_2019">
 								9:05&nbsp;am</td>
@@ -1181,7 +1551,9 @@
 								<p>The illusion of life in animation is not simply about creating motion, but about using motion to convey a character&rsquo;s intention, emotion, personality, and sense of life. In this talk, I will discuss how the illusion of life in animation differs from that in robotics, and what that difference means. In particular, I will frame teleoperation as a new form of animation, where humans &ldquo;perform&rdquo; motion and intention through robotic bodies, and connect this idea to data collection for robot learning and embodied intelligence. I will also discuss how creating robotics videos is not merely a way to showcase results, but an important medium for communicating physical motion, interaction, and the broader vision of the research. Ultimately, this talk explores how we can move beyond creating an &ldquo;illusion of life&rdquo; in robots toward building intelligent machines that can sense, learn, adapt, and act in the real world.</p>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_talk">
 						<tr class="sched_talk sched_run_end">
 							<td class="sched_time_2019">
 								9:50&nbsp;am</td>
@@ -1194,7 +1566,9 @@
 								</div></div>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_muted">
 						<tr class="sched_muted">
 							<td class="sched_time_2019">
 								10:30&nbsp;am</td>
@@ -1203,7 +1577,9 @@
 								<div>Coffee Break</div></div>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_talk">
 						<tr class="sched_talk sched_run_start sched_run_end">
 							<td class="sched_time_2019">
 								11:10&nbsp;am</td>
@@ -1216,7 +1592,9 @@
 								</div></div>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_muted">
 						<tr class="sched_muted">
 							<td class="sched_time_2019">
 								12:30&nbsp;pm</td>
@@ -1225,7 +1603,9 @@
 								<div>Lunch Break</div></div>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_talk">
 						<tr class="sched_talk sched_run_start">
 							<td class="sched_time_2019">
 								1:35&nbsp;pm</td>
@@ -1238,7 +1618,9 @@
 								</div></div>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_talk">
 						<tr class="sched_talk sched_run_end">
 							<td class="sched_time_2019">
 								2:20&nbsp;pm</td>
@@ -1259,7 +1641,9 @@
 								<p>Do we still need explicit representations for faces and bodies? As diffusion and vision-language models generate ever more convincing video of people, the temptation is to declare that character animation is solved. Pixels are the representation we have the most data for, but are they the right abstraction for real-time, interactive and controllable characters? In this talk I will suggest that interaction, not fidelity, is the key requirement for useful digital characters, and explore what that means for how we represent them, on screen and in physical bodies.</p>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_muted">
 						<tr class="sched_muted">
 							<td class="sched_time_2019">
 								3:00&nbsp;pm</td>
@@ -1268,7 +1652,9 @@
 								<div>Coffee Break</div></div>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_talk">
 						<tr class="sched_talk sched_run_start">
 							<td class="sched_time_2019">
 								3:40&nbsp;pm</td>
@@ -1281,7 +1667,9 @@
 								</div></div>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_talk">
 						<tr class="sched_talk sched_run_end">
 							<td class="sched_time_2019">
 								4:40&nbsp;pm</td>
@@ -1290,7 +1678,9 @@
 								<div><strong>Closing Remarks and Group Photo</strong></div></div>
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_muted">
 						<tr class="sched_muted">
 							<td class="sched_time_2019">
 								5:00&nbsp;pm</td>
@@ -1298,7 +1688,9 @@
 								Buses to the Welcome Reception
 							</td>
 						</tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_muted">
 						<tr class="sched_muted">
 							<td class="sched_time_2019">
 								6:00&nbsp;pm</td>
@@ -1307,10 +1699,14 @@
 								<br>Computer History Museum
 							</td>
 						</tr>
+					</tbody>
 
 						<!-- Table rows take no margin, so this empty row is the 30px gap above the mixer. -->
+					<tbody class="sched_slot sched_slot_gap">
 						<tr class="sched_gap" aria-hidden="true"><td colspan="2"></td></tr>
+					</tbody>
 
+					<tbody class="sched_slot sched_slot_mixer">
 						<tr class="sched_mixer">
 							<td class="sched_time_2019">
 								<span class="sched_mixer_time">7:00&nbsp;pm</span>
@@ -1319,7 +1715,7 @@
 								<div class="sched_mixer_body">
 								<div class="sched_mixer_text">
 								<a href="mixer/" target="_blank" rel="noopener"><strong class="sched_mixer_title">BAYMAX MIXER!</strong></a>
-								<br><strong class="sched_mixer_venue">Clara&rsquo;s Junction</strong> <a class="sched_mixer_link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Clara%27s+Junction%2C+2221+Tasman+Dr%2C+Santa+Clara%2C+CA+95054">[map]</a> &middot;<br>drinks and small bites on the house<br>first&nbsp;come, first&nbsp;served
+								<br><strong class="sched_mixer_venue">Clara&rsquo;s Junction</strong> <a class="sched_mixer_link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Clara%27s+Junction%2C+2221+Tasman+Dr%2C+Santa+Clara%2C+CA+95054">[map]</a><br>drinks and small bites on the house<br>first&nbsp;come, first&nbsp;served
 								<br><a class="sched_mixer_link sched_mixer_rsvp" href="mixer/" target="_blank" rel="noopener">Details and RSVP</a>
 								</div>
 								<div class="sched_mixer_sponsor">
@@ -1332,9 +1728,10 @@
 								</div>
 							</td>
 						</tr>
-
 					</tbody>
+
 				</table>
+				</div>
 
 						
 
@@ -1451,7 +1848,7 @@
 									Will Knight</a>
 								<span class="cred">Designer, Animator &amp; Illustrator</span>
 								<span class="cred">Owner, <a target="_blank" href="https://www.turnthepage.studio/">turnthepage.studio</a></span>
-								<span class="cred talk_title">&ldquo;The Human in the Room.<br>Designing robots people can relate to.&rdquo;</span>
+								<span class="cred talk_title"><span class="tt_seg">&ldquo;The Human in the Room.</span><span class="tt_seg">Designing robots people can relate to.&rdquo;</span></span>
 
 								<div class="text-content short-text">
 								<br>
@@ -1521,7 +1918,7 @@
 								<span class="cred">Co-founder and CEO, <a target="_blank" href="https://liff.ai/">liff.ai</a></span>
 								<span class="cred">Courtesy Faculty, Robotics Institute,</span>
 								<span class="cred">Carnegie Mellon University</span>
-								<span class="cred talk_title">&ldquo;Face, Body, Interaction:<br>From Avatars to Humanoids&rdquo;</span>
+								<span class="cred talk_title"><span class="tt_seg">&ldquo;Face, Body, Interaction:</span><span class="tt_seg">From Avatars to Humanoids&rdquo;</span></span>
 								<div class="text-content short-text talk_abstract">
 									<p><strong class="panel_label">Abstract:</strong> Do we still need explicit representations for faces and bodies? As diffusion and vision-language models generate ever more convincing video of people, the temptation is to declare that character animation is solved. Pixels are the representation we have the most data for, but are they the right abstraction for real-time, interactive and controllable characters? In this talk I will suggest that interaction, not fidelity, is the key requirement for useful digital characters, and explore what that means for how we represent them, on screen and in physical bodies.</p>
 								</div>
@@ -1561,7 +1958,7 @@
 								<span class="cred">Associate Research Professor, Robotics Institute,</span>
 								<span class="cred">Carnegie Mellon University</span>
 								<span class="cred">Director, <a target="_blank" href="https://www.cs.cmu.edu/~jeanoh/big/">roBot Intelligence Group (BIG)</a></span>
-								<span class="cred talk_title">&ldquo;The Robot Fashion Show<br>from Multiple Perspectives&rdquo;</span>
+								<span class="cred talk_title"><span class="tt_seg">&ldquo;The Robot Fashion Show</span><span class="tt_seg">from Multiple Perspectives&rdquo;</span></span>
 
 								<div class="text-content short-text">
 								<br>
@@ -2218,7 +2615,7 @@
 			})();
 		</script>
 
-		<!-- Top bar: transparent once the page scrolls, with each item black or
+		<!-- Top bar: frosted once the page scrolls, with each item black or
 		     white depending on the lightness of the background behind it. -->
 		<script>
 			(function () {
@@ -2307,14 +2704,58 @@
 						}
 					});
 				}
+				// The rendered lines of a title, read from its text nodes: a range
+				// over the whole title would also count each .tt_seg block's box.
+				function titleLines(t) {
+					var rows = {}, r = document.createRange(),
+						w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), n;
+					while ((n = w.nextNode())) {
+						r.selectNodeContents(n);
+						[].forEach.call(r.getClientRects(), function (q) {
+							if (!q.width) return;
+							var k = Math.round(q.top / 4);
+							var v = rows[k] || (rows[k] = [q.left, q.right]);
+							v[0] = Math.min(v[0], q.left);
+							v[1] = Math.max(v[1], q.right);
+						});
+					}
+					return Object.keys(rows).map(function (k) { return { width: rows[k][1] - rows[k][0] }; });
+				}
 				// A title that wraps stretches to the full card width, so its side
 				// padding no longer matches a one-line title's. Shrink each box
-				// to its widest rendered line.
+				// to its widest rendered line. With room, the box is `room` px
+				// wider than its card on each side, staying centred on it.
+				function hugTitle(t, room) {
+					var holder = t.parentNode.getBoundingClientRect().width;
+					t.style.width = '';
+					t.style.maxWidth = room ? 'none' : '';
+					t.style.marginLeft = t.style.marginRight = room ? (-room) + 'px' : '';
+					if (room) t.style.width = (holder + 2 * room) + 'px';
+					var rows = titleLines(t), before = rows.length;
+					var wide = Math.max.apply(null, rows.map(function (q) { return q.width; }));
+					var cs = getComputedStyle(t);
+					var extra = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
+						parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+					var w = Math.ceil(wide + extra);
+					var keep = t.style.width;
+					t.style.width = w + 'px';
+					if (titleLines(t).length !== before) { t.style.width = keep; w = parseFloat(keep) || holder; }
+					if (room) {
+						var over = Math.max(0, (w - holder) / 2);
+						t.style.marginLeft = t.style.marginRight = over ? (-over) + 'px' : '';
+						if (!over) t.style.maxWidth = '';
+					}
+					return before;
+				}
+				// Titles are never set smaller to fit: every title is the same
+				// size, and one that is too long for its card wraps.
 				function tightenTitles(list) {
+					var single = window.matchMedia('(max-width: 736px)').matches;
 					list.forEach(function (t) {
 						t.style.width = '';
 						t.style.maxWidth = '';
-						t.style.fontSize = '';
+						t.style.marginLeft = '';
+						t.style.marginRight = '';
 
 						// Never leave the last word alone on a line: tie it to the one
 						// before it with a non-breaking space. Once only - run again
@@ -2330,33 +2771,47 @@
 								if (i > -1) last.textContent = m.slice(0, i) + '\u00a0' + m.slice(i + 1);
 							}
 						}
+					});
+					var count = list.map(function (t) { return hugTitle(t, 0); });
+					if (single) return;   // one column: the page styles handle it
 
-						function lines() {
-							var r = document.createRange();
-							r.selectNodeContents(t);
-							return [].slice.call(r.getClientRects()).filter(function (q) { return q.width > 0; });
-						}
-
-						// A title written with its own line breaks keeps them: if the
-						// card is too narrow it is set smaller rather than wrapped
-						// onto an extra line. Titles with no <br> wrap freely.
-						var want = t.querySelectorAll('br').length + 1;
-						if (want > 1) {
-							var base = parseFloat(getComputedStyle(t).fontSize);
-							for (var f = 1; lines().length > want && f > 0.6; f -= 0.03) {
-								t.style.fontSize = (base * (f - 0.03)) + 'px';
-							}
-						}
-
-						// Hug the text, so the side padding is the same on every card
-						// however many lines the title runs to.
-						var before = lines().length;
-						var wide = Math.max.apply(null, lines().map(function (q) { return q.width; }));
-						var cs = getComputedStyle(t);
-						var extra = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
-							parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
-						t.style.width = Math.ceil(wide + extra) + 'px';
-						if (lines().length !== before) t.style.width = '';
+					// Cards side by side. A title written on its own lines (.tt_seg)
+					// that would need an extra line may instead run a little wider
+					// than its card, into the gap beside it: never into the next
+					// card, never within CLEAR px of the next card's title, never
+					// off the screen. If that does not save a line it stays as it was.
+					var CLEAR = 12, EDGE = 8;
+					// Those that need the least extra width go first, so that in a
+					// tight row the room goes where it is sure to save a line.
+					var tight = [];
+					list.forEach(function (t, i) {
+						var want = t.querySelectorAll('.tt_seg').length;
+						if (want < 2 || count[i] <= want) return;
+						var w = t.style.width;
+						t.style.width = 'max-content';
+						t.style.maxWidth = 'none';
+						var need = t.getBoundingClientRect().width;
+						t.style.width = w;
+						t.style.maxWidth = '';
+						tight.push({ t: t, lines: count[i], need: need });
+					});
+					tight.sort(function (a, b) { return a.need - b.need; });
+					tight.forEach(function (x) {
+						var t = x.t;
+						var card = t.closest('.speaker_info_flex');
+						var cb = card.getBoundingClientRect(), hb = t.parentNode.getBoundingClientRect();
+						var left = EDGE, right = document.documentElement.clientWidth - EDGE;
+						list.forEach(function (o) {
+							if (o === t) return;
+							var oc = o.closest('.speaker_info_flex').getBoundingClientRect();
+							if (Math.abs(oc.top - cb.top) > 2) return;   // another row
+							var ob = o.getBoundingClientRect();
+							if (oc.right <= cb.left) left = Math.max(left, oc.right, ob.right + CLEAR);
+							if (oc.left >= cb.right) right = Math.min(right, oc.left, ob.left - CLEAR);
+						});
+						var room = Math.floor(Math.min(hb.left - left, right - hb.right));
+						if (room <= 0) return;
+						if (hugTitle(t, room) >= x.lines) hugTitle(t, 0);
 					});
 				}
 
