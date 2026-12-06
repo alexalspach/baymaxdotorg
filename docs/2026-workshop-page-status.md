@@ -512,6 +512,18 @@ Body, Interaction" and "The Robot Fashion Show" are on three lines too. Alex was
 alternative (one card per row up to 980px, with a cap on photo size) and chose to keep three lines
 (2026-12-06). So "never three lines" for Will's title now holds from 981px up only.
 
+**Phone schedule: larger times, mixer card centred (2026-12-06, Alex).** In the stacked schedule (743px
+and below) the times were 0.8rem (12.8px) beside 16px text. Alex asked for them a little bigger on phones,
+saw 0.95rem (15.2px) and asked for bigger still. Talk strips and conference-item times are now 1.1rem
+(17.6px); the mixer card's time is 1.3rem (20.8px), and its time and text are centred over the
+already-centred sponsor strip. 744px up (iPad) is unchanged: 16px times, 21.6px on the mixer card, so the
+phone times are now slightly larger than the tablet ones. To give the labels back most of the width the
+larger times took, the conference-item time column is 4.85em (the longest time is 4.8em) instead of 5.1em
+and its gap 0.6em instead of 0.75em. Measured in Chrome at 320 to 743px (no overflow) and looked at in
+Safari on iPhone 13 mini. Side effect: "Buses to the Welcome Reception" (236px) takes two lines up to
+about 416px wide instead of about 397px, which adds iPhone 17 and 17 Pro (402px) to the phones where it
+wraps.
+
 **Headless Chrome needs a window at least as large as the emulated viewport.** With a 1440x900 window
 and a 1920px or wider emulated viewport, `requestAnimationFrame` stalls: the top bar never gets
 `.scrolled` and measurements time out. That is the tool, not the page; pass `--window-size` to match.

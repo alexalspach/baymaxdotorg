@@ -1245,7 +1245,7 @@
 					border-radius: 0.7rem 0.7rem 0 0 !important;
 					background: #d9e9ef !important;
 					color: #17566f;
-					font-size: 0.8rem;
+					font-size: 1.1rem;
 					font-weight: 700;
 					line-height: 1;
 					letter-spacing: 0.05em;
@@ -1287,15 +1287,15 @@
 				#two .schedule .sched_slot_muted {
 					display: flex;
 					align-items: baseline;
-					gap: 0.75em;
+					gap: 0.6em;
 					padding: 0.3rem 0.9rem;
 				}
 
 				#two .schedule .sched_slot_muted td.sched_time_2019 {
 					flex: none;
-					width: 5.1em;
+					width: 4.85em;   /* the longest time, "10:30 AM", is 4.8em */
 					padding: 0;
-					font-size: 0.8rem;
+					font-size: 1.1rem;
 					font-weight: 700;
 					font-style: normal;
 					letter-spacing: 0.05em;
@@ -1325,7 +1325,9 @@
 				#two .schedule .sched_slot_gap td { height: 14px; }
 
 				/* Mixer: the row itself is the card (it carries the wash, the
-				   rainbow ring and the sponsor strip), with the time above the title. */
+				   rainbow ring and the sponsor strip), with the time above the
+				   title. Time and text are centred, like the sponsor strip below
+				   them, and the time is a step larger than the other times. */
 				#two .schedule .sched_slot_mixer { margin-top: 6px; }
 
 				#two .schedule .sched_slot_mixer > tr.sched_mixer {
@@ -1336,8 +1338,8 @@
 
 				#two .schedule tr.sched_mixer td.sched_time_2019 {
 					padding: 1.1rem 1.1rem 0;
-					text-align: left;
-					font-size: 0.8rem;
+					text-align: center;
+					font-size: 1.3rem;
 					letter-spacing: 0.05em;
 					text-transform: uppercase;
 				}
@@ -1348,6 +1350,7 @@
 					padding-top: 0.15rem;
 					padding-left: 1.1rem;
 					padding-right: 1.1rem;
+					text-align: center;
 				}
 
 			}
