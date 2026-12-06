@@ -1,0 +1,2557 @@
+<!DOCTYPE HTML>
+<!--
+	Retrospect by TEMPLATED
+	templated.co @templatedco
+	Released for free under the Creative Commons Attribution 3.0 license (templated.co/license)
+-->
+
+<html>
+	<head>
+		<!-- TEMPORARY PAGE for ad screenshots. It is a snapshot copy of ../index.html
+		     (made by script) with everything but the Speakers section hidden. Not
+		     linked from anywhere; delete this folder when the ads are done.
+		     <base> makes the copied relative paths resolve against the 2026 folder. -->
+		<base href="../">
+		<meta name="robots" content="noindex, nofollow">
+
+
+		
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-S6N0C4RQTQ"></script>
+		<script>
+		  window.dataLayer = window.dataLayer || [];
+		  function gtag(){dataLayer.push(arguments);}
+		  gtag('js', new Date());
+
+		  gtag('config', 'G-S6N0C4RQTQ');
+		</script>
+
+
+		<!-- realfavicongenerator.net -->
+		<link rel="apple-touch-icon" sizes="180x180" href="images/favicons/green/apple-touch-icon.png">
+		<link rel="icon" type="image/png" sizes="32x32" href="images/favicons/green/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="images/favicons/green/favicon-16x16.png">
+		<link rel="manifest" href="images/favicons/green/site.webmanifest">
+		<link rel="mask-icon" href="images/favicons/green/safari-pinned-tab.svg" color="#0f1524">
+		<link rel="shortcut icon" href="images/favicons/green/favicon.ico">
+		<meta name="apple-mobile-web-app-title" content="CWBB?">
+		<meta name="application-name" content="CWBB?">
+		<meta name="msapplication-TileColor" content="#da532c">
+		<meta name="msapplication-config" content="images/favicons/green/browserconfig.xml">
+		<meta name="theme-color" content="#ffffff">
+
+		<!-- HTML Meta Tags -->
+		<title>Can we build Baymax? Humanoids 2026</title>
+		<meta name="description" content="We are excited to announce our workshop 'Can We Build Baymax? Part 11: Humanoids for Characters, Performance, and Creative Applications' at the IEEE-RAS International Conference on Humanoid Robots (Humanoids 2026). We invite you to contribute and to participate in this workshop.">
+
+		<!-- Page scale -->
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!--[if lte IE 8]><script src="assets/js/ie/html5shiv.js"></script><![endif]-->
+		<!-- <link rel="stylesheet" href="assets/css/main_orig.css" /> -->
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="assets/css/main_orig.css" />
+		<link rel="stylesheet" href="assets/css/override.css" />
+		<link rel="stylesheet" href="assets/css/photos.css">
+		<link rel="stylesheet" href="assets/css/hovercss/hover.css">
+		<!--[if lte IE 8]><link rel="stylesheet" href="assets/css/ie8.css" /><![endif]-->
+		<!--[if lte IE 9]><link rel="stylesheet" href="assets/css/ie9.css" /><![endif]-->
+
+		<!-- Facebook Meta Tags -->
+		<meta property="og:url" content="https://baymax.org/workshop/2026">
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Can we build Baymax? Humanoids 2026">
+		<meta property="og:description" content="We are excited to announce our workshop 'Can We Build Baymax? Part 11: Humanoids for Characters, Performance, and Creative Applications' at the IEEE-RAS International Conference on Humanoid Robots (Humanoids 2026). We invite you to contribute and to participate in this workshop.">
+
+
+		<!-- Twitter Meta Tags -->
+		<meta name="twitter:card" content="summary_large_image">
+		<meta property="twitter:domain" content="baymax.org">
+		<meta property="twitter:url" content="https://baymax.org/workshop/2026">
+		<meta name="twitter:title" content="Can we build Baymax? Humanoids 2026">
+		<meta name="twitter:description" content="We are excited to announce our workshop 'Can We Build Baymax? Part 11: Humanoids for Characters, Performance, and Creative Applications' at the IEEE-RAS International Conference on Humanoid Robots (Humanoids 2026). We invite you to contribute and to participate in this workshop.">
+
+
+		<!-- BANNER -->
+		<meta property="og:image" content="https://baymax.org/workshop/2026/images/banner/banner.jpg"> 
+		<meta name="twitter:image" content="https://baymax.org/workshop/2026/images/banner/banner.jpg">
+
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Fredericka+the+Great&family=Fredoka:wght@400;500;600;700&family=Permanent+Marker&family=Rubik+Glitch&family=Rubik+Vinyl&family=Spicy+Rice&display=swap" rel="stylesheet">
+			 
+
+		<!-- Page-specific styles (kept out of override.css, which the mixer page shares) -->
+		<style>
+			/* Top bar: white at the very top of the page; once the page scrolls it
+			   fades to transparent and its contents (BAYMAX.ORG, TOP, the menu
+			   icon) turn black or white, whichever contrasts with the section
+			   behind them (50% lightness threshold). A script at the foot of
+			   the page sets .scrolled and each link's --bar-ink. */
+			#header.alt {
+				transition: background-color 0.35s ease;
+			}
+
+			#header.alt a,
+			#header.alt a[href="#nav"]:before {
+				transition: color 0.25s ease;
+			}
+
+			#header.alt.scrolled {
+				background-color: transparent;
+				box-shadow: none;
+			}
+
+			#header.alt.scrolled a,
+			#header.alt.scrolled a:hover,
+			#header.alt.scrolled a[href="#nav"]:before {
+				color: var(--bar-ink, #fff);
+			}
+
+			/* Compact speaker cards above phone widths, so the stamp and all six
+			   speakers fit one tall desktop window: smaller photos, less air
+			   around them and between rows. (override.css: 65% wide, 1em margin.) */
+			@media screen and (min-width: 737px) {
+				#speaker_face_flex_grid .speaker_face {
+					width: min(65%, 190px);
+					margin: 0.3em 1em 0.45em;
+				}
+
+				#speaker_face_flex_grid .speaker_info_flex {
+					margin-top: 2px;
+					margin-bottom: 2px;
+				}
+			}
+
+			/* A little air between a speaker's credentials and the "Bio" toggle. */
+			#speaker_face_flex_grid .show-more-speaker-section {
+				margin-top: 0.6em;
+			}
+
+			/* Organizer photos: rounded corners and the same yellow border as the
+			   speaker photos (.speaker_face in override.css). */
+			#four .feature .image img {
+				box-sizing: border-box;
+				border: .2rem solid #E3E653;
+				border-radius: 1.25rem;
+			}
+
+			/* Dec 2026: every card radius below is half the concentric value the
+			   comments describe (Alex's call - the full radius read as too round),
+			   so the cards are no longer strictly concentric with the photos. */
+			/* Organizer cards: corners concentric with the photo's. The photo sits
+			   2em in from the card edge at every width (.feature .image padding -
+			   override.css above 980px, the rule below at 980px and under), so the
+			   card radius is the photo radius plus that gap.
+			   The grey logo box under the cards takes the same radius. */
+			#four .feature,
+			#four .org_logos2_graybg {
+				border-radius: calc((1.25rem + 2em) / 2);
+			}
+
+			/* At 980px and below override.css stacks the card and stretches the
+			   photo to the card's full width, which makes it enormous on a tablet.
+			   Instead every photo is centred and set to one height - that of the
+			   tallest, Joohyung's portrait, at the 14em width the photos used to be
+			   capped to - with its width following from its own aspect ratio.
+			   The min() lowers that shared height on narrow screens just enough that
+			   the widest photo (Jinoh's, 1.33:1) still fits the card uncropped; the
+			   length subtracted from 100vw is the wrapper, card and photo padding. */
+			@media screen and (max-width: 980px) {
+
+				#four .feature .image {
+					width: 100%;
+					padding: 2em 2em 1.25em 2em;
+					text-align: center;
+				}
+
+				#four .feature .image img {
+					float: none;
+					display: inline-block;
+					width: auto;
+					max-width: 100%;
+					height: min(19.5em, calc((100vw - 6em) / 1.34));
+					object-fit: cover;
+				}
+
+				/* The name sits centred under the centred photo; the bio stays left. */
+				#four .feature .content h2 {
+					text-align: center;
+				}
+
+			}
+
+			/* Objectives, Schedule, Related Links and Contact:
+			   the content sits in a rounded card with
+			   the same corner radius as the organizer cards. Each card is the
+			   section's own background lightened with a white overlay, so it reads
+			   as a slightly lighter shade of the same colour. The teal value is the
+			   organizer cards' own (.feature in override.css); the light grey needs
+			   a much higher alpha to show at all, since it is nearly white already. */
+			section.objectives .inner,
+			#two .inner,
+			#five .inner,
+			#six .inner {
+				border-radius: calc((1.25rem + 2em) / 2);
+				padding: 2em 1.5em 0.5em 1.5em;
+			}
+
+			/* The light-grey sections sit a shade darker than the template's, so
+			   the cards and the white schedule blocks stand out more. */
+			#two,
+			#five {
+				background-color: #e4e4e4;
+			}
+
+			#two .inner,
+			#five .inner {
+				background: rgba(255, 255, 255, 0.5);
+			}
+
+			section.objectives .inner,
+			#six .inner {
+				background: rgba(255, 255, 255, 0.05);
+			}
+
+			/* Organizers header: centred stamp title, then the names as one wrapping
+			   row of jump links (no bullets, no card) so it reads as the section's
+			   header rather than as another bio card. */
+			#four .organizer-header {
+				text-align: center;
+				margin-bottom: 3em;
+			}
+
+			#four .organizer-index {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.3em 1.75em;
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+
+			#four .organizer-index li {
+				padding: 0;
+			}
+
+			#four .organizer-index a {
+				font-size: larger;
+				font-weight: 700;
+			}
+
+			/* Phones: override.css drops the bio text's side padding to 1em here, so
+			   the photo's inset follows it to stay aligned, and every card's radius
+			   shrinks by the same amount to stay concentric with the photo. */
+			@media screen and (max-width: 480px) {
+
+				#four .feature .image {
+					padding: 1em 1em 1em 1em;
+				}
+
+				#four .feature .image img {
+					height: min(19.5em, calc((100vw - 4em) / 1.34));
+				}
+
+				#four .feature,
+				#four .org_logos2_graybg,
+				section.objectives .inner,
+				#two .inner,
+				#five .inner,
+				#six .inner {
+					border-radius: calc((1.25rem + 1em) / 2);
+				}
+
+			}
+
+			@media screen and (min-width: 981px) {
+
+				section.objectives .inner,
+				#two .inner,
+				#five .inner,
+				#six .inner {
+					padding: 3em 3em 1.5em 3em;
+				}
+
+			}
+			/* ---- Line breaks on phones ----------------------------------------
+			   Short copy is balanced so no line ends on a lone word, and body
+			   text avoids a one-word last line. Credential lines (.cred) and the
+			   past-workshop titles (.ws_line) are blocks of their own because
+			   balancing does not reach across <br>s. */
+			.nb { white-space: nowrap; }
+
+			.phone_br { display: none; }
+
+			.cred,
+			.ws_line {
+				display: block;
+				text-wrap: balance;
+			}
+
+			/* Talk title: under the credentials on a speaker card, and under the
+			   name in the schedule. Italic and lighter so it reads as a title. */
+			.cred.talk_title {
+				text-wrap: pretty;
+				margin-top: 0.8em;
+				margin-bottom: 0.5em;
+				font-size: 1.3em;
+				line-height: 1.3;
+				font-weight: 600;
+				font-style: italic;
+				color: #fff;
+				width: fit-content;
+				max-width: 100%;
+				margin-left: auto;
+				margin-right: auto;
+				padding: 0.4em 0.85em 0.45em;
+				border: 1.5px solid #E3E653;
+				border-radius: 0.7rem;
+			}
+
+			.cred.talk_title .talk_label {
+				font-style: normal;
+				font-weight: 700;
+				font-size: 0.62em;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				color: #E3E653;
+				margin-right: 0.3em;
+				/* Small caps sit on the baseline; lift them so their middle
+				   matches the middle of the title's capitals. */
+				position: relative;
+				top: -0.22em;
+			}
+
+			.schedule .sched_title {
+				font-style: italic;
+				font-weight: 600;
+				color: #424242;
+			}
+
+			/* A linked name inside a credential line stays in one piece. */
+			.cred a { white-space: nowrap; }
+
+			#one center > p,
+			.wrapper li {
+				text-wrap: balance;
+			}
+
+			.wrapper p {
+				text-wrap: pretty;
+			}
+
+			@media screen and (max-width: 480px) {
+
+				.phone_br { display: inline; }
+
+				.phone_hide { display: none; }
+
+				/* Theme and date break by phrase - "Humanoids for / Characters, /
+				   Performance & / Creative Applications", then the date over the
+				   room - each sized so its longest phrase fits the banner. */
+				#banner .workshop_theme {
+					font-size: min(2.45em, calc(var(--banner-content) / 10.2));
+				}
+
+				#banner .workshop_year {
+					font-size: min(2em, calc(var(--banner-content) / 13));
+				}
+
+				/* Section stamps stay on one line, bolts beside the word. */
+				#fun-title .stamp .bighero-font {
+					width: auto;
+					white-space: nowrap;
+					font-size: min(2em, 7.3vw);
+				}
+
+			}
+			/* ---- Schedule -------------------------------------------------------
+			   Same table as 2025, with three kinds of row told apart:
+			   talks (name large, bold, teal), conference-run items (coffee, lunch,
+			   buses, reception: grey and light), and the mixer (the mixer page's
+			   rainbow-on-midnight wash, the whole row a link to that page). */
+			.schedule tr.sched_talk .sched_name {
+				font-size: 1.2em;
+				font-weight: 700;
+				color: #1d6f8f;
+			}
+
+			/* The Schedule stamp sits on a light card, where the stamp's usual
+			   white text and yellow border wash out; use the page's dark teal. */
+			#two #fun-title .stamp {
+				border-color: #224e63;
+				color: #224e63;
+			}
+
+			/* Talk abstract on a speaker card: closed by default, opened by the
+			   "Abstract" link, which sits on one line with "Bio" under the card:
+			   Abstract &bull; Bio. (The schedule has its own version, further down.) */
+			/* The abstract panel is a .text-content block exactly like the bio
+			   below it (same classes, same open/closed states), so the two
+			   always share one set of text styles. Nothing is styled here. */
+
+			/* A span, not a link: the shared bio script claims every link in
+			   .show-more. It inherits the size and weight of the "Bio" link. */
+			#one .show-more .abstract_toggle {
+				color: #F3E860;
+				cursor: pointer;
+			}
+
+			#one .show-more .toggle_sep {
+				margin: 0 0.55em;
+				color: #fff;
+			}
+
+
+
+
+			/* Small round headshot beside each speaker in the schedule. */
+			.schedule .sched_who {
+				display: flex;
+				align-items: center;
+				gap: 0.9em;
+			}
+
+			.schedule .sched_face {
+				flex: none;
+				width: 4em;
+				height: 4em;
+				border-radius: 50%;
+				object-fit: cover;
+			}
+
+			/* Emoji in the headshot's slot, the same size as the photos: a waving
+			   hand for opening and closing, a cup for coffee, a bento box for lunch. */
+			.schedule .sched_emoji {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				border-radius: 0;
+				font-size: 3.3em;
+				line-height: 1;
+				width: 1.2121em;
+				height: 1.2121em;
+				font-style: normal;
+				font-weight: 400;
+			}
+
+			/* The waving-hand glyph sits right of centre in its box; nudge it back
+			   so it lines up over the round photos. */
+			.schedule .sched_emoji.sched_wave {
+				transform: translateX(-0.08em);
+			}
+
+			/* Everything in a row is centred vertically: the time, the headshot and
+			   the text beside it, so a one-line row has its time and its label on
+			   the same line. (An open abstract is a separate row below, so opening
+			   it moves nothing here.) */
+			#two .schedule tbody td {
+				vertical-align: middle;
+			}
+
+			/* Narrower than an iPad mini (744px wide in portrait), the photos and
+			   waving hands are dropped: the text column is too narrow to share. */
+			@media screen and (max-width: 743px) {
+				.schedule .sched_face {
+					display: none;
+				}
+			}
+
+			/* Abstract in the schedule: an "Abstract" link in the talk's row and the
+			   text in a hidden row directly below it. A table row can't grow a
+			   drawer without moving its own centred contents, so the text is its
+			   own row; the two rows are joined into one white card while open. The
+			   small script at the foot of the page toggles .abstract_open. */
+			#two .schedule .sched_abstract_toggle {
+				display: inline-block;
+				margin-top: 0.35em;
+				font-size: 0.9em;
+				color: inherit;
+			}
+
+			.schedule tr.sched_abstract_row {
+				display: none;
+			}
+
+			.schedule tr.abstract_open + tr.sched_abstract_row {
+				display: table-row;
+			}
+
+			.schedule tr.sched_abstract_row td {
+				padding-top: 0;
+			}
+
+			.schedule tr.sched_abstract_row p {
+				margin: 0 0 0.6em calc(4em + 0.9em);
+				line-height: 1.5;
+				text-wrap: pretty;
+			}
+
+			@media screen and (max-width: 743px) {
+				.schedule tr.sched_abstract_row p {
+					margin-left: 0;
+				}
+			}
+
+			.schedule tr.sched_muted td {
+				color: #8a8f93;
+				font-weight: 400;
+				font-style: italic;
+			}
+
+			/* The template stripes odd/even rows; here the row's kind decides instead:
+			   white for our own programme, the card's grey showing through for the
+			   conference-run items. (#two outranks the template's striping rule.) */
+			#two .schedule tbody tr {
+				background-color: transparent;
+			}
+
+			#two .schedule tbody tr:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td {
+				background-color: #fff;
+			}
+
+			/* Each white row is its own card with small rounded corners, so every
+			   slot reads as a separate item. The white is on the cells because a
+			   table row takes no border-radius or margin; the sliver of grey between
+			   cards is a transparent border that the background is clipped inside. */
+			#two .schedule tbody tr:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td {
+				border-top: 5px solid transparent;
+				border-bottom: 5px solid transparent;
+				background-clip: padding-box;
+			}
+
+			#two .schedule tbody tr:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:first-child {
+				border-radius: 0.7rem 0 0 0.7rem;
+			}
+
+			#two .schedule tbody tr:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:last-child {
+				border-radius: 0 0.7rem 0.7rem 0;
+			}
+
+			/* A talk row and its open abstract row read as one card. */
+			#two .schedule tbody tr.abstract_open:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td {
+				border-bottom: 0;
+			}
+			#two .schedule tbody tr.abstract_open:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:first-child { border-bottom-left-radius: 0; }
+			#two .schedule tbody tr.abstract_open:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:last-child  { border-bottom-right-radius: 0; }
+
+			#two .schedule tbody tr.sched_abstract_row:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td {
+				border-top: 0;
+			}
+			#two .schedule tbody tr.sched_abstract_row:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:first-child { border-top-left-radius: 0; }
+			#two .schedule tbody tr.sched_abstract_row:not(.sched_muted):not(.sched_gap):not(.sched_mixer) td:last-child  { border-top-right-radius: 0; }
+
+			#two .schedule tbody tr.sched_gap {
+				border: 0;
+				background-color: transparent;
+			}
+
+			.schedule tr.sched_gap td {
+				height: 30px;
+				padding: 0;
+				line-height: 0;
+			}
+
+			#two .schedule tbody tr.sched_mixer {
+				border: 0;
+				background:
+					radial-gradient(34% 120% at  8%  20%, rgba(255,  38, 120, 0.75), rgba(255,  38, 120, 0) 70%),
+					radial-gradient(30% 110% at 30%  95%, rgba(255, 150,   0, 0.65), rgba(255, 150,   0, 0) 72%),
+					radial-gradient(30% 120% at 48%   5%, rgba(255, 232,  70, 0.45), rgba(255, 232,  70, 0) 70%),
+					radial-gradient(30% 120% at 64%  90%, rgba( 40, 220, 150, 0.60), rgba( 40, 220, 150, 0) 72%),
+					radial-gradient(32% 120% at 82%  10%, rgba(  0, 176, 255, 0.65), rgba(  0, 176, 255, 0) 70%),
+					radial-gradient(30% 120% at 98%  85%, rgba(150,  70, 255, 0.75), rgba(150,  70, 255, 0) 72%),
+					#0c0626;
+			}
+
+			.schedule tr.sched_mixer td {
+				padding-top: 1.1em;
+				padding-bottom: 1.1em;
+				color: whitesmoke;
+				text-shadow: 0 1px 4px rgba(6, 2, 26, 0.7);
+			}
+
+			/* Mixer row: a flowing rainbow border with fairy sparkles.
+			   - ::before is a 3px ring (masked band) filled with a rainbow whose
+			     colours pulse at random; ::after is the same fill, blurred,
+			     as a breathing glow.
+			   - .mixer_sparkles holds short-lived bubbles spawned at
+			     random along the border by a script at the foot of the page.
+			   All three are positioned against the row. */
+			@property --mc1 { syntax: '<color>'; inherits: false; initial-value: #ff4fd8; }
+			@property --mc2 { syntax: '<color>'; inherits: false; initial-value: #3fd8ff; }
+			@property --mc3 { syntax: '<color>'; inherits: false; initial-value: #f6ff6a; }
+			@property --mc4 { syntax: '<color>'; inherits: false; initial-value: #5dffb0; }
+			@property --mc5 { syntax: '<color>'; inherits: false; initial-value: #b56bff; }
+			@property --mc6 { syntax: '<color>'; inherits: false; initial-value: #ff5f8f; }
+			@property --mc7 { syntax: '<color>'; inherits: false; initial-value: #6f8bff; }
+
+			#two .schedule tbody tr.sched_mixer { position: relative; }
+
+			.schedule tr.sched_mixer td:first-child::before,
+			.schedule tr.sched_mixer td:first-child::after {
+				content: '';
+				position: absolute;
+				pointer-events: none;
+				inset: -3px;
+				padding: 3px;
+				border-radius: calc(1.25rem + 3px);
+				/* Seven colour patches spaced round the ring. Each patch's colour
+				   is its own animated property with its own tempo, so the ring
+				   pulses unevenly instead of sweeping in one direction. */
+				background:
+					radial-gradient(22% 150% at   4%  50%, var(--mc1), transparent 72%),
+					radial-gradient(20% 150% at  22%   0%, var(--mc2), transparent 72%),
+					radial-gradient(20% 150% at  40% 100%, var(--mc3), transparent 72%),
+					radial-gradient(20% 150% at  58%   0%, var(--mc4), transparent 72%),
+					radial-gradient(20% 150% at  76% 100%, var(--mc5), transparent 72%),
+					radial-gradient(22% 150% at  96%  50%, var(--mc6), transparent 72%),
+					linear-gradient(90deg, var(--mc7), var(--mc3), var(--mc1), var(--mc5), var(--mc7));
+				-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+				-webkit-mask-composite: xor;
+				mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+				animation: mixer-c1 3.1s ease-in-out 0s infinite, mixer-c2 4.3s ease-in-out -1.2s infinite, mixer-c3 5.3s ease-in-out -2.9s infinite, mixer-c4 3.7s ease-in-out -0.7s infinite, mixer-c5 6.1s ease-in-out -3.8s infinite, mixer-c6 4.7s ease-in-out -2.1s infinite, mixer-c7 7.3s ease-in-out -4.4s infinite;
+			}
+
+			.schedule tr.sched_mixer td:first-child::after {
+				inset: -7px;
+				padding: 9px;
+				border-radius: calc(1.25rem + 7px);
+				filter: blur(7px);
+				animation: mixer-c1 3.1s ease-in-out 0s infinite, mixer-c2 4.3s ease-in-out -1.2s infinite, mixer-c3 5.3s ease-in-out -2.9s infinite, mixer-c4 3.7s ease-in-out -0.7s infinite, mixer-c5 6.1s ease-in-out -3.8s infinite, mixer-c6 4.7s ease-in-out -2.1s infinite, mixer-c7 7.3s ease-in-out -4.4s infinite, mixer-breathe 2.9s ease-in-out infinite alternate;
+			}
+
+			@keyframes mixer-c1 { 0% { --mc1: #ff4fd8; } 22% { --mc1: #6f8bff; } 47% { --mc1: #f6ff6a; } 68% { --mc1: #b56bff; } 86% { --mc1: #ff5f8f; } 100% { --mc1: #ff4fd8; } }
+			@keyframes mixer-c2 { 0% { --mc2: #3fd8ff; } 22% { --mc2: #ff4fd8; } 47% { --mc2: #5dffb0; } 68% { --mc2: #ffffff; } 86% { --mc2: #b56bff; } 100% { --mc2: #3fd8ff; } }
+			@keyframes mixer-c3 { 0% { --mc3: #f6ff6a; } 22% { --mc3: #ffb347; } 47% { --mc3: #ff4fd8; } 68% { --mc3: #3fd8ff; } 86% { --mc3: #c77dff; } 100% { --mc3: #f6ff6a; } }
+			@keyframes mixer-c4 { 0% { --mc4: #5dffb0; } 22% { --mc4: #b56bff; } 47% { --mc4: #3fd8ff; } 68% { --mc4: #ff5f8f; } 86% { --mc4: #f6ff6a; } 100% { --mc4: #5dffb0; } }
+			@keyframes mixer-c5 { 0% { --mc5: #b56bff; } 22% { --mc5: #ffffff; } 47% { --mc5: #ff4fd8; } 68% { --mc5: #6f8bff; } 86% { --mc5: #ffb347; } 100% { --mc5: #b56bff; } }
+			@keyframes mixer-c6 { 0% { --mc6: #ff5f8f; } 22% { --mc6: #3fd8ff; } 47% { --mc6: #b56bff; } 68% { --mc6: #f6ff6a; } 86% { --mc6: #5dffb0; } 100% { --mc6: #ff5f8f; } }
+			@keyframes mixer-c7 { 0% { --mc7: #6f8bff; } 22% { --mc7: #ff4fd8; } 47% { --mc7: #ffb347; } 68% { --mc7: #5dffb0; } 86% { --mc7: #c77dff; } 100% { --mc7: #6f8bff; } }
+
+			@keyframes mixer-breathe {
+				from { opacity: 0.45; }
+				to   { opacity: 0.95; }
+			}
+
+			/* Bubbles drift a little past the row; on a phone the row is close
+			   to the screen edge, so stop them widening the page. */
+			#two { overflow-x: clip; }
+
+			.schedule tr.sched_mixer .mixer_sparkles {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				text-shadow: none;
+			}
+
+			/* One bubble: the outer span carries position and motion; the inner
+			   ::before is the bubble itself, a clear centre with a tinted rim and
+			   a small highlight. .drop is a droplet thrown off when one pops. */
+			.mixer_sparkles i {
+				position: absolute;
+				left: 0;
+				top: 0;
+				width: var(--s);
+				height: var(--s);
+				margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+				will-change: transform, opacity;
+			}
+
+			.mixer_sparkles i::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				border-radius: 50%;
+				border: 1px solid var(--c);
+				background:
+					radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0 9%, rgba(255,255,255,0) 24%),
+					radial-gradient(circle at 68% 74%, rgba(255,255,255,0.45) 0 6%, rgba(255,255,255,0) 18%),
+					radial-gradient(circle, rgba(255,255,255,0.06) 45%, color-mix(in srgb, var(--c) 45%, transparent) 82%, color-mix(in srgb, var(--c) 80%, transparent) 100%);
+				box-shadow: 0 0 4px color-mix(in srgb, var(--c) 55%, transparent);
+			}
+
+			.mixer_sparkles i.drop::before {
+				border: 0;
+				box-shadow: none;
+				background: var(--c);
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.schedule tr.sched_mixer td:first-child::before,
+				.schedule tr.sched_mixer td:first-child::after { animation: none; }
+			}
+
+			.schedule tr.sched_mixer td:first-child { border-radius: 1.25rem 0 0 1.25rem; }
+			.schedule tr.sched_mixer td:last-child  { border-radius: 0 1.25rem 1.25rem 0; }
+
+			.schedule tr.sched_mixer .sched_time_2019 {
+				font-size: 1.35em;
+				font-weight: 700;
+				color: #E3E653;
+				white-space: nowrap;
+				/* No vertical padding of its own: at this font size the em padding
+				   made this cell the tall one and pushed the mixer text off centre. */
+				padding-top: 0;
+				padding-bottom: 0;
+			}
+
+			.schedule tr.sched_mixer td {
+				vertical-align: middle;
+			}
+
+			/* Three separate links: the title and "Details and RSVP" open the
+			   mixer page, "[map]" beside the venue name opens Google Maps. */
+			.schedule tr.sched_mixer a {
+				color: whitesmoke;
+				text-decoration: none;
+			}
+
+			/* Mixer text on the left, sponsor on the right. The TRI artwork is
+			   red, black and grey on transparency, so it sits on a white chip
+			   (as on the mixer page) to stay legible on the dark card. On a
+			   phone the sponsor drops under the text, centred. */
+			.schedule tr.sched_mixer .sched_mixer_body {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				gap: 0.6em 1.5em;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_text { flex: 1 1 14em; }
+
+			.schedule tr.sched_mixer .sched_mixer_sponsor {
+				flex: none;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 0.35em;
+				/* Beside the text these auto margins have no room to act (the
+				   text takes all the spare width), so the sponsor sits at the
+				   right. Once it wraps onto its own line they centre it. */
+				margin-left: auto;
+				margin-right: auto;
+				text-shadow: none;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_sponsor_label {
+				font-size: 0.68em;
+				font-weight: 700;
+				line-height: 1;
+				text-transform: uppercase;
+				letter-spacing: 0.12em;
+				color: #E3E653;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_sponsor img {
+				display: block;
+				height: 56px;
+				width: auto;
+				/* More white above and below than at the sides, so the chip
+				   comes out close to square (the artwork is 333x261). */
+				box-sizing: content-box;   /* height above is the artwork, not the chip */
+				padding: 11px 8px;
+				background: #fff;
+				border-radius: 0.5rem;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_title {
+				font-size: 1.35em;
+				color: #E3E653;
+				letter-spacing: 0.03em;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_venue {
+				font-size: 1.12em;
+				font-weight: 700;
+				color: #fff;
+			}
+
+			.schedule tr.sched_mixer .sched_mixer_link {
+				text-decoration: underline;
+			}
+
+			/* Mixer card on phones: the time moves up level with the title, and
+			   the sponsor sits under the time, beside the white text, instead
+			   of under the text. That copy of the sponsor lives in the time
+			   cell and is hidden on wider screens. */
+			.schedule tr.sched_mixer .sched_mixer_sponsor_m { display: none; }
+
+			@media screen and (max-width: 600px) {
+				/* #two: must outrank the schedule-wide vertical centring. */
+				#two .schedule tbody tr.sched_mixer td { vertical-align: top; }
+
+				.schedule tr.sched_mixer .sched_time_2019 {
+					font-size: 1em;   /* so its 1.1em padding equals the text cell's */
+					padding-top: 1.1em;
+					padding-bottom: 1.1em;
+					text-align: center;
+				}
+
+				/* Same line box as the title beside it. */
+				.schedule tr.sched_mixer .sched_mixer_time {
+					display: block;
+					line-height: 1.65rem;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_title {
+					display: inline-block;
+					line-height: 1.65rem;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_body .sched_mixer_sponsor { display: none; }
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor_m {
+					display: flex;
+					margin-top: 0.55rem;
+					font-size: 1rem;
+					font-weight: 400;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor_m .sched_mixer_sponsor_label {
+					font-size: 0.56rem;
+					letter-spacing: 0.1em;
+					line-height: 1.25;
+					white-space: normal;
+					width: min-content;
+					text-align: center;
+				}
+
+				.schedule tr.sched_mixer .sched_mixer_sponsor_m img {
+					height: 38px;
+					padding: 8px 6px;
+				}
+			}
+
+			/* Phones: the shared rule gives the time column 185px plus a 60px
+			   indent, which leaves the names almost no room. */
+			@media screen and (max-width: 480px) {
+
+				.schedule .sched_time_2019 {
+					min-width: 0;
+					padding-left: 0.5em;
+					padding-right: 0.3em;
+					font-size: 0.82em;
+					white-space: nowrap;
+				}
+
+				.schedule .sched_speaker_2019 {
+					padding-left: 0.5em;
+					padding-right: 0.4em;
+				}
+
+				/* The time column is as wide as its widest cell, which is the
+				   mixer's enlarged time. Keep that one closer to the others here so
+				   the column stays narrow and the names get the width instead. */
+				.schedule tr.sched_mixer .sched_time_2019 {
+					font-size: 1em;
+				}
+
+			}
+		</style>
+
+		<!-- Meta Tags Generated via https://www.opengraph.xyz -->
+		<!--
+		https://developers.facebook.com/tools/debug/
+		https://cards-dev.twitter.com/validator
+		https://www.bannerbear.com/tools/twitter-card-preview-tool/
+		https://www.linkedin.com/post-inspector/
+		-->
+
+
+	
+		<style>
+			/* ---- ad_screenshot overrides ---- */
+			/* Only the Speakers section. */
+			body.landing > *:not(#header):not(section),
+			body.landing > section:not(#one),
+			body.landing > section#one.objectives { display: none !important; }
+
+			/* No nav on the right, no Bio / Abstract lines or panels. */
+			#header a[href="#top"],
+			#header a[href="#nav"],
+			#one .show-more,
+			#one .text-content { display: none !important; }
+
+			/* The section is exactly one window tall, with the same margin
+			   (--ad-m) on all four sides. Header row on top; the six cards fill
+			   the rest as a 3 x 2 grid whose outer columns and rows sit flush
+			   against that margin. A script at the foot of the page sizes the
+			   photos (--ad-photo) so the grid fills the height. */
+			:root { --ad-m: 4.5rem; --ad-s: 1; --ad-photo: calc(195px * var(--ad-s)); }
+
+			html, body.landing { height: 100%; overflow: hidden; }
+
+			body.landing section#one {
+				box-sizing: border-box;
+				height: 100vh;
+				padding: var(--ad-m);
+				padding-top: calc(var(--ad-m) * 0.4);
+				/* The last row's talk boxes leave more air under them than the
+				   side margin, so the foot can be a little tighter. */
+				padding-bottom: calc(var(--ad-m) * 0.45);
+				display: flex;
+				flex-direction: column;
+			}
+
+			/* The main page's banner background (purple glow over the circuit
+			   image), with a dark wash on top so the small text stays readable.
+			   --ad-dark is the strength of that wash. */
+			body.landing section#one {
+				--ad-dark: 0.55;
+				background:
+					linear-gradient(rgb(10 6 30 / var(--ad-dark)), rgb(10 6 30 / var(--ad-dark))),
+					radial-gradient(ellipse, rgb(169 0 255 / 39%), rgba(0, 0, 0, 0)),
+					url("images/bg/bg10.jpg") center / cover no-repeat;
+			}
+
+			#one > .inner {
+				width: 100% !important;
+				max-width: none;
+				margin: 0;
+				flex: 1;
+				min-height: 0;
+				display: flex;
+				flex-direction: column;
+			}
+
+			#one > .inner > center {
+				flex: 1;
+				min-height: 0;
+				display: flex;
+				flex-direction: column;
+			}
+
+			/* Top row: three columns that line up with the speaker columns.
+			   Workshop title and number over the first, the Speakers stamp over
+			   the second, topic and date over the third. */
+			#header { display: none !important; }
+
+			#one .ad_top {
+				flex: none;
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				column-gap: 2.5rem;
+				align-items: center;
+				margin: 0 0 1.9rem;   /* air between the header row and the speakers */
+				color: #fff;
+			}
+
+			#one .ad_title {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 1.1rem;
+			}
+
+			#one .ad_title .bighero-font {
+				font-size: 2.9vw;
+				line-height: 1.05;
+				margin: 0;
+				color: #fff;
+				white-space: nowrap;
+			}
+
+			#one .ad_title .number-11 {
+				font-size: 5.6rem;
+				line-height: 0.8;
+				margin: 0;
+				-webkit-text-stroke-width: 3px;
+			}
+
+			#one .ad_theme {
+				font-size: 1.55vw;
+				line-height: 1.25;
+				font-weight: 700;
+				letter-spacing: 0.01em;   /* same face as the date line below it */
+			}
+
+			#one .ad_date {
+				margin-top: 0.3vw;
+				font-size: 1.55vw;
+				font-weight: 700;
+				color: #E3E653;
+			}
+
+			#one #fun-title { margin: 0; }
+			#one #fun-title .stamp { display: inline-block; margin: 0; }
+			#one #fun-title .stamp .bighero-font { margin: 0; font-size: 3.6vw; }
+
+			/* BAYMAX.ORG: bigger, white, no bar behind it; a script keeps it
+			   level with the stamp. */
+			#header.alt,
+			#header.alt.scrolled {
+				position: absolute;
+				background-color: transparent !important;
+				box-shadow: none;
+				height: 4rem;
+				line-height: 4rem;
+				padding: 0;
+				left: var(--ad-m);
+				width: auto;
+			}
+
+			#header.alt a,
+			#header.alt.scrolled a { color: #fff !important; }
+
+			#header > .bighero-font { font-size: 2.3em; left: 0; position: static; }
+
+			#one #speaker_face_flex_grid {
+				flex: 1;
+				min-height: 0;
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				column-gap: 2.5rem;
+				align-content: space-between;
+			}
+
+			#one #speaker_face_flex_grid .speaker_info_flex { margin: 0; width: auto; max-width: none; font-size: calc(1em * var(--ad-s)); }
+			#one #speaker_face_flex_grid .speaker_info_flex h1 { margin: 0; }
+
+			#one #speaker_face_flex_grid .speaker_info_flex h1 > a { font-size: calc(30px * var(--ad-s)) !important; }
+
+			#one #speaker_face_flex_grid .speaker_face {
+				width: var(--ad-photo);
+				height: var(--ad-photo);
+				margin: 0 0 0.85em;
+			}
+
+			#one .cred.talk_title { margin-top: 0.75em; margin-bottom: 0; }
+		</style>
+	</head>
+
+
+
+	<body class="landing">
+
+		<!-- Header -->
+			<header id="header" class="alt">
+				<div class="bighero-font">
+					<!-- <a style="color:red; text-decoration: underline;" href="#zoom">ZOOM</a> -->
+					<a style="" href="https://baymax.org">BAYMAX.ORG</a>
+				</div>
+
+				<a href="#top" class="float-right">TOP</a>
+			
+				<a href="#nav"></a>
+			</header>
+
+		<!-- Nav -->
+			
+			<nav id="nav">
+				<ul class="links">
+					<li><a href="#top"><strong>Top</strong></a></li>
+					<!-- <li><a href="#call">Call for Contributions</a></li>-->
+					<li><a href="#schedule"><strong>Schedule</strong></a></li>
+					<li><a href="#speakers"><strong>Speakers</strong></a></li>
+					<li><a href="#objectives"><strong>Objectives</strong></a></li>
+					
+					<!-- 
+					<li><a href="#postersesh"><strong>Poster Session</strong></a></li>
+					-->
+					<li><a href="#organizers"><strong>Organizers</strong></a></li>
+					<!--
+					<li><a href="#zoom"><strong>Zoom Details</strong></a></li>
+					-->
+					<li><a href="#links"><strong>Links</strong></a></li>
+					<li><a target="_blank" href="https://2026.ieee-humanoids.org/"><strong>Humanoids 2026</strong></a></li>
+					<li><a href="#contact"><strong>Contact</strong></a></li>
+					<!--<li><a href="photos.html">Photos</a></li>-->
+					
+				</ul>
+			</nav>
+
+		<!-- Banner -->
+		<span class="anchor" id="top"></span>
+			
+		<section id="banner">
+			<!--<i class="icon fa-diamond"></i>-->
+			<div id="WSTitle">
+				<div class="bighero-font">Can we build<br>Baymax<div class="question_mark">?</div></div>
+				<div class="number-11">11</div>
+
+				<div class="workshop_theme">Humanoids for <br class="phone_br">Characters,<br>Performance &amp; <br class="phone_br">Creative Applications</div>
+				<!-- TBD: room number, once the conference publishes the workshop program -->
+				<div class="workshop_year"><span class="nb">Monday, December&nbsp;7, 2026</span><span class="phone_hide">&nbsp;&middot; </span><br class="phone_br"><span class="nb">Room&nbsp;TBD</span></div>
+
+			</div>
+
+
+			<p>
+				<strong>at <a style="color: white" target="_blank" href="https://2026.ieee-humanoids.org/">Humanoids 2026</a> in Santa Clara, CA</strong>
+				<br><br>
+			</p>
+
+
+			<ul class="actions">
+				<li>
+
+					<!-- TBD: re-enable once there is a schedule / mixer to link to
+					<a target="_blank" href="https://baymax.org/mixer" style="min-width:9em;" class="button big special bighero-font hvr-wobble-top">MIXER&#127866;</a>
+					<a href="#schedule" style="min-width:9em;" class="button big special bighero-font hvr-wobble-top">SCHEDULE</a>
+					-->
+
+					<a href="#contact" style="min-width:9em;" class="button big special bighero-font hvr-wobble-top">CONTACT</a>
+
+				</li>
+
+			</ul>
+
+			<div id="baymax"><img style="height: 100%;" src="images/baymax/baymax.png" /></div>			
+
+			
+		</section>
+
+
+		<div id="redbar"></div>		
+
+<!--
+  ______    ______   __    __  ________  _______   __    __  __        ________ 
+ /      \  /      \ |  \  |  \|        \|       \ |  \  |  \|  \      |        \
+|  $$$$$$\|  $$$$$$\| $$  | $$| $$$$$$$$| $$$$$$$\| $$  | $$| $$      | $$$$$$$$
+| $$___\$$| $$   \$$| $$__| $$| $$__    | $$  | $$| $$  | $$| $$      | $$__    
+ \$$    \ | $$      | $$    $$| $$  \   | $$  | $$| $$  | $$| $$      | $$  \   
+ _\$$$$$$\| $$   __ | $$$$$$$$| $$$$$   | $$  | $$| $$  | $$| $$      | $$$$$   
+|  \__| $$| $$__/  \| $$  | $$| $$_____ | $$__/ $$| $$__/ $$| $$_____ | $$_____ 
+ \$$    $$ \$$    $$| $$  | $$| $$     \| $$    $$ \$$    $$| $$     \| $$     \
+  \$$$$$$   \$$$$$$  \$$   \$$ \$$$$$$$$ \$$$$$$$   \$$$$$$  \$$$$$$$$ \$$$$$$$$                 
+-->
+
+
+
+		<!-- Two -->
+	
+	
+		<span class="anchor" id="schedule"></span>
+		<section id="two" class="wrapper style1">
+
+			<!-- The stamp sits on the section background, above the card. -->
+			<center>
+				<div id="fun-title">
+					<div class="stamp ">
+						<div class="bighero-font">
+							&nbsp;Schedule&nbsp;
+						</div>
+					</div>
+				</div>
+			</center>
+
+			<div class="inner">
+
+
+
+
+
+				<!-- Draft schedule (Dec 2026). Coffee, lunch, buses and the reception follow
+				     the conference's Monday program, which is itself still marked draft:
+				     https://2026.ieee-humanoids.org/program-overview/
+				     Unlisted on purpose: 5 min switchovers between talks, a 5-10 min
+				     return buffer after each break, and 20 min of slack in Will's and
+				     Eric's slots. -->
+				<table class="schedule" width="100%" border="0" cellspacing="0" cellpadding="0">
+					<tbody>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								8:00&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								Registration opens
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_start">
+							<td class="sched_time_2019">
+								9:00&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><span class="sched_face sched_emoji sched_wave" aria-hidden="true">&#x1F44B;</span>
+								<div><strong>Welcome and Introduction</strong></div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk">
+							<td class="sched_time_2019">
+								9:05&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Kim_Joohyung_Pooh.jpg" alt="">
+								<div>
+									<strong class="sched_name">Joohyung Kim</strong>
+									<br><span class="sched_title">&ldquo;The Illusion of Life in Robotics&rdquo;</span>
+									<br>Associate Professor, University of Illinois Urbana-Champaign, &amp; Director of KIMLAB
+									<br><a href="#" class="sched_abstract_toggle" aria-expanded="false">Abstract</a>
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_abstract_row">
+							<td></td>
+							<td class="sched_speaker_2019">
+								<p>The illusion of life in animation is not simply about creating motion, but about using motion to convey a character&rsquo;s intention, emotion, personality, and sense of life. In this talk, I will discuss how the illusion of life in animation differs from that in robotics, and what that difference means. In particular, I will frame teleoperation as a new form of animation, where humans &ldquo;perform&rdquo; motion and intention through robotic bodies, and connect this idea to data collection for robot learning and embodied intelligence. I will also discuss how creating robotics videos is not merely a way to showcase results, but an important medium for communicating physical motion, interaction, and the broader vision of the research. Ultimately, this talk explores how we can move beyond creating an &ldquo;illusion of life&rdquo; in robots toward building intelligent machines that can sense, learn, adapt, and act in the real world.</p>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_end">
+							<td class="sched_time_2019">
+								9:50&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Mahler_Moshe.jpg" alt="">
+								<div>
+									<strong class="sched_name">Moshe Mahler</strong>
+									<br><span class="sched_title">&ldquo;Animated design thinking&rdquo;</span>
+									<br>Faculty at the Entertainment Technology Center at Carnegie Mellon University, &amp; Principal and Owner, BIG eMotion Technologies
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								10:30&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><span class="sched_face sched_emoji" aria-hidden="true">&#x2615;</span>
+								<div>Coffee Break</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_start sched_run_end">
+							<td class="sched_time_2019">
+								11:10&nbsp;am</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Knight_Will.jpg" alt="">
+								<div>
+									<strong class="sched_name">Will Knight</strong>
+									<br><span class="sched_title">&ldquo;The Human in the Room. Designing robots people can relate to.&rdquo;</span>
+									<br>Designer, Animator &amp; Illustrator, &amp; Owner, turnthepage.studio
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								12:30&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><span class="sched_face sched_emoji" aria-hidden="true">&#x1F371;</span>
+								<div>Lunch Break</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_start">
+							<td class="sched_time_2019">
+								1:35&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Oh_Jean.jpg" alt="">
+								<div>
+									<strong class="sched_name">Jean Oh</strong>
+									<br><span class="sched_title">&ldquo;The Robot Fashion Show from Multiple Perspectives&rdquo;</span>
+									<br>Associate Research Professor, Robotics Institute, Carnegie Mellon University, &amp; Director, roBot Intelligence Group (BIG)
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_end">
+							<td class="sched_time_2019">
+								2:20&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Matthews_Iain.jpg" alt="">
+								<div>
+									<strong class="sched_name">Iain Matthews</strong>
+									<br><span class="sched_title">&ldquo;Face, Body, Interaction: From Avatars to Humanoids&rdquo;</span>
+									<br>Co-founder and CEO, liff.ai, &amp; Courtesy Faculty, Robotics Institute, Carnegie Mellon University
+									<br><a href="#" class="sched_abstract_toggle" aria-expanded="false">Abstract</a>
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_abstract_row">
+							<td></td>
+							<td class="sched_speaker_2019">
+								<p>Do we still need explicit representations for faces and bodies? As diffusion and vision-language models generate ever more convincing video of people, the temptation is to declare that character animation is solved. Pixels are the representation we have the most data for, but are they the right abstraction for real-time, interactive and controllable characters? In this talk I will suggest that interaction, not fidelity, is the key requirement for useful digital characters, and explore what that means for how we represent them, on screen and in physical bodies.</p>
+							</td>
+						</tr>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								3:00&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><span class="sched_face sched_emoji" aria-hidden="true">&#x2615;</span>
+								<div>Coffee Break</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_start">
+							<td class="sched_time_2019">
+								3:40&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><img class="sched_face" src="images/speakers/Allard_Eric_face.jpg" alt="">
+								<div>
+									<strong class="sched_name">Eric Allard</strong>
+									<br><span class="sched_title">&ldquo;Robonality&trade; - Humanizing the future of humanoid robotics.&rdquo;</span>
+									<br>Special Effects Supervisor, Founder, Allfx, Inc., &amp; Creator of Johnny 5 (<em>Short Circuit</em>)
+								</div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_talk sched_run_end">
+							<td class="sched_time_2019">
+								4:40&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								<div class="sched_who"><span class="sched_face sched_emoji sched_wave" aria-hidden="true">&#x1F44B;</span>
+								<div><strong>Closing Remarks and Group Photo</strong></div></div>
+							</td>
+						</tr>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								5:00&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								Buses to the Welcome Reception
+							</td>
+						</tr>
+
+						<tr class="sched_muted">
+							<td class="sched_time_2019">
+								6:00&nbsp;pm</td>
+							<td class="sched_speaker_2019">
+								Humanoids 2026 Welcome Reception
+								<br>Computer History Museum
+							</td>
+						</tr>
+
+						<!-- Table rows take no margin, so this empty row is the 30px gap above the mixer. -->
+						<tr class="sched_gap" aria-hidden="true"><td colspan="2"></td></tr>
+
+						<tr class="sched_mixer">
+							<td class="sched_time_2019">
+								<span class="sched_mixer_time">7:00&nbsp;pm</span>
+								<!-- Phone copy of the sponsor; the desktop copy is in the next cell. -->
+								<a class="sched_mixer_sponsor sched_mixer_sponsor_m" href="https://www.tri.global/" target="_blank" rel="noopener">
+									<span class="sched_mixer_sponsor_label">Sponsored by</span>
+									<img src="images/logos/tri.png" alt="Toyota Research Institute">
+								</a></td>
+							<td class="sched_speaker_2019">
+								<div class="sched_mixer_body">
+								<div class="sched_mixer_text">
+								<a href="mixer/" target="_blank" rel="noopener"><strong class="sched_mixer_title">BAYMAX MIXER!</strong></a>
+								<br><strong class="sched_mixer_venue">Clara&rsquo;s Junction</strong> <a class="sched_mixer_link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Clara%27s+Junction%2C+2221+Tasman+Dr%2C+Santa+Clara%2C+CA+95054">[map]</a> &middot; drinks and small bites on the house &middot; first&nbsp;come, first&nbsp;served
+								<br><a class="sched_mixer_link" href="mixer/" target="_blank" rel="noopener">Details and RSVP</a>
+								</div>
+								<a class="sched_mixer_sponsor" href="https://www.tri.global/" target="_blank" rel="noopener">
+									<span class="sched_mixer_sponsor_label">Sponsored by</span>
+									<img src="images/logos/tri.png" alt="Toyota Research Institute">
+								</a>
+								</div>
+							</td>
+						</tr>
+
+					</tbody>
+				</table>
+
+						
+
+
+			</div>
+
+		</section>	
+
+
+
+
+
+		<!-- SPEAKERS -->
+		<div id="redbar"></div>
+		<!--<span class="anchor" id="call"></span>-->
+		<span class="anchor" id="speakers"></span>
+		<section id="one" class="wrapper style2">
+
+			<div class="inner" style="width:90%">
+
+				<center>
+
+					<div class="ad_top">
+						<div class="ad_title">
+							<div class="bighero-font">Can we build<br>Baymax?</div>
+						</div>
+						<div id="fun-title">
+							<div class="stamp ">
+								<div class="bighero-font">&nbsp;Speakers&nbsp;</div>
+							</div>
+						</div>
+						<div class="ad_info">
+							<div class="ad_theme">Humanoids for Characters,<br>Performance &amp; Creative Applications</div>
+							<div class="ad_date">Dec.&nbsp;7 &middot; Humanoids&nbsp;2026</div>
+						</div>
+					</div>
+
+					<!--<h2><strong>Confirmed Speakers</strong></h2>-->
+
+					<div id="speaker_face_flex_grid">
+
+
+						<div class="speaker_info_flex">
+							<a target="_blank"
+								href="https://www.allfx.com/">
+								<img class="speaker_face object-fit_contain hvr-float"
+									src="images/speakers/Allard_Eric.jpg"></a>
+							<h1>
+								<a target="_blank" style="font-size: x-large"
+									href="https://www.allfx.com/">
+									Eric Allard</a>
+								<span class="cred">Special Effects Supervisor</span>
+								<span class="cred">Founder, <a target="_blank" href="https://www.allfx.com/">Allfx, Inc.</a></span>
+								<span class="cred">Creator of Johnny 5 (<em>Short Circuit</em>)</span>
+								<span class="cred talk_title">&ldquo;Robonality&trade; - Humanizing<br>the future of humanoid robotics.&rdquo;</span>
+								<!-- Bio adapted from the "About Eric Allard" and company sections of https://www.allfx.com/ (Oct 2026). Eric supplied no bio text in the invite sheet; replace if he sends his own. -->
+								<div class="text-content short-text">
+								<br>
+									<p>Eric Allard is an Academy Award&ndash;nominated special effects supervisor and the founder of Allfx, Inc. Since 1983 he has led live-action effects on high-visibility features, television and commercials, working with some of the industry's finest craftsmen.</p>
+
+									<p>He is best known as the creator of Johnny 5, the robot built for the film <em>Short Circuit</em>, and of the original Energizer Bunny, which Allfx designed, built and brought to life in over 100 commercials. His other credits include <em>Demolition Man</em>, <em>Alien Resurrection</em>, <em>Stuart Little</em> and <em>The Matrix Reloaded</em>, creatures such as the Zuni Doll in <em>Trilogy of Terror II</em> and characters for <em>Teenage Mutant Ninja Turtles III</em>, and TV series including <em>Max Headroom</em> and <em>Alien Nation</em>.</p>
+
+									<p>Eric began as an artist and maker, served in US Army Special Forces, and worked his way up in Hollywood from carpenter to running his own effects company. He is a US patent holder in robotics and now consults on real-world humanoid robots through Robonality&trade;, helping make future robots more user-friendly and likable.</p>
+
+									<p><a target="_blank" href="https://www.allfx.com/">allfx.com</a>&nbsp;&middot;
+									<a target="_blank" href="https://www.imdb.com/name/nm0020063/">IMDb</a>&nbsp;&middot;
+									<a target="_blank" href="https://www.linkedin.com/in/eric-allard-001802125/">LinkedIn</a></p>
+
+									<hr>
+
+								</div>
+
+								<div class="show-more show-more-speaker-section">
+									<a href="#">Bio</a>
+								</div>
+
+							</h1>
+						</div>
+
+						<div class="speaker_info_flex">
+							<a target="_blank"
+								href="https://publish.illinois.edu/kimlab2020/">
+								<img class="speaker_face object-fit_contain hvr-float"
+									src="images/speakers/Kim_Joohyung_Pooh.jpg"></a>
+							<h1>
+								<a target="_blank" style="font-size: x-large"
+									href="https://publish.illinois.edu/kimlab2020/">
+									Joohyung Kim</a>
+								<span class="cred">Associate Professor, University of Illinois Urbana-Champaign</span>
+								<span class="cred">Director, <a target="_blank" href="https://publish.illinois.edu/kimlab2020/">KIMLAB</a></span>
+								<span class="cred talk_title">&ldquo;The Illusion of Life in Robotics&rdquo;</span>
+								<div class="text-content short-text talk_abstract">
+									<p>The illusion of life in animation is not simply about creating motion, but about using motion to convey a character&rsquo;s intention, emotion, personality, and sense of life. In this talk, I will discuss how the illusion of life in animation differs from that in robotics, and what that difference means. In particular, I will frame teleoperation as a new form of animation, where humans &ldquo;perform&rdquo; motion and intention through robotic bodies, and connect this idea to data collection for robot learning and embodied intelligence. I will also discuss how creating robotics videos is not merely a way to showcase results, but an important medium for communicating physical motion, interaction, and the broader vision of the research. Ultimately, this talk explores how we can move beyond creating an &ldquo;illusion of life&rdquo; in robots toward building intelligent machines that can sense, learn, adapt, and act in the real world.</p>
+								</div>
+								<!-- Bio copied from Joohyung's organizer entry below, for now; replace when he sends a speaker bio. -->
+								<div class="text-content short-text">
+								<br>
+									<p>Joohyung Kim is currently an Associate Professor of Electrical and Computer Engineering at the University of Illinois Urbana-Champaign. His research focuses on design and control for humanoid robots, systems for motion learning in robot hardware, and safe human-robot interaction. He received BSE and Ph.D. degrees in Electrical Engineering and Computer Science (EECS) from Seoul National University, Korea, in 2001 and 2012. He was a Research Scientist in Disney Research from 2013 to 2019. Prior to joining Disney, he was a postdoctoral fellow in the Robotics Institute at Carnegie Mellon University for the DARPA Robotics Challenge in 2013. From 2009 to 2012, he was a Research Staff Member in Samsung Advanced Institute of Technology, Korea, developing biped walking controllers for humanoid robots.</p>
+
+									<p><a target="_blank" href="https://publish.illinois.edu/kimlab2020/">KIMLAB (Kinetic Intelligent Machine LAB)</a></p>
+
+									<hr>
+
+								</div>
+
+								<div class="show-more show-more-speaker-section">
+									<span class="abstract_toggle" role="button" tabindex="0" aria-expanded="false">Abstract</span><span class="toggle_sep" aria-hidden="true">&bull;</span><a href="#">Bio</a>
+								</div>
+
+							</h1>
+						</div>
+
+						<div class="speaker_info_flex">
+							<a target="_blank"
+								href="https://www.willknight.com">
+								<img class="speaker_face object-fit_contain hvr-float"
+									src="images/speakers/Knight_Will.jpg"></a>
+							<h1>
+								<a target="_blank" style="font-size: x-large"
+									href="https://www.willknight.com">
+									Will Knight</a>
+								<span class="cred">Designer, Animator &amp; Illustrator</span>
+								<span class="cred">Owner, <a target="_blank" href="https://www.turnthepage.studio/">turnthepage.studio</a></span>
+								<span class="cred talk_title">&ldquo;The Human in the Room.<br>Designing robots people can relate to.&rdquo;</span>
+
+								<div class="text-content short-text">
+								<br>
+									<p>Will Knight is an industrial designer, animator and children&rsquo;s book illustrator. For Toyota Research Institute, he directed more than 35 animated research films and worked with Alex Alspach to design the character of <a target="_blank" href="https://medium.com/toyotaresearch/meet-punyo-tris-soft-robot-for-whole-body-manipulation-research-949c934ac3d8">Punyo</a>, a soft humanoid research robot. He advises Walden Robotics on character and expression through form, eyes, lighting and body language. His picture-book project <em>The HouseDragon</em> won the children&rsquo;s illustration category of the 2025 Batsford Prize.</p>
+
+									<p><a target="_blank" href="https://www.willknight.com">willknight.com</a>&nbsp;&middot;
+									<a target="_blank" href="https://www.turnthepage.studio/tri">turnthepage.studio/tri</a>&nbsp;&middot;
+									<a target="_blank" href="https://www.linkedin.com/in/willknight/">LinkedIn</a></p>
+
+									<hr>
+
+								</div>
+
+								<div class="show-more show-more-speaker-section">
+									<a href="#">Bio</a>
+								</div>
+
+							</h1>
+						</div>
+
+						<div class="speaker_info_flex">
+							<a target="_blank"
+								href="https://www.momahler.com/">
+								<img class="speaker_face object-fit_contain hvr-float"
+									src="images/speakers/Mahler_Moshe.jpg"></a>
+							<h1>
+								<a target="_blank" style="font-size: x-large"
+									href="https://www.momahler.com/">
+									Moshe Mahler</a>
+								<span class="cred">Faculty at the Entertainment Technology Center</span>
+								<span class="cred">at Carnegie Mellon University</span>
+								<span class="cred">Principal and Owner, <a target="_blank" href="https://bigemotiontech.com/">BIG eMotion Technologies</a></span>
+								<span class="cred talk_title">&ldquo;Animated design thinking&rdquo;</span>
+
+								<div class="text-content short-text">
+								<br>
+									<p>Moshe Mahler is an award-winning professional innovator, animator, and storyteller whose work has been featured in attractions at Disney Parks and Resorts and shown worldwide at prestigious venues including SIGGRAPH, UIST, Comic Con, and Ars Electronica. Mahler's animated short film, &ldquo;The Art of Weightlessness&rdquo; won SIGGRAPH's Best in Show Award in 2024, and qualified for an Academy Award. For nearly a decade, Mahler led The Creative Technology Team at Disney Research of The Walt Disney Company, where he served as the Principal Artist. Under his supervision, the team worked hand in hand with elite Research Scientists to invent and utilize new technologies across the Walt Disney Company, collaborating with Pixar, Walt Disney Animation Studios, Disney Consumer Products, Disney Television Animation, Imagineering, and more. Mahler has authored more than a dozen technical paper publications at premiere conferences and is an inventor of four issued patents. Moshe currently holds a Faculty position at <a target="_blank" href="https://www.etc.cmu.edu/">The Entertainment Technology Center</a> of Carnegie Mellon University and is a Principal and Owner of <a target="_blank" href="https://bigemotiontech.com/">BIG eMotion Technologies</a>.</p>
+
+									<p>Moshe received his BFA from Carnegie Mellon University in 2003. While completing his artistic studies, Moshe joined Stage 3, an interdisciplinary research group at Carnegie Mellon, created and led by Prof. Randy Pausch. Upon graduation, Mahler joined The Carnegie Mellon Graphics Lab as a Senior Animation Designer under the direction of Prof. Jessica Hodgins. From 2011-2018 Moshe was a creative technology lead for Disney Research of The Walt Disney Company. Moshe was also a founding member of Tulco Labs, Thomas Tull's tech studio.</p>
+
+									<p>Moshe has contributed to dozens of publications in the computer graphics and animation fields. His art works and animated films have been featured in a number of venues internationally, including SIGGRAPH 2005, 2007, 2011, 2013, 2015, 2017, 2023, and 2024.</p>
+
+									<p><a target="_blank" href="https://www.momahler.com/">momahler.com</a>&nbsp;&middot;
+									<a target="_blank" href="https://bigemotiontech.com/">bigemotiontech.com</a>&nbsp;&middot;
+									<a target="_blank" href="https://www.linkedin.com/in/moshe-mahler-6969233/">LinkedIn</a></p>
+
+									<hr>
+
+								</div>
+
+								<div class="show-more show-more-speaker-section">
+									<a href="#">Bio</a>
+								</div>
+
+							</h1>
+						</div>
+
+						<div class="speaker_info_flex">
+							<a target="_blank"
+								href="https://www.iainm.com/">
+								<img class="speaker_face object-fit_contain hvr-float"
+									src="images/speakers/Matthews_Iain.jpg"></a>
+							<h1>
+								<a target="_blank" style="font-size: x-large"
+									href="https://www.iainm.com/">
+									Iain Matthews</a>
+								<span class="cred">Co-founder and CEO, <a target="_blank" href="https://liff.ai/">liff.ai</a></span>
+								<span class="cred">Courtesy Faculty, Robotics Institute,</span>
+								<span class="cred">Carnegie Mellon University</span>
+								<span class="cred talk_title">&ldquo;Face, Body, Interaction:<br>From Avatars to Humanoids&rdquo;</span>
+								<div class="text-content short-text talk_abstract">
+									<p>Do we still need explicit representations for faces and bodies? As diffusion and vision-language models generate ever more convincing video of people, the temptation is to declare that character animation is solved. Pixels are the representation we have the most data for, but are they the right abstraction for real-time, interactive and controllable characters? In this talk I will suggest that interaction, not fidelity, is the key requirement for useful digital characters, and explore what that means for how we represent them, on screen and in physical bodies.</p>
+								</div>
+
+								<div class="text-content short-text">
+								<br>
+									<p>Iain Matthews has spent more than two decades building systems at the intersection of computer vision, graphics and machine learning for digital humans. He is co-founder and CEO of <a target="_blank" href="https://liff.ai/">liff.ai</a>, building social intelligence for digital and physical AI.</p>
+
+									<p>Previously, he led a research team at Epic Games, shipping real-time ML systems for facial animation, body deformation and character pipelines in Unreal Engine and MetaHuman. Earlier, he created the facial motion capture system used on <em>Avatar</em> and <em>Tintin</em> at Weta Digital, for which he received an Academy Scientific and Engineering Award in 2017.</p>
+
+									<p>Iain holds a PhD in computer vision from the University of East Anglia and was faculty in the Robotics Institute at Carnegie Mellon University, where he retains a courtesy appointment. He also served as Associate Director of Disney Research Pittsburgh. He has published over 140 papers and holds more than two dozen US patents.</p>
+
+									<p><a target="_blank" href="https://www.iainm.com/">iainm.com</a>&nbsp;&middot;
+									<a target="_blank" href="https://liff.ai/">liff.ai</a>&nbsp;&middot;
+									<a target="_blank" href="https://www.linkedin.com/in/iainmatthews">LinkedIn</a></p>
+
+									<hr>
+
+								</div>
+
+								<div class="show-more show-more-speaker-section">
+									<span class="abstract_toggle" role="button" tabindex="0" aria-expanded="false">Abstract</span><span class="toggle_sep" aria-hidden="true">&bull;</span><a href="#">Bio</a>
+								</div>
+
+							</h1>
+						</div>
+
+						<div class="speaker_info_flex">
+							<a target="_blank"
+								href="https://cmubig.github.io/">
+								<img class="speaker_face object-fit_contain hvr-float"
+									src="images/speakers/Oh_Jean.jpg"></a>
+							<h1>
+								<a target="_blank" style="font-size: x-large"
+									href="https://cmubig.github.io/">
+									Jean Oh</a>
+								<span class="cred">Associate Research Professor, Robotics Institute,</span>
+								<span class="cred">Carnegie Mellon University</span>
+								<span class="cred">Director, <a target="_blank" href="https://www.cs.cmu.edu/~jeanoh/big/">roBot Intelligence Group (BIG)</a></span>
+								<span class="cred talk_title">&ldquo;The Robot Fashion Show<br>from Multiple Perspectives&rdquo;</span>
+
+								<div class="text-content short-text">
+								<br>
+									<p>Jean H. Oh is an Associate Research Professor and Director of <a target="_blank" href="https://cmubig.github.io/">roBot Intelligence Group (BIG)</a> at the Robotics Institute at Carnegie Mellon University (CMU). Jean&rsquo;s research goal is to create robots that can co-exist and collaborate with humans in shared environments, continuously learning to improve themselves over time through training, exploration, and interaction. The philosophical goal of Jean&rsquo;s research is to develop technologies to remind us of &ldquo;what makes us human,&rdquo; promoting humanity such as safety, creativity, and compassion.</p>
+
+									<p>Jean is best known for her contributions to socially compliant navigation and interdisciplinary physical AI research between robotics and arts. Jean&rsquo;s work has won and been nominated for best paper awards at various robotics conferences including IEEE International Conference on Robotics and Automation (ICRA), IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), IEEE-RAS International Conference on Humanoid Robots (Humanoids), and ACM/IEEE International Conference on Human-Robot Interaction (HRI), and featured in media worldwide including New York Times, CNET, Arirang TV, ABC, CBS, and KBS.</p>
+
+									<p>Jean received a PhD from CMU, MS from Columbia University, and BS from Yonsei University. Jean is a co-founder of Lavoro AI where she brings her creative, safe, and compassionate Physical AI innovations to market.</p>
+
+									<p><a target="_blank" href="https://cmubig.github.io/">cmubig.github.io</a>&nbsp;&middot;
+									<a target="_blank" href="https://www.linkedin.com/in/jeanoh-cmu/">LinkedIn</a></p>
+
+									<hr>
+
+								</div>
+
+								<div class="show-more show-more-speaker-section">
+									<a href="#">Bio</a>
+								</div>
+
+							</h1>
+						</div>
+
+					</div>
+
+				</center>
+
+			</div>
+
+		</section>
+
+
+
+
+
+
+
+		<!-- OBJECTIVES -->
+		<div id="redbar"></div>
+		<!--<span class="anchor" id="call"></span>-->
+		<span class="anchor" id="objectives"></span>
+		<section id="one" class="wrapper style2 objectives" style="background-color: #17333f;">
+
+			<div class="inner">
+
+				<h2><strong>2026 Objective!</strong></h2>
+				<!--<h2><strong>Call For Contributions</strong></h2>-->
+
+				<p><strong>We are excited to announce our 11th <i>Can we build Baymax?</i> workshop!<br>This year's workshop will focus on humanoids for characters, performance, and creative applications.</strong>
+
+				<p>Baymax is a humanoid robot character in the Disney animation &ldquo;Big Hero 6.&rdquo; It is a healthcare robot with an inflatable body, capable of walking, bumping into surrounding objects, manipulating, learning new skills, talking, and physically interacting with people. In the movie, students from the Nerd Lab in the fictional San Fransokyo Institute of Technology develop many interesting technologies including Baymax. However, in the real world, it is not easy to build and teach such a robot.</p>
+
+				<p>This year we turn to the expressive side of humanoids: robots as characters and performers, and the creative applications that push our hardware, control and interaction research in new directions. Topics include:</p>
+
+				<ul>
+					<li>Humanoids as Embodied Characters</li>
+					<li>Fictional Robot Characters and the Public Imagination</li>
+					<li>From Fiction to Physical Embodiment</li>
+					<li>Motion, Expression, and Personality</li>
+					<li>Humanoids as Performers</li>
+					<li>Kinetic Art and Robotic Bodies</li>
+					<li>Humanoid Robots in Fashion and Display</li>
+					<li>Humanoids in Public and Cultural Spaces</li>
+					<li>Designing Believable Robot Characters</li>
+					<li>Creative Applications and New Forms of Utility</li>
+					<li>Character Design for Acceptance and Approachability</li>
+				</ul>
+
+				<p>Since our first workshop in 2015, the series has taken place at the <a target="_blank" href="https://2026.ieee-humanoids.org/">IEEE-RAS International Conference on Humanoid Robots</a> every year. We invite you to contribute and to participate in this workshop!  baymax.org</p>
+
+
+
+				<br>		
+				<br>
+				<h2><strong>Previous Workshops:</strong></h2>
+
+
+				<p>
+				<span class="ws_line">2025: <a target="_blank" href="/workshop/2025">What Can We Build Today? &amp; BYOB (Bring Your Own Baymax)</a></span>
+
+				<span class="ws_line">2024: <a target="_blank" href="/workshop/2024">Learning and Data Collection for Skillful Humanoid Robots</a></span>
+
+				<span class="ws_line">2023: <a target="_blank" href="/workshop/2023">Let’s talk about Safe, Commercially Viable Humanoids!</a></span>
+
+				<span class="ws_line">2022: <a target="_blank" href="/workshop/2022">Education and Open Source for Humanoid Robots</a></span>
+
+				<span class="ws_line">2021: <a target="_blank" href="/workshop/2020">Superhuman Abilities in Current Humanoids</a></span>
+
+				<span class="ws_line">2019: <a target="_blank" href="/workshop/2019">Human-Humanoid Communication</a></span>
+
+				<span class="ws_line">2018: <a target="_blank" href="/workshop/2018">Fail-Safe HW &amp; SW and Learning in Humanoid Robots</a></span>
+				
+				<span class="ws_line">2017: <a target="_blank" href="/workshop/2017">Design and Control for Soft Human-Robot Interaction</a></span>
+
+				<span class="ws_line">2016: <a target="_blank" href="/workshop/2016">Making Hard Robots Soft: Sensors, Skin and Airbags</a></span>
+				
+				<span class="ws_line">2015: <a target="_blank" href="/workshop/2015">Soft Robotics and Safe Human-Robot Interaction in Humanoids</a></span>
+				</p>
+			
+
+				<!--
+				<h2><strong>Poster Session:</strong></h2>
+
+
+				The workshop will host an <strong>invite-only</strong> poster session reserved for soon-to-graduate students and those looking for jobs in industry. If you know of someone exceptional you believe should be invited, <a target="_blank" href="https://baymax.org/workshop/2023/student-recommendation/">please let us know</a>.
+				<br>
+				Poster template: [<a target="_blank" href="poster-template/baymax-poster-template.pptx">pptx</a>] [<a  target="_blank" href="poster-template/baymax-poster-template.pdf">pdf</a>]
+				<br><br>
+
+				<strong><a href="#postersesh">Please take a look at our invited poster presenters!</a></strong>
+
+				<br><br>
+
+				-->
+
+
+				
+				<!--
+				<br>
+				<h2><strong>Contributions:</strong></h2>
+
+				<p>The workshop will gladly host contributions including short talks, posters, or any others proposed.</p>
+				<br>
+
+
+
+				<strong>Important dates:</strong>
+				<ul>	
+					
+					<li>Sept. X, 2019: Submissions due</li>
+
+					<li>Sept. X, 2019: Acceptance notification</li>
+
+					<li>Sept. X, 2019: Short Talk Session Notification</li>
+					
+					
+					
+					<li><font color="red">Oct. XX, 2019:</font> Short Talk Session Deadline Extended!
+					
+					
+					<li>Oct. 15, 2019: Can we build Baymax? Workshop</li>
+				</ul>
+
+
+				<br>
+				<h2><strong>Abstract Submission</strong></h2>
+
+				<p>The workshop will host a session of short talks. The presenters in this session will give 15 minute talks.</p>
+ 
+				<p>To participate, please submit an abstract (1-2 pages, double-column, PDF) via email to <br>
+					Joohyung Kim ( joohyung.kim at disney dot com ) or <br>
+					Jinoh Lee ( jinoh.lee at iit dot it )</p>
+
+
+				<p>Submission templates: 
+				<a target="_blank" href="http://ras.papercept.net/conferences/support/tex.php">LaTeX</a>, <a target="_blank" href="http://ras.papercept.net/conferences/support/word.php">MS Word</a></p>
+				-->
+				
+			</div>
+		</section>
+
+
+
+
+
+
+
+
+
+
+		<!-- Four -->
+		<div id="redbar"></div>		
+
+		
+		<span class="anchor" id="organizers"></span>
+		<section id="four" class="wrapper style2">
+			<div class="inner">
+
+				<!-- Section header: the stamp title used for Speakers, then the six names
+				     as a row of jump links to the bio cards below. -->
+				<div class="organizer-header">
+
+					<div id="fun-title">
+						<div class="stamp ">
+							<div class="bighero-font">
+								&nbsp;Organizers&nbsp;
+							</div>
+						</div>
+					</div>
+
+					<ul class="organizer-index">
+						<li><a href="#anchor_atkeson">Chris Atkeson</a></li>
+						<li><a href="#anchor_kim">Joohyung Kim</a></li>
+						<li><a href="#anchor_lee">Jinoh Lee</a></li>
+						<li><a href="#anchor_onol">Aykut Onol</a></li>
+						<li><a href="#anchor_yamane">Katsu Yamane</a></li>
+						<li><a href="#anchor_alspach">Alex Alspach</a></li>
+					</ul>
+
+				</div>
+
+				<span class="anchor2" id="anchor_atkeson"></span>
+				<article class="feature left">
+					<span class="image object-fit_contain"><img src="images/organizers/Atkeson_Chris.jpg" alt="" /></span>
+					<div class="content">
+
+						<h2>Christopher G. Atkeson</h2>
+
+						<p>I am a Professor in the Robotics Institute and Human-Computer Interaction Institute at Carnegie Mellon University. My life goal is to fulfill the science fiction vision of machines that achieve human levels of competence in perceiving, thinking, and acting. A more narrow technical goal is to understand how to get machines to generate and perceive human behavior. I use two complementary approaches, exploring humanoid robotics and human aware environments. Building humanoid robots tests our understanding of how to generate human-like behavior, and exposes the gaps and failures in current approaches.</p>
+
+						<p><a target="_blank" href="http://www.build-baymax.org">build-baymax.org</a></p>
+
+					</div>
+				</article>
+
+
+
+				<span class="anchor2" id="anchor_kim"></span>
+				<article class="feature left">
+					<span class="image object-fit_contain"><img src="images/organizers/Kim_Joohyung2.jpg" alt="" /></span>
+					<div class="content">
+
+						<h2>Joohyung Kim</h2>
+
+						<p>Joohyung Kim is currently an Associate Professor of Electrical and Computer Engineering at the University of Illinois Urbana-Champaign. His research focuses on design and control for humanoid robots, systems for motion learning in robot hardware, and safe human-robot interaction. He received BSE and Ph.D. degrees in Electrical Engineering and Computer Science (EECS) from Seoul National University, Korea, in 2001 and 2012. He was a Research Scientist in Disney Research from 2013 to 2019. Prior to joining Disney, he was a postdoctoral fellow in the Robotics Institute at Carnegie Mellon University for the DARPA Robotics Challenge in 2013. From 2009 to 2012, he was a Research Staff Member in Samsung Advanced Institute of Technology, Korea, developing biped walking controllers for humanoid robots.</p>
+
+						<p><a target="_blank" href="https://publish.illinois.edu/kimlab2020/">KIMLAB (Kinetic Intelligent Machine LAB)</a></p>
+
+					</div>
+				</article>	
+
+				<span class="anchor2" id="anchor_lee"></span>
+				<article class="feature left">
+					<span class="image object-fit_contain"><img src="images/organizers/Lee_Jinoh2.jpg" alt="" /></span>
+					<div class="content">
+
+						<h2>Jinoh Lee</h2>
+
+						<p>Jinoh Lee is a Research Scientist with the Institute of Robotics and Mechatronics, German Aerospace Center (DLR), Germany. He received the B.S. degree in mechanical engineering from Hanyang University, Seoul, South Korea, in 2003 (awarded Summa Cum Laude), and the M.Sc. and Ph.D. degrees in mechanical engineering from Korea Advanced Institute of Science and Technology, Daejeon, South Korea, in 2012. Prior to joining DLR in 2020, he held the Research Scientist position at the Department of Advanced Robotics, Istituto Italiano di Tecnologia (IIT), Italy. His professional focus is on robotics and control engineering, which include manipulation of highly redundant robots such as dual-arm and humanoids, robust control of nonlinear systems and compliant robotic system control for safe human-robot interaction.</p>
+
+						<p><a target="_blank" href="https://www.dlr.de/rm/en/desktopdefault.aspx/tabid-8017">Institute of Robotics and Mechatronics</a></p>
+
+					</div>
+				</article>
+
+
+
+
+
+
+
+				<span class="anchor2" id="anchor_onol"></span>
+				<article class="feature left">
+					<span class="image object-fit_contain"><img src="images/organizers/Onol_Aykut.jpg" alt="" /></span>
+					<div class="content">
+
+						<h2>Aykut Onol</h2>
+
+						<p>Aykut is a research scientist <a target="_blank" href="https://www.tri.global/our-work/robotics">in the Robotics Division at Toyota Research Institute</a>, where he develops capabilities to enable human-centered robots that can adapt quickly to evolving environments and preferences through interaction and continually improve with experience. His prior work at TRI includes developing <a target="_blank" href="https://bostondynamics.com/blog/large-behavior-models-atlas-find-new-footing/">generative manipulation policies for the Atlas humanoid</a> in collaboration with Boston Dynamics and advancing contact-rich whole-body manipulation as part of <a target="_blank" href="https://medium.com/toyotaresearch/meet-punyo-tris-soft-robot-for-whole-body-manipulation-research-949c934ac3d8">the Punyo team</a>. He earned his PhD from Northeastern University in 2020, where his research focused on planning through contact. Before joining TRI, he worked at <a target="_blank" href="https://www.youtube.com/watch?v=Lh7NO7h7hAM&amp;t=3s">Root AI</a> on mobile manipulation for greenhouse harvesting.</p>
+
+					</div>
+				</article>
+
+				<span class="anchor2" id="anchor_yamane"></span>
+				<article class="feature left">
+					<span class="image object-fit_contain"><img src="images/organizers/Yamane_Katsu.jpg" alt="" /></span>
+					<div class="content">
+
+						<h2>Katsu Yamane</h2>
+
+						<p>Dr. Katsu Yamane is a Principal Research Scientist at Path Robotics Inc. He received his B.S., M.S., and Ph.D. degrees in Mechanical Engineering in 1997, 1999, and 2002 respectively from the University of Tokyo, Japan. Prior to joining Path Robotics in 2022, he held research scientist positions at Bosch Research North America, Honda Research Institute USA, and Disney Research, Pittsburgh. He was also an Associate Professor at the University of Tokyo, and a postdoctoral fellow at Carnegie Mellon University.  While his current research focuses on manipulation planning and control for manufacturing, he is still passionate about humanoid robot control and motion synthesis, physical human-robot interaction, character animation, and human motion simulation.</p>
+
+						<p><a target="_blank" href="https://www.katsuyamane.com/">katsuyamane.com</a></p>
+						
+
+					</div>
+				</article>	
+
+				<span class="anchor2" id="anchor_alspach"></span>
+				<article class="feature left">
+					<span class="image object-fit_contain"><img src="images/organizers/Alspach_Alex.jpg" alt="" /></span>
+					<div class="content">
+
+						<h2>Alex Alspach</h2>
+
+						<p>Alex is building and deploying useful, fun-to-work-alongside robots as the Robot Character and Industrial Design Lead at <a target="_blank" href="https://www.waldenrobotics.com/">Walden Robotics</a>.</p>
+
+						<p>Previously, Alex led Toyota Research Institute's (TRI) <a target="_blank" href="https://medium.com/toyotaresearch/meet-punyo-tris-soft-robot-for-whole-body-manipulation-research-949c934ac3d8">Punyo Whole-Body Manipulation Team</a>. He earned his bachelor's and master's degrees at Drexel University with time spent in the Drexel Autonomous Systems Lab (DASL) and KAIST's HuboLab in Korea. After graduating, Alex spent two years at SimLab in Seoul where he developed and marketed tools for manipulation research (including the <a target="_blank" href="https://youtu.be/iLGdahyyOvs">Allegro Hand</a>) and built <a target="_blank" href="https://youtu.be/s_V_YJF4esg">artists' tools</a> for animating complex, synchronized industrial robots. Prior to joining TRI, Alex developed <a target="_blank" href="https://youtu.be/MvinY3kleVc">soft huggable humanoid robots</a> and various other <a target="_blank" href="https://youtu.be/PpdFCd2KQ8o">creative robotic systems</a> at Disney Research with Joohyung and Katsu!</p>
+
+						<p><a target="_blank" href="http://www.alexalspach.com">alexalspach.com</a>
+
+						<br><a target="_blank" href="https://www.waldenrobotics.com/careers">Walden Robotics Careers</a> - We're hiring!</p>
+
+						<!-- HIDDEN: Walden Robotics video; fills the width of the bio's text column at 16:9. Remove this comment wrapper to show it.
+						<iframe style="display: block; width: 100%; aspect-ratio: 16 / 9; border: 0;"
+							src="https://www.youtube.com/embed/fewvZrckA5c"
+							title="Walden Robotics: General-purpose robots that continuously learn &amp; improve while performing real work"
+							loading="lazy"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+							referrerpolicy="strict-origin-when-cross-origin"
+							allowfullscreen></iframe>
+						-->
+
+					</div>
+				</article>	
+
+				<!-- Logos -->
+				<div class="logo_container2">
+					<center>
+					<!--<img class="org_logos2 -->
+					<img class="org_logos2_graybg object-fit_contain" src="images/logos/web/logos.png" alt="" />
+					</center>
+				</div>
+
+				
+			</div>
+		</section>
+
+
+		<!--
+		<div id="redbar"></div>
+
+		<span class="anchor" id="zoom"></span>
+		<section id="seven" class="wrapper style2">
+			<div class="inner">
+
+				<h2><strong>Zoom Details</strong></h2>
+
+				<p><strong><a target="_blank" href="https://illinois.zoom.us/j/88101110600?pwd=WEpxMkYzeUUrUVpqaWc1ODJMR2QxUT09">https://illinois.zoom.us/j/88101110600?pwd=WEpxMkYzeUUrUVpqaWc1ODJMR2QxUT09</a></strong>
+				<br>Meeting ID: 881 0111 0600
+				<br>Password: 454920</p>
+
+				<p><a target="_blank" href="https://zoom.us/download">Download Zoom</a></p>
+
+
+				<br><br>
+
+				<p><h2>Other ways to join:</h2></p>
+
+				<p><strong>Find your local phone number: </strong>
+				<br><a target="_blank" href="https://illinois.zoom.us/u/kcGETtOvCf">https://illinois.zoom.us/u/kcGETtOvCf</a></p>
+
+				<p><strong>Join by SIP</strong>
+				<br><a target="_blank" href="88101110600@zoomcrc.com">88101110600@zoomcrc.com</a></p>
+
+				<p><strong>Join by Skype for Business</strong>
+				<br><a target="_blank" href="https://illinois.zoom.us/skype/88101110600">https://illinois.zoom.us/skype/88101110600</a></p>
+
+				<p><strong>Join via Microsoft Teams</strong>
+				<br>Meeting ID: 288 167 392 918
+				<br>Passcode: WetMWj</p>
+
+
+
+			
+
+				<center>
+					<div id="fun-title">
+						<div class="bighero-font">Hosted By</div>
+					</div>
+
+					<div class="logo_container2">
+						<center>
+						<a target="_blank" href="https://publish.illinois.edu/kimlab2020/"><img class="org_logos2 object-fit_contain" src="images/logos/web/kimlab_logo.jpg" alt="" /></a>
+						</center>
+					</div>					
+				</center>
+
+
+			</div>
+
+		</section>
+		-->
+
+
+		<div id="redbar"></div>
+
+
+
+
+		<!-- Five -->
+		<span class="anchor" id="links"></span>
+		<section id="five" class="wrapper style1">
+			<div class="inner">
+
+				<h2><strong>Related Links</strong></h2>
+
+				<ul>
+
+					<li><a target="_blank" href="https://www.waldenrobotics.com/careers">Walden Robotics Careers</a> - We're hiring!</li>	
+
+					<li><a target="_blank" href="https://www.ri.cmu.edu/">Carnegie Mellon Robotics Institute</a></li>		
+
+					<li><a target="_blank" href="https://publish.illinois.edu/kimlab2020/">KIMLAB, University of Illinois Urbana-Champaign</a></li>	    
+
+					<li><a target="_blank" href="https://robotics.illinois.edu/">Illinois Robotics Group, University of Illinois Urbana-Champaign</a></li>	
+
+					<li><a target="_blank" href="https://www.tri.global/our-work/robotics">Toyota Research Institute Robotics</a></li>	
+
+					<li><a target="_blank" href="https://www.dlr.de/rm/en/desktopdefault.aspx/tabid-8017">German Aerospace Center (DLR) Institute of Robotics and Mechatronics</a></li>
+
+					<li><a target="_blank" href="https://www.path-robotics.com/">Path Robotics</a></li>	
+
+					<br>
+
+					<li><a target="_blank" href="http://www.build-baymax.org">Build-Baymax.org</a></li>
+					
+					<li><a target="_blank" href="https://2026.ieee-humanoids.org/">Humanoids 2026</a></li>
+					
+					<li><a target="_blank" href="/workshop/2025">Can we build Baymax? Humanoids 2025</a></li>
+
+					<li><a target="_blank" href="/workshop/2024">Can we build Baymax? Humanoids 2024</a></li>
+
+					<li><a target="_blank" href="/workshop/2023">Can we build Baymax? Humanoids 2023</a></li>
+
+					<li><a target="_blank" href="/workshop/2022">Can we build Baymax? Humanoids 2022</a></li>
+
+					<li><a target="_blank" href="/workshop/2020">Can we build Baymax? Humanoids 2021</a></li>
+
+					<li><a target="_blank" href="/workshop/2019">Can we build Baymax? Humanoids 2019</a></li>
+
+					<li><a target="_blank" href="/workshop/2018">Can we build Baymax? Humanoids 2018</a></li>
+
+					<li><a target="_blank" href="/workshop/2017">Can we build Baymax? Humanoids 2017</a></li>
+
+					<li><a target="_blank" href="/workshop/2016">Can we build Baymax? Humanoids 2016</a></li>
+
+					<li><a target="_blank" href="/workshop/2015">Can we build Baymax? Humanoids 2015</a></li>		
+				</ul>
+		
+			</div>
+
+		</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		<!-- Five -->
+		<div id="redbar"></div>
+		<span class="anchor" id="contact"></span>
+		<section id="six" class="wrapper style2">
+			<div class="inner">
+
+				<h2><strong>Contact</strong></h2>
+
+				
+				<ul>
+					<li>Joohyung Kim ( joohyung at illinois dot edu )</li>
+					<li>Jinoh Lee ( jinoh.lee at dlr dot de )</li>
+				</ul>
+				
+			</div>
+		</section>		
+
+
+
+
+		<div id="redbar"></div>
+
+		<!-- Footer -->
+		<footer id="footer">
+			<div class="inner">
+				Designed by
+				<p class="bighero-font"><a target="_blank" href="http://alexalspach.com/cv">Alex Alspach</a></p>
+			</div>
+		</footer>
+
+		<!-- Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/skel.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
+		<script src="assets/js/main.js"></script>
+		<script src="assets/js/showhideabstract.js"></script>
+		<script>
+			// This page labels the bio toggle "Bio" / "Hide Bio"; the shared
+			// script's own labels are "More Info" / "Less Info".
+			function getShowLinkText(currentText) {
+				return currentText.trim().toUpperCase() === "BIO" ? "Hide Bio" : "Bio";
+			}
+		</script>
+
+		<!-- Mixer row: bubbles. They form at random points along the row's border,
+		     float up with a wobble and pop. Mostly a steady scatter, with an
+		     occasional flurry streaming off one spot. -->
+		<script>
+			(function () {
+				var row = document.querySelector('.schedule tr.sched_mixer');
+				if (!row || !row.animate) return;
+				if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+				var layer = document.createElement('span');
+				layer.className = 'mixer_sparkles';
+				layer.setAttribute('aria-hidden', 'true');
+				row.cells[0].appendChild(layer);
+
+				// Saturated enough to show on the light page background outside the row.
+				var COLORS = ['#ff4fd8', '#b56bff', '#7d8bff', '#2fc8ff', '#ffc531', '#ff6fa8', '#c77dff', '#35e0a0'];
+				function rand(a, b) { return a + Math.random() * (b - a); }
+				function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+				// A random point on the row's edge, as {x, y, nx, ny}: position
+				// plus the outward direction at that point.
+				function edgePoint(w, h) {
+					var d = Math.random() * 2 * (w + h);
+					if (d < w) return { x: d, y: 0, nx: 0, ny: -1 };
+					d -= w;
+					if (d < h) return { x: w, y: d, nx: 1, ny: 0 };
+					d -= h;
+					if (d < w) return { x: d, y: h, nx: 0, ny: 1 };
+					return { x: 0, y: d - w, nx: -1, ny: 0 };
+				}
+
+				// Droplets thrown outward where a bubble pops.
+				function pop(x, y, size, color) {
+					var n = Math.floor(size > 24 ? rand(9, 14) : rand(4, 7));
+					for (var k = 0; k < n; k++) {
+						var d = document.createElement('i');
+						d.className = 'drop';
+						d.style.setProperty('--s', (size > 24 ? rand(2.5, 5) : rand(1.5, 3)).toFixed(1) + 'px');
+						d.style.setProperty('--c', color);
+						layer.appendChild(d);
+						var a = rand(0, Math.PI * 2), reach = size * rand(0.7, 1.4);
+						var a2 = d.animate([
+							{ transform: 'translate(' + (x + Math.cos(a) * size * 0.4).toFixed(1) + 'px,' + (y + Math.sin(a) * size * 0.4).toFixed(1) + 'px) scale(1)', opacity: 0.9 },
+							{ transform: 'translate(' + (x + Math.cos(a) * reach).toFixed(1) + 'px,' + (y + Math.sin(a) * reach + 3).toFixed(1) + 'px) scale(0.3)', opacity: 0 }
+						], { duration: rand(220, 420), easing: 'ease-out', fill: 'both' });
+						a2.onfinish = (function (el) { return function () { el.remove(); }; })(d);
+					}
+				}
+
+				// One bubble: swells from a point on the border, floats up with a
+				// sideways wobble, then pops.
+				function sparkle(pt, opts) {
+					opts = opts || {};
+					var el = document.createElement('i');
+					// Rarely (about 1 in 40) a giant, 25px to 90px.
+					var giant = !opts.size && Math.random() < 0.025;
+					// Otherwise a wide spread from 4px to 51px, weighted towards small.
+					var size = opts.size || (giant ? rand(25, 90) : 4 + Math.pow(Math.random(), 1.5) * 47);
+					var color = pick(COLORS);
+					el.style.setProperty('--s', size.toFixed(1) + 'px');
+					el.style.setProperty('--c', color);
+					layer.appendChild(el);
+
+					var x = pt.x + rand(-4, 4), y = pt.y + rand(-4, 4);
+					var rise = opts.rise || (giant ? rand(40, 90) : rand(16, 60));
+					var push = rand(2, 10);                        // a little way out from the border first
+					var sway = rand(4, 12) * (Math.random() < 0.5 ? -1 : 1);
+					var wind = rand(-14, 14);
+					var steps = 6, frames = [];
+					function at(t) {
+						return {
+							px: x + pt.nx * push * Math.min(1, t * 3) + wind * t + Math.sin(t * Math.PI * rand(2.6, 3.4)) * sway,
+							py: y + pt.ny * push * Math.min(1, t * 3) - rise * t
+						};
+					}
+					frames.push({ transform: 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(0)', opacity: 0, offset: 0 });
+					for (var k = 1; k <= steps; k++) {
+						var t = k / steps * 0.92, pos = at(k / steps);
+						frames.push({
+							transform: 'translate(' + pos.px.toFixed(1) + 'px,' + pos.py.toFixed(1) + 'px) scale(' + (0.75 + 0.25 * k / steps + rand(-0.04, 0.04)).toFixed(2) + ')',
+							opacity: k === 1 ? 0.9 : rand(0.75, 1),
+							offset: t
+						});
+					}
+					var end = at(1);
+					frames.push({ transform: 'translate(' + end.px.toFixed(1) + 'px,' + end.py.toFixed(1) + 'px) scale(1.45)', opacity: 0, offset: 1 });
+					var anim = el.animate(frames, { duration: opts.duration || (giant ? rand(3200, 5200) : rand(1500, 3800)), delay: opts.delay || 0, easing: 'linear', fill: 'both' });
+					anim.onfinish = function () {
+						el.remove();
+						if (size > 7 && layer.childElementCount < 220) pop(end.px, end.py, size, color);
+					};
+				}
+
+				// A flurry: a stream of small bubbles rising off one spot.
+				function flurry(w, h) {
+					var pt = edgePoint(w, h);
+					var n = Math.floor(rand(7, 15));
+					for (var i = 0; i < n; i++) {
+						sparkle({ x: pt.x + rand(-22, 22) * Math.abs(pt.ny), y: pt.y + rand(-14, 14) * Math.abs(pt.nx), nx: pt.nx, ny: pt.ny },
+							{ size: rand(3, 13), rise: rand(30, 80), delay: rand(0, 700), duration: rand(1200, 2600) });
+					}
+				}
+
+				var visible = false, timer = null;
+				function tick() {
+					timer = null;
+					if (!visible || document.hidden) return;
+					var w = row.offsetWidth, h = row.offsetHeight;
+					if (layer.childElementCount < 160) {
+						var n = Math.random() < 0.15 ? 2 : 1;
+						while (n--) sparkle(edgePoint(w, h));
+						if (Math.random() < 0.05) flurry(w, h);
+					}
+					// Uneven gaps: mostly quick, now and then a short lull.
+					timer = setTimeout(tick, Math.random() < 0.15 ? rand(410, 865) : rand(100, 310));
+				}
+				function start() { if (!timer) tick(); }
+
+				if ('IntersectionObserver' in window) {
+					new IntersectionObserver(function (entries) {
+						visible = entries[0].isIntersecting;
+						if (visible) start();
+					}, { rootMargin: '80px' }).observe(row);
+				} else {
+					visible = true;
+					start();
+				}
+				document.addEventListener('visibilitychange', function () {
+					if (!document.hidden && visible) start();
+				});
+			})();
+		</script>
+
+		<!-- Top bar: transparent once the page scrolls, with each item black or
+		     white depending on the lightness of the background behind it. -->
+		<script>
+			(function () {
+				var header = document.getElementById('header');
+				if (!header) return;
+				var links = [].slice.call(header.querySelectorAll('a'));
+
+				// Lightness (0-1) of the first solid background colour found at a
+				// point, ignoring the header itself and images passing under it.
+				function lightnessAt(x, y) {
+					var stack = document.elementsFromPoint(x, y);
+					for (var i = 0; i < stack.length; i++) {
+						var el = stack[i];
+						if (header.contains(el) || el.tagName === 'IMG') continue;
+						var cs = getComputedStyle(el);
+						if (el.id === 'banner' || (cs.backgroundImage !== 'none' && el.closest('#banner'))) return 0;
+						var m = cs.backgroundColor.match(/[\d.]+/g);
+						if (!m || (m.length > 3 && parseFloat(m[3]) < 0.5)) continue;
+						return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255;
+					}
+					return 1;
+				}
+
+				function update() {
+					var scrolled = window.scrollY > 4;
+					header.classList.toggle('scrolled', scrolled);
+					if (!scrolled) return;
+					links.forEach(function (a) {
+						var r = a.getBoundingClientRect();
+						if (!r.width) return;
+						var light = lightnessAt(r.left + r.width / 2, r.top + r.height / 2);
+						a.style.setProperty('--bar-ink', light > 0.5 ? '#000' : '#fff');
+					});
+				}
+
+				var queued = false;
+				function onScroll() {
+					if (queued) return;
+					queued = true;
+					requestAnimationFrame(function () { queued = false; update(); });
+				}
+				window.addEventListener('scroll', onScroll, { passive: true });
+				window.addEventListener('resize', onScroll);
+				update();
+			})();
+		</script>
+
+		<!-- Speakers: the "Abstract" link shows or hides the abstract on its card. -->
+		<script>
+			document.querySelectorAll('#one .abstract_toggle').forEach(function (link) {
+				var panel = link.closest('.speaker_info_flex').querySelector('.talk_abstract');
+				function toggle() {
+					// Same states as the bio: .short-text always, .full-text when open.
+					var open = panel.classList.toggle('full-text');
+					link.setAttribute('aria-expanded', open ? 'true' : 'false');
+					link.textContent = open ? 'Hide Abstract' : 'Abstract';
+				}
+				link.addEventListener('click', toggle);
+				link.addEventListener('keydown', function (e) {
+					if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+				});
+			});
+		</script>
+
+		<!-- Speakers: line up the outlined talk titles within each row of cards.
+		     Cards carry two or three credential lines, so the titles would
+		     otherwise sit at different heights. Each title is pushed down until
+		     its vertical centre matches the lowest one in its row. -->
+		<script>
+			(function () {
+				var grid = document.getElementById('speaker_face_flex_grid');
+				if (!grid) return;
+				// Centre each card's credential lines on the tallest set in its
+				// row, so two lines sit level with the middle of three.
+				function centreCreds(cardList) {
+					var info = cardList.map(function (card) {
+						var c = [].slice.call(card.querySelectorAll('h1 > .cred:not(.talk_title)'));
+						if (!c.length) return null;
+						c[0].style.marginTop = '';
+						return { first: c[0], h: c[c.length - 1].getBoundingClientRect().bottom - c[0].getBoundingClientRect().top };
+					});
+					var max = Math.max.apply(null, info.map(function (x) { return x ? x.h : 0; }));
+					info.forEach(function (x) {
+						if (x && max - x.h > 0.5) {
+							x.first.style.marginTop = (parseFloat(getComputedStyle(x.first).marginTop) + (max - x.h) / 2) + 'px';
+						}
+					});
+				}
+				// A title that wraps stretches to the full card width, so its side
+				// padding no longer matches a one-line title's. Shrink each box
+				// to its widest rendered line.
+				function tightenTitles(list) {
+					list.forEach(function (t) {
+						t.style.width = '';
+						t.style.maxWidth = '';
+						t.style.fontSize = '';
+
+						// Never leave the last word alone on a line: tie it to the one
+						// before it with a non-breaking space. Once only - run again
+						// and every space in the line would become unbreakable.
+						if (!t.dataset.tied) {
+							t.dataset.tied = '1';
+							var nodes = [], w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), n;
+							while ((n = w.nextNode())) { if (n.textContent.trim()) nodes.push(n); }
+							if (nodes.length) {
+								var last = nodes[nodes.length - 1];
+								var m = last.textContent.replace(/[ \t\n]+$/, '');
+								var i = m.lastIndexOf(' ');
+								if (i > -1) last.textContent = m.slice(0, i) + '\u00a0' + m.slice(i + 1);
+							}
+						}
+
+						function lines() {
+							var r = document.createRange();
+							r.selectNodeContents(t);
+							return [].slice.call(r.getClientRects()).filter(function (q) { return q.width > 0; });
+						}
+
+						// A title written with its own line breaks keeps them: if the
+						// card is too narrow it is set smaller rather than wrapped
+						// onto an extra line. Titles with no <br> wrap freely.
+						var want = t.querySelectorAll('br').length + 1;
+						if (want > 1) {
+							var base = parseFloat(getComputedStyle(t).fontSize);
+							for (var f = 1; lines().length > want && f > 0.6; f -= 0.03) {
+								t.style.fontSize = (base * (f - 0.03)) + 'px';
+							}
+						}
+
+						// Hug the text, so the side padding is the same on every card
+						// however many lines the title runs to.
+						var before = lines().length;
+						var wide = Math.max.apply(null, lines().map(function (q) { return q.width; }));
+						var cs = getComputedStyle(t);
+						var extra = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
+							parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+						t.style.width = Math.ceil(wide + extra) + 'px';
+						if (lines().length !== before) t.style.width = '';
+					});
+				}
+
+				function align() {
+					var titles = [].slice.call(grid.querySelectorAll('.cred.talk_title'));
+					titles.forEach(function (t) { t.style.marginTop = ''; });
+					tightenTitles(titles);
+					[].forEach.call(grid.querySelectorAll('h1 > .cred:not(.talk_title)'), function (c) { c.style.marginTop = ''; });
+					var rows = {};
+					titles.forEach(function (t) {
+						var card = t.closest('.speaker_info_flex');
+						var top = Math.round(card.getBoundingClientRect().top);
+						(rows[top] = rows[top] || []).push(t);
+					});
+					Object.keys(rows).forEach(function (k) {
+						var row = rows[k];
+						if (row.length < 2) return;
+						centreCreds(row.map(function (t) { return t.closest('.speaker_info_flex'); }));
+						var mids = row.map(function (t) {
+							var b = t.getBoundingClientRect();
+							return b.top + b.height / 2;
+						});
+						var target = Math.max.apply(null, mids);
+						row.forEach(function (t, i) {
+							var d = target - mids[i];
+							if (d > 0.5) {
+								t.style.marginTop = (parseFloat(getComputedStyle(t).marginTop) + d) + 'px';
+							}
+						});
+					});
+				}
+				var timer;
+				window.addEventListener('resize', function () {
+					clearTimeout(timer);
+					timer = setTimeout(align, 100);
+				});
+				window.addEventListener('load', align);
+				if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+				align();
+			})();
+		</script>
+
+		<!-- Schedule: the "Abstract" link shows or hides the abstract row below its talk. -->
+		<script>
+			document.querySelectorAll('.schedule .sched_abstract_toggle').forEach(function (link) {
+				link.addEventListener('click', function (e) {
+					e.preventDefault();
+					var open = link.closest('tr').classList.toggle('abstract_open');
+					link.setAttribute('aria-expanded', open ? 'true' : 'false');
+				});
+			});
+		</script>
+
+
+		<!--
+		<script>
+		  // Run after your click handlers are bound (put this at the very bottom)
+		  $(function () {
+		    $(".show-more a:visible").filter(function () {
+		      return $(this).text().trim().toUpperCase() === "MORE INFO";
+		    }).trigger("click");
+		  });
+		</script>
+		-->
+
+
+			<!-- ad_screenshot: size the photos so the grid fills the window, then
+		     put BAYMAX.ORG level with the Speakers stamp. -->
+		<script>
+			(function () {
+				var root = document.documentElement;
+				var header = document.getElementById('header');
+				var stamp = document.querySelector('#one .stamp');
+				var grid = document.getElementById('speaker_face_flex_grid');
+				var cards = [].slice.call(grid.querySelectorAll('.speaker_info_flex'));
+
+				var titles = cards.map(function (c) { return c.querySelector('.cred.talk_title'); });
+
+				// A title that wraps stretches to the full card width, so its side
+				// padding no longer matches a one-line title's. Shrink each box
+				// to its widest rendered line.
+				function tightenTitles(list) {
+					list.forEach(function (t) {
+						t.style.width = '';
+						t.style.maxWidth = '';
+						t.style.fontSize = '';
+
+						// Never leave the last word alone on a line: tie it to the one
+						// before it with a non-breaking space. Once only - run again
+						// and every space in the line would become unbreakable.
+						if (!t.dataset.tied) {
+							t.dataset.tied = '1';
+							var nodes = [], w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), n;
+							while ((n = w.nextNode())) { if (n.textContent.trim()) nodes.push(n); }
+							if (nodes.length) {
+								var last = nodes[nodes.length - 1];
+								var m = last.textContent.replace(/[ \t\n]+$/, '');
+								var i = m.lastIndexOf(' ');
+								if (i > -1) last.textContent = m.slice(0, i) + '\u00a0' + m.slice(i + 1);
+							}
+						}
+
+						function lines() {
+							var r = document.createRange();
+							r.selectNodeContents(t);
+							return [].slice.call(r.getClientRects()).filter(function (q) { return q.width > 0; });
+						}
+
+						// A title written with its own line breaks keeps them: if the
+						// card is too narrow it is set smaller rather than wrapped
+						// onto an extra line. Titles with no <br> wrap freely.
+						var want = t.querySelectorAll('br').length + 1;
+						if (want > 1) {
+							var base = parseFloat(getComputedStyle(t).fontSize);
+							for (var f = 1; lines().length > want && f > 0.6; f -= 0.03) {
+								t.style.fontSize = (base * (f - 0.03)) + 'px';
+							}
+						}
+
+						// Hug the text, so the side padding is the same on every card
+						// however many lines the title runs to.
+						var before = lines().length;
+						var wide = Math.max.apply(null, lines().map(function (q) { return q.width; }));
+						var cs = getComputedStyle(t);
+						var extra = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
+							parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+						t.style.width = Math.ceil(wide + extra) + 'px';
+						if (lines().length !== before) t.style.width = '';
+					});
+				}
+
+				// Centre each card's credential lines on the tallest set in its
+				// row, so two lines sit level with the middle of three.
+				function centreCreds(cardList) {
+					var info = cardList.map(function (card) {
+						var c = [].slice.call(card.querySelectorAll('h1 > .cred:not(.talk_title)'));
+						if (!c.length) return null;
+						c[0].style.marginTop = '';
+						return { first: c[0], h: c[c.length - 1].getBoundingClientRect().bottom - c[0].getBoundingClientRect().top };
+					});
+					var max = Math.max.apply(null, info.map(function (x) { return x ? x.h : 0; }));
+					info.forEach(function (x) {
+						if (x && max - x.h > 0.5) {
+							x.first.style.marginTop = (parseFloat(getComputedStyle(x.first).marginTop) + (max - x.h) / 2) + 'px';
+						}
+					});
+				}
+
+				function rows() {
+					var r = {};
+					cards.forEach(function (c, i) {
+						var k = Math.round(c.getBoundingClientRect().top);
+						(r[k] = r[k] || []).push(i);
+					});
+					return Object.keys(r).map(function (k) { return r[k]; });
+				}
+
+				// Apply a scale, level the talk boxes within each row, and
+				// return the total height of the rows.
+				function layout(sc) {
+					root.style.setProperty('--ad-s', sc.toFixed(3));
+					titles.forEach(function (t) { if (t) t.style.marginTop = ''; });
+					tightenTitles(titles.filter(Boolean));
+					[].forEach.call(grid.querySelectorAll('h1 > .cred:not(.talk_title)'), function (c) { c.style.marginTop = ''; });
+					var total = 0;
+					rows().forEach(function (idx) {
+						centreCreds(idx.map(function (i) { return cards[i]; }));
+						var mids = idx.map(function (i) {
+							var b = titles[i].getBoundingClientRect();
+							return b.top + b.height / 2;
+						});
+						var low = Math.max.apply(null, mids);
+						idx.forEach(function (i, n) {
+							var base = parseFloat(getComputedStyle(titles[i]).marginTop);
+							titles[i].style.marginTop = (base + low - mids[n]) + 'px';
+						});
+						var top = cards[idx[0]].getBoundingClientRect().top;
+						total += Math.max.apply(null, idx.map(function (i) {
+							return cards[i].querySelector('h1').getBoundingClientRect().bottom - top;
+						}));
+					});
+					return total;
+				}
+
+				// Largest scale (photo and text together) at which both rows
+				// fit with at least minGap between them.
+				function fit() {
+					var minGap = parseFloat(getComputedStyle(root).fontSize) * 2;
+					var lo = 0.4, hi = 3;
+					for (var n = 0; n < 14; n++) {
+						var mid = (lo + hi) / 2;
+						if (layout(mid) + minGap <= grid.clientHeight) lo = mid; else hi = mid;
+					}
+					layout(lo);
+				}
+
+				var t;
+				window.addEventListener('load', function () { fit(); setTimeout(fit, 300); });
+				window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
+				if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+				fit();
+			})();
+		</script>
+	</body>
+</html>
+
+
+
+
