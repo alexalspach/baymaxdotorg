@@ -17,7 +17,9 @@ Older pages (2025, 2024, and earlier) were **not** modified.
   (Santa Clara Convention Center, 5001 Great America Pkwy).
 - Conference dates: December 7–9, 2026 · https://2026.ieee-humanoids.org/
 - **Workshop date: Monday, December 7, 2026** — locked in 2026-10-20. Dec 7 is the conference's
-  workshops-and-tutorials day. Room number still TBD.
+  workshops-and-tutorials day.
+- **Room: Great America Meeting Room 3 (Second Floor)**, Santa Clara Convention Center. From Alex,
+  2026-12-06.
 
 ## Page structure (top to bottom)
 
@@ -422,6 +424,78 @@ date's "·" dangling. Now, in the page's own `<style>`:
   still come off `--banner-content`.
 - Banner height at 744px: 1277 -> about 955px. From 1280px up every element box is identical to before.
 
+**The room, 2026-12-06 (supersedes the date/room arrangement above).** Under the theme the banner is now
+four lines, as Alex specified:
+
+    Monday 9AM PT, December 7, 2026
+    Great America Meeting Room 3 (Second Floor)
+    Santa Clara Convention Center      -> Google Maps place search, 5001 Great America Pkwy
+    Humanoids 2026                     -> https://2026.ieee-humanoids.org/
+
+"Room TBD" and "at Humanoids 2026 in Santa Clara, CA" are gone. Alex gave the room in capitals ("GREAT
+AMERICA MEETING ROOM 3"); it is set in title case like the rest of the banner. "9AM" is his spelling, and the
+time sits after the weekday at his request (it was first tried at the end of the line).
+
+- The room is too long to share a line with the date at any width, so it is its own element,
+  `.workshop_room`, under the date: the date's weight and colour, always one line,
+  `min(1.75em, --banner-content / 22.6)` from 737px and `min(1.2rem, ... / 22.6)` below.
+- The 737-1149px switch that dropped the room under the date is gone. The date with its time and "PT"
+  is `--banner-content / 17.1` at every width from 737px, and at 480px and below.
+- The two location lines are `.loc_line` blocks inside the banner's `<p>`. They divide by the room's 22.6,
+  not their own ratio, so they are never set larger than the room above them. The `<br><br>` that padded
+  the paragraph is replaced by `margin-bottom: 2.75em`, which keeps 1440x900 inside one screen.
+- Measured ratios: date with time and "PT" 16.6, room 22.1, "Santa Clara Convention Center" 14.7.
+- Sizes (date / room / location): 375px 20.3 / 14.8 / 14.8px; 402px 21.6 / 16.0 / 16.0; 744px
+  21.6 / 15.2 / 15.2; 1024px 29.3 / 21.7 / 21.7; 1440px 29.3 / 25.7 / 22.0; 1920px 34.7 / 30.3 / 26.0.
+- Banner height against the "Room TBD" page: 375x629 537 -> 551px, 744px 958 -> 941, 1440x900
+  844 -> 898, 1920x1080 997 -> 1061. All of those still fit one screen; 1280x720 was already too tall
+  and is now about 1000px.
+- Swept 280-2560px (125 widths) in headless Chrome: no Baymax overlap, no overflow, every line one line.
+  Not checked in Safari.
+- The two `ad_screenshot` pages still say "Room TBD". They are snapshots and were left alone.
+
+**Pacific time and the public calendar, 2026-12-06 (Alex: "Public gcal on work account. make sure its
+pacific time. Worth clarifying pacific on the website too").**
+
+- The banner date says "9AM PT", the mixer page's time line says "7:00 - 11:00 PM PT", and a note above the
+  schedule table (`.sched_note`, page `<style>`) says "All times are Pacific Time (PT)." The mixer page's
+  meta descriptions were left alone.
+- The same note carries two subscribe links to a public Google Calendar, **"Can we build Baymax?
+  Workshop"**, owned by Alex's work Google account, time zone America/Los_Angeles, public with event
+  details visible. Calendar ID:
+  `c_fce04b6e028b88517fed3f3028b45b47345b3dde822a3d93048727efa346b3ff@group.calendar.google.com`.
+  "Google Calendar" is `calendar.google.com/calendar/render?cid=<id>`; "Apple / Outlook" is the
+  `webcal://calendar.google.com/calendar/ical/<id>/public/basic.ics` feed.
+- It holds 12 events for Monday: one per schedule row except "Registration opens", "Buses to the Welcome
+  Reception" and the Welcome Reception, which Alex asked to keep off it (2026-12-06; they were created,
+  then deleted). The coffee and lunch breaks are on it. Each
+  event ends when the next row on the page begins. Talks are
+  "Speaker: title" in the workshop room; the mixer is 7-11 PM at Clara's Junction. Events are marked free
+  and carry no reminders.
+- **The calendar is kept by hand, and it must be kept.** A change to the schedule table has to be made in
+  the calendar in the same pass; nothing generates one from the other. Alex, 2026-12-06: "if I ask you to
+  change the schedule at all on the website, you must also update the events on the shared calendar so
+  that others subscribed have the latest info." Google subscribers see calendar edits almost at once; Apple and
+  Outlook re-fetch the feed on their own schedule.
+- Checked: the public feed returns 200 with 12 events and `X-WR-TIMEZONE:America/Los_Angeles` when
+  fetched signed out. The Google link was opened only as the owner, so the "add this calendar" prompt a
+  visitor gets was not seen.
+
+**Conference-run rows as outline cards, 2026-12-06 (Alex: "give registration and breaks just a white
+boarder so they still look like cards, just less attention grabbing").** Registration, coffee, lunch, buses
+and the reception keep their grey italic type but now sit in a 2px white outline with the talk cards'
+0.7rem corners and no fill.
+
+- 744px up (table): the muted cells take the same 5px transparent top and bottom border as the white
+  cards, and the outline is one `::before` box on the row's first cell, `width: 100cqw` of `.sched_wrap`,
+  the same way the mixer ring is drawn (a row takes no border-radius; Safari will not position against a
+  row). It sits inside `@supports (width: 1cqw)`; without container units the rows are as before, plus
+  the 10px of border. Measured: outline 664px at 744px wide and 938.7px at 1440px, the table's width both
+  times. Each muted row is 10px taller than before.
+- 743px down (stacked): the border is on `.sched_slot_muted` itself; its side padding is the talk card's
+  0.9rem less the 2px, so the times stay in one column, and its vertical padding went from 0.3rem to 0.5rem.
+- Headless Chrome only; not checked in Safari.
+
 **Mixer card in Safari (the schedule's party row), 744px up.** The ring, the bubble layer and (744-799px)
 the sponsor strip were positioned against the mixer's `<tr>` with `position: relative`. Chrome and Firefox
 honour that; **Safari does not treat a table row as a containing block**, so in Safari (iPad and Mac) the
@@ -577,7 +651,8 @@ the clean filter correctly. Deletes work. None of the bridge-session workarounds
   square** with the head centred and a little headroom; corners are clipped by the circle. The **Baymax
   gutter** block at the end of the file is the newest addition — see its own section above.
 - Banner: one stack — Humanoids 2026 / Santa Clara, California, USA / December 7–9 — then `[conference site]`,
-  then **"Monday, December 7, 2026 · Room TBD"**.
+  then **"Monday 9AM PT, December 7, 2026"** over **"Great America Meeting Room 3 (Second Floor)"**, then the
+  convention center (Google Maps link) over "Humanoids 2026" (conference site link).
 - Objectives: 2026 intro plus the 11 topic bullets. Now in the dark slot (see Page structure).
 - Speakers: see above. Now in the first, teal slot.
 - Schedule: intro line only, no table.
@@ -599,7 +674,7 @@ the clean filter correctly. Deletes work. None of the bridge-session workarounds
 
 ## Still TBD
 
-- Room number and the conference's workshop code.
+- The conference's workshop code.
 - The rest of the speakers, and the schedule.
 - **Aykut Onol's photo and bio.** TRI publishes no individual researcher pages, so the bio is a draft from
   public sources (Google Scholar, his Northeastern RIVeR Lab publication history), marked with an HTML
