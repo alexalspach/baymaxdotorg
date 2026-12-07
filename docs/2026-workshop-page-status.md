@@ -469,7 +469,11 @@ pacific time. Worth clarifying pacific on the website too").**
 - It holds 12 events for Monday: one per schedule row except "Registration opens", "Buses to the Welcome
   Reception" and the Welcome Reception, which Alex asked to keep off it (2026-12-06; they were created,
   then deleted). The coffee and lunch breaks are on it. Each
-  event ends when the next row on the page begins. Talks are
+  event ends when the next row on the page begins, **except the three breaks, which are shorter on the
+  calendar on purpose**: both coffee breaks are 30 minutes (10:30-11:00 and 3:00-3:30; the page's rows
+  run to 11:10 and 3:40) and lunch ends at 1:30 (the next talk is at 1:35). Alex, 2026-12-06: "on ONLY
+  the google calendar, adjust the coffee breaks to be just 30 minutes long, and the lunch to end at
+  1:30". The page's times were not changed; do not "fix" the calendar back to match. Talks are
   "Speaker: title" in the workshop room; the mixer is 7-11 PM at Clara's Junction. Events are marked free
   and carry no reminders.
 - **The calendar is kept by hand, and it must be kept.** A change to the schedule table has to be made in
@@ -497,10 +501,13 @@ border `clamp(4px, 0.9vw, 6px)`; a little more margin under it. The other sectio
 Measured stamp width, before -> after: 320px 175 -> 260; 375px 204 -> 303; 744px 352 -> 516; 1440px
 323 -> 516; 1920px 380 -> 608. "Schedule" is 7.4x its font-size with padding, so 11vw fits the narrowest
 phone. 29-33px clear between the tilted stamp and the card at every width; no overflow.
+A yellow (`#E3E653`) border was tried on the stamp on 2026-12-06 and reverted the same day at Alex's
+request; border and lettering are both dark teal, `#224e63`.
 
 **Conference-run rows as outline cards, 2026-12-06 (Alex: "give registration and breaks just a white
 boarder so they still look like cards, just less attention grabbing").** Registration, coffee, lunch, buses
-and the reception keep their grey italic type but now sit in a 2px white outline with the talk cards'
+and the reception keep their grey italic type but now sit in a 4px white outline (2px at first, then 3px; Alex
+asked for "a touch thicker" and then "thicker still" the same day) with the talk cards'
 0.7rem corners and no fill.
 
 - 744px up (table): the muted cells take the same 5px transparent top and bottom border as the white
@@ -510,7 +517,7 @@ and the reception keep their grey italic type but now sit in a 2px white outline
   the 10px of border. Measured: outline 664px at 744px wide and 938.7px at 1440px, the table's width both
   times. Each muted row is 10px taller than before.
 - 743px down (stacked): the border is on `.sched_slot_muted` itself; its side padding is the talk card's
-  0.9rem less the 2px, so the times stay in one column, and its vertical padding went from 0.3rem to 0.5rem.
+  0.9rem less the 4px, so the times stay in one column, and its vertical padding went from 0.3rem to 0.5rem.
 - Headless Chrome only; not checked in Safari.
 
 **Mixer card in Safari (the schedule's party row), 744px up.** The ring, the bubble layer and (744-799px)
