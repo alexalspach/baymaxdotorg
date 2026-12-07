@@ -585,6 +585,20 @@
 			#two #fun-title .stamp {
 				border-color: #224e63;
 				color: #224e63;
+				border-width: clamp(4px, 0.9vw, 6px);
+				border-radius: clamp(1rem, 3vw, 1.5rem);
+				margin-bottom: calc(2em + clamp(4px, 1.4vw, 14px));   /* the larger, tilted stamp reaches further down */
+			}
+
+			/* The Schedule stamp is about half as big again as the other section
+			   stamps, at every width: it is the first thing under the banner.
+			   "Schedule" measures 7.4x its font-size including the padding, so
+			   11vw keeps it inside the narrowest phone (263px of 320). Two ids,
+			   so this outranks the phone rule for stamps further up. */
+			#two #fun-title .stamp .bighero-font { font-size: clamp(2.1rem, 11vw, 4.4rem); }
+
+			@media screen and (min-width: 1681px) {
+				#two #fun-title .stamp .bighero-font { font-size: 5.2rem; }
 			}
 
 			/* Talk abstract on a speaker card: closed by default, opened by the

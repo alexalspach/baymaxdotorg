@@ -481,6 +481,23 @@ pacific time. Worth clarifying pacific on the website too").**
   fetched signed out. The Google link was opened only as the owner, so the "add this calendar" prompt a
   visitor gets was not seen.
 
+**Homepage forwards to the 2026 page: TEMPORARY, 2026-12-06 (Alex: "temporarily (for the next ten days at
+least, I want the main index page baymax.org to forward directly to the 2026 workshop page").** A marked
+block at the top of `website/index.html`'s `<head>` (a zero-delay meta refresh plus
+`location.replace('/workshop/2026/' + location.search)`) sends every visit to the homepage on to the 2026
+page. Nothing else on the homepage changed. **Keep it until at least 2026-12-16 and ask Alex before taking
+it out**; removing it means deleting from the "TEMPORARY" comment to "END TEMPORARY". While it is in, every
+"baymax.org" link (the 2026 menu's included, and the past years' home links) lands on the 2026 page, and
+the homepage's own content cannot be reached. Link previews of baymax.org still come from the homepage's
+own meta tags. Checked in Chrome against the local server.
+
+**Larger Schedule stamp, 2026-12-06 (Alex: "Make the schedule stamp bigger on all sized screens").** The
+Schedule stamp alone, in the page `<style>`: `font-size: clamp(2.1rem, 11vw, 4.4rem)`, 5.2rem from 1681px;
+border `clamp(4px, 0.9vw, 6px)`; a little more margin under it. The other section stamps are unchanged.
+Measured stamp width, before -> after: 320px 175 -> 260; 375px 204 -> 303; 744px 352 -> 516; 1440px
+323 -> 516; 1920px 380 -> 608. "Schedule" is 7.4x its font-size with padding, so 11vw fits the narrowest
+phone. 29-33px clear between the tilted stamp and the card at every width; no overflow.
+
 **Conference-run rows as outline cards, 2026-12-06 (Alex: "give registration and breaks just a white
 boarder so they still look like cards, just less attention grabbing").** Registration, coffee, lunch, buses
 and the reception keep their grey italic type but now sit in a 2px white outline with the talk cards'
